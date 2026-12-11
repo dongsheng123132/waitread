@@ -17,7 +17,7 @@ waitread 是一个**等待态微阅读引擎**：AI 干活时，在你正在看�
 
 | 宿主 | 接法 | 状态 |
 |---|---|---|
-| **DSH**（DeepSeek Harness） | Cordis 插件：Host 监听 session 事件 → RPC；Client 渲染在 `conversation.composer.dock` | 已装进 desktop profile（`link:` + `application: applied`），Host 逻辑已用假 ctx 端到端验过；**浏览器端待刷新页面目视确认** |
+| **DSH**（DeepSeek Harness） | Cordis 插件：Host 监听 session 事件 → RPC；Client 渲染在 `conversation.composer.dock` | 已装进 desktop profile（`link:` + 插件管理器 `application: applied`，即宿主经 HMR 热挂载）；Host 逻辑假 ctx 端到端验过 + 15 条回归测试全绿；**浏览器端待页面重载目视确认**（安装后宿主未重启，旧渲染帧里没有这一行） |
 | **Claude Code** | `spinnerTipsOverride` 配置注入（这是它唯一的钩子） | 已可用：`node adapters/claude/install.mjs` |
 | **Codex CLI / T3Code / Orca / Hermes** | 无等待态钩子 → 旁路：`waitread watch` 放侧栏终端 / `waitread next` 给 statusline | 已可用（CLI） |
 | **OpenClaw** | 已有独立插件 `openclaw-waiting-tips`，可共用本仓 corpus | 另一个仓 |

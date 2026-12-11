@@ -15,6 +15,9 @@ const bad = (msg) => { failures.push(msg); console.log(`FAIL ${msg}`) }
 const pkg = JSON.parse(fs.readFileSync(path.join(PKG, 'package.json'), 'utf8'))
 pkg.name === 'dsh-wait-tips' ? ok('package name') : bad(`package name is ${pkg.name}`)
 pkg.dsh?.engines?.dsh ? ok('dsh.engines declared') : bad('dsh.engines missing')
+// The Host compatibility gate reads the manifest's top-level `engines.dsh`
+// (dsh-app-boot: plugin-compatibility.ts); the `dsh` block alone is not enforced.
+pkg.engines?.dsh ? ok('engines.dsh declared (host-enforced)') : bad('top-level engines.dsh missing')
 pkg.dsh?.bundle?.patch ? ok('bundle patch declared') : bad('dsh.bundle.patch missing')
 pkg.dsh?.client?.platform === 'web' ? ok('client platform web') : bad('client platform missing')
 

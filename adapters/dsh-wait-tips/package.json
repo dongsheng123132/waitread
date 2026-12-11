@@ -13,6 +13,7 @@
     "./package.json": "./package.json"
   },
   "files": ["index.js", "client.js", "cordis.patch.yml", "lib", "data", "locale", "docs", "icon.svg"],
+  "engines": { "dsh": ">=0.2.2-alpha.0 <0.3.0" },
   "dsh": {
     "engines": { "dsh": ">=0.2.2-alpha.0 <0.3.0" },
     "bundle": { "patch": "./cordis.patch.yml" },
@@ -22,6 +23,6 @@
       "inject": ["@deepseek-ai/dsh-client-ui-conversation"]
     }
   },
-  "scripts": { "prepack": "node scripts/check.mjs" },
+  "scripts": { "prepack": "node --check index.js && node --check client.js" },
   "license": "MIT"
 }

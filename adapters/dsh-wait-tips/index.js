@@ -41,7 +41,12 @@ function loadCorpus(file) {
 export function apply(ctx, config = {}) {
   const cfg = { ...DEFAULT_CONFIG, ...config }
   const tips = loadCorpus(CORPUS)
-  /** sessionId -> last activity timestamp */
+  /**
+   * sessionId -> { start: busy-since, last: last event seen }.
+   * The tier is measured from `start`, never from `last`: a streaming Turn emits
+   * events every few hundred ms, so measuring from the latest event would keep
+   * elapsed under five seconds forever and the line would never appear.
+   */
   const activity = new Map()
   /** One read per wait episode: do not burn the corpus on a 4-minute poll. */
   const episode = { since: 0, tier: '', tip: null }
@@ -54,7 +59,10 @@ export function apply(ctx, config = {}) {
         activity.delete(id)
         return
       }
-      activity.set(id, Date.now())
+      const now = Date.now()
+      const seen = activity.get(id)
+      if (seen) seen.last = now
+      else activity.set(id, { start: now, last: now })
     } catch {
       // A malformed event must never break the Session loop; skipping it only costs one tick of freshness.
     }
@@ -62,9 +70,9 @@ export function apply(ctx, config = {}) {
 
   function snapshot() {
     const now = Date.now()
-    for (const [key, ts] of activity) if (now - ts > cfg.idleMs) activity.delete(key)
+    for (const [key, entry] of activity) if (now - entry.last > cfg.idleMs) activity.delete(key)
     let since = 0
-    for (const ts of activity.values()) since = since ? Math.min(since, ts) : ts
+    for (const entry of activity.values()) since = since ? Math.min(since, entry.start) : entry.start
     return { running: activity.size > 0, since, sessions: activity.size }
   }
 

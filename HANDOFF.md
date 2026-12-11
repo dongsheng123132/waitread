@@ -74,8 +74,10 @@ node adapters/dsh-wait-tips/scripts/build.mjs
 
 - **slot 选的是 `conversation.composer.dock`**（`kind:'list'`, `scope:'session'`），输入框正下方。
   `conversation.input.activity` 是 single slot（被内置「分析中 / 深潜」占着），`conversation.chat.reasoning.body` 也是 single，都不能加塞。
-- **Client 拿不到 `session.running`**：`SessionStandardProps` 是空接口。所以运行态由 Host 监听 `session/event` 汇总，
-  Client 每 2 秒打一次 RPC `/wait-tips/state`。失败就静默（fail-closed），绝不留幽灵字。
+- ~~**Client 拿不到 `session.running`**~~ **这条已证伪（2026-12-11 复核）**：宿主自己的
+  `InputBar.tsx:72` 就在用 `useSession(s => s.running)`，客户端拿得到运行态。当前的「Host 汇总 + RPC 轮询」
+  不是错、能跑，但**理由是错的**；下一步可以改成直接读 `useSession`，把 2s 轮询整条删掉。
+  保留现状时仍按 fail-closed：RPC 失败就静默，绝不留幽灵字。
 - **`client.js` 的 `__ModuleLoader__.load({id})` 必须等于 npm 包名**（`dsh-wait-tips`），cordis 行 id 也是它。三个名字同源，防 duplicate factory。
 - **一轮一个 episode**：Host 按 `since` 缓存当前条，不然 2 秒一次的轮询会在几分钟内把 553 条刷完。
 - **静默超时 120s**：长工具调用期间没有事件就当作结束。想放宽改 `index.js` 的 `DEFAULT_CONFIG.idleMs`（patch 里也能传 `idleMs`）。
@@ -128,3 +130,39 @@ cat ~/.config/waitread/state.json
 
 核心问题（Client 看不见运行态）已经用「Host 汇总 + RPC + 2 秒轮询」绕过去，逻辑和内容都验过；
 剩下的是**一眼视觉确认**和**把 locale / L 档 / 设置面板补齐**。别推倒重来，槽位选对了。
+
+
+## 10. 交接后复核结论（2026-12-11 11:2x，lead + agy 交叉审）
+
+**三层判定**
+
+| 层 | 结论 | 证据 |
+|---|---|---|
+| 包结构合法 | ✅ | `npm test` 15/15、`node scripts/check.mjs` 全过、553 条 id 唯一 |
+| 已进 profile 挂载图 | ✅ | desktop `package.json` deps=`link:`、bundles 含 `dsh-wait-tips`、`pnpm-lock` 有 link、`node_modules` 软链；管理器 `operations.jsonl` `2026-12-11T02:46:06Z application:"applied"` |
+| 运行中已生效（宿主侧） | ✅（HMR 热挂载） | 官方 `plugin-manager` 文档原文：*Installing a new bundle can activate through HMR*；`application:"applied"` 即非 restart-required。desktop 宿主进程 pid 18224 启动于 2026-12-10 14:27，早于 12-11 10:46 安装，所以**生效不等于渲染** |
+| 浏览器可见 | ❌ 到复核时为止 | 截图（会话运行中，输入框下方无灰字）；`~/.config/waitread/state.json` 从未被创建 = 客户端一次都没成功取到过条 |
+
+**为什么刷新那一眼会看不到**：`dsh-client-modules` 文档写明 *"The injection rows carry the current graph on every
+index render, so a reload always boots against the live composition"* —— 图是活的，但**页面还是 10:46 之前的渲染帧**，
+`window.__DSH_BOOT__` 里根本没有这一行。所以：**先 Cmd+R 重载页面**（不是重启 App）；重载后仍无字，再重启 App。
+
+**复核时改掉的 3 处真问题**（agy 提、逐条对源码/实测确认后修）
+
+1. `index.js` 计时口径错：原来每个 `session/event` 都覆写 `since`，流式回合每几百毫秒一个事件 → `elapsed`
+   永远 <5s → **永远 `hidden`，实际用户永远看不到字**（假 ctx 只发一个 `turn/start` 所以之前没暴露）。
+   改：`activity` 存 `{start,last}`，档位按 `start` 算、静默超时按 `last` 算。新增 `test/host.test.mjs` 回归
+   （300ms 一个事件连续 6s，仍须出 S 档）。
+2. `content/tips.jsonl` L381/429/437 的 `zh` 被旧版导入按 `|` 截断成 `cat file` / `dict` / `command`，已补全；
+   现全库 `zh` 无 ≤8 字符条目、`en` 无中文残留。
+3. `package.json`：`engines.dsh` 补到**顶层**（宿主 `dsh-app-boot/plugin-compatibility.ts` 只读顶层，
+   `dsh.engines` 不被强制）；`prepack` 原来指向包内不存在的 `scripts/check.mjs`，改成自包含语法门。
+   `scripts/check.mjs` 同步加了顶层 `engines.dsh` 断言。
+
+**agy 提但经复核不成立的两条**（不要照它改）
+
+- “`rpc.handle` 里 `owner.webServer` 未 inject 会抛错、通道 404” —— 实测证伪：用同版 cordis 复刻
+  `inject:[]` + `ctx.inject(['connection'])` + 服务内 `owner.webServer.register` 的调用，route 正常注册、不抛。
+- “Client 看不到 running” —— 见上，`InputBar.tsx:72` 直接 `useSession(s => s.running)`。
+
+**未做（等你点头）**：改成客户端直读 `running`（删掉 RPC 轮询）、多会话 episode 隔离、`state.json` 写锁、locale。
