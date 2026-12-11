@@ -31,6 +31,11 @@ waitread 把这段时间变成「读一句能用上的话」——不是名言�
 ~/.config/waitread/tips.jsonl  # 自己的 tips，格式同 content/tips.jsonl（id 可省）
 ```
 
+## 边界：这一行只放 tips
+
+这行字**不做笔记、不做待办、不做广告**。笔记与备注走固定入口：`~/.config/waitread/today.md`（今日便签，⌄ 面板里可见），
+你自己的句子放 `~/.config/waitread/tips.jsonl`。想贡献给大家的，见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
 ## 语料
 
 `content/tips.jsonl`，**703 条**，一行一条，中英双语：
