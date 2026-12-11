@@ -1,0 +1,59 @@
+{
+ "format": 1,
+ "title": {
+  "zh": "waitread 的 AI 心法索引",
+  "en": "waitread — AI craft index"
+ },
+ "description": {
+  "zh": "等待时读一句：通用、克制、可被反驳的 AI 与工程心法。",
+  "en": "One line while the agent thinks: universal, restrained, falsifiable AI and engineering craft."
+ },
+ "metadata": {
+  "categories": {},
+  "labels": {},
+  "sortKeys": {}
+ },
+ "plugins": [
+  {
+   "name": "dsh-waitread-tips",
+   "title": {
+    "zh": "waitread · 等待时读一句",
+    "en": "waitread · one line while you wait"
+   },
+   "description": {
+    "zh": "AI 出结果时，在输入框上方显示一句 AI/工程心法，回合结束即隐；默认只播精选 85 条。",
+    "en": "One craft line above the composer while the agent runs; the curated 85 by default."
+   },
+   "author": "dongsheng123132",
+   "homepage": "https://github.com/dongsheng123132/waitread",
+   "repository": {
+    "url": "https://github.com/dongsheng123132/waitread",
+    "directory": "adapters/dsh-waitread-tips"
+   },
+   "metadata": {
+    "keywords": [
+     "tips",
+     "waiting",
+     "ai-craft"
+    ],
+    "labels": [],
+    "sortKeys": {}
+   },
+   "versions": [
+    {
+     "version": "0.4.0",
+     "publishTimestamp": 1796983041,
+     "source": {
+      "type": "git",
+      "url": "https://github.com/dongsheng123132/waitread.git",
+      "commit": "b67e610f5e5a2a0aa8754809efffac9383faeba4",
+      "path": "adapters/dsh-waitread-tips"
+     },
+     "engines": {
+      "dsh": ">=0.2.2-alpha.0 <0.3.0"
+     }
+    }
+   ]
+  }
+ ]
+}
