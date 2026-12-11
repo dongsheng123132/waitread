@@ -1,0 +1,6 @@
+{
+  "lang": "zh",
+  "interval_seconds": 12,
+  "auto_dismiss_seconds": 45,
+  "max_lines_per_page": 20
+}

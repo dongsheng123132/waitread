@@ -337,3 +337,217 @@
 {"id": "7cc0e60d4a99", "tier": "L", "cat": "booklet", "zh": "把三十轮对话全带上，只会让模型抓着过期的约束不放。每开一个新任务，重写一次最小上下文：目标、约束、验收。历史是给人类复盘用的，不是给模型当行李的。", "en": "", "src": "ai-collaboration", "booklet": "ai-collaboration", "bookletTitle": "和 AI 协作的五种失败模式", "order": 3, "heading": "三、上下文里塞满历史"}
 {"id": "421a01955813", "tier": "L", "cat": "booklet", "zh": "多个模型都说好，不等于好；它们共享同一批训练语料，会一起错。投票只能筛掉离谱答案，不能证明正确。真正的判据是能复现的证据。", "en": "", "src": "ai-collaboration", "booklet": "ai-collaboration", "bookletTitle": "和 AI 协作的五种失败模式", "order": 4, "heading": "四、用投票代替判断"}
 {"id": "e0965071b85e", "tier": "L", "cat": "booklet", "zh": "等待不是空白，是唯一不需要你输出、只需要你输入的时间。读一句、读一段、想清楚下一步要验收什么——这段时间的回报率，比再开一个会话高。", "en": "", "src": "ai-collaboration", "booklet": "ai-collaboration", "bookletTitle": "和 AI 协作的五种失败模式", "order": 5, "heading": "五、把等待当成浪费"}
+{"id":"99093d9d0c0d","tier":"S","cat":"legacy","zh":"Esc 中断回复，修改提示后重新发送","en":"Press Esc to interrupt and revise your prompt","src":"claude-code-spinner-tips"}
+{"id":"be35b25fdc84","tier":"S","cat":"legacy","zh":"Esc 按两次打开 /rewind 菜单，撤销代码或对话","en":"Press Esc twice to open /rewind menu","src":"claude-code-spinner-tips"}
+{"id":"6222a31d45f6","tier":"S","cat":"legacy","zh":"Shift+Tab 循环切换: 普通 → 自动接受 → 计划模式","en":"Shift+Tab cycles Normal → Auto-Accept → Plan","src":"claude-code-spinner-tips"}
+{"id":"922b959ef4cd","tier":"S","cat":"legacy","zh":"Tab 切换扩展思考开关","en":"Tab toggles extended thinking on/off","src":"claude-code-spinner-tips"}
+{"id":"418cb9781a9e","tier":"S","cat":"legacy","zh":"Ctrl+G 打开外部编辑器写多行输入","en":"Ctrl+G opens external editor for multi-line input","src":"claude-code-spinner-tips"}
+{"id":"2e6e11407c23","tier":"M","cat":"legacy","zh":"Ctrl+V 粘贴剪贴板图片给 Claude 分析 (非 Cmd+V)","en":"Ctrl+V to paste images (not Cmd+V on Mac)","src":"claude-code-spinner-tips"}
+{"id":"ac7a637933e7","tier":"S","cat":"legacy","zh":"Ctrl+T 显示/隐藏任务列表","en":"Ctrl+T toggles task list visibility","src":"claude-code-spinner-tips"}
+{"id":"3edd53115224","tier":"S","cat":"legacy","zh":"Shift+拖拽文件到终端添加引用","en":"Shift+Drag files into terminal to reference them","src":"claude-code-spinner-tips"}
+{"id":"2b2446e6c4c3","tier":"S","cat":"legacy","zh":"fn+fn 触发系统语音输入 (macOS)","en":"fn+fn for voice input on macOS","src":"claude-code-spinner-tips"}
+{"id":"1ea203396331","tier":"S","cat":"legacy","zh":"@filename 引用文件，Claude 自动读取","en":"@filename to reference files directly","src":"claude-code-spinner-tips"}
+{"id":"985be420a51b","tier":"S","cat":"legacy","zh":"@./src/**/*.ts 用 glob 模式引用多个文件","en":"@glob patterns to reference multiple files","src":"claude-code-spinner-tips"}
+{"id":"cbe2bc599a6a","tier":"S","cat":"legacy","zh":"! 前缀直接执行 shell 命令，省 token","en":"! prefix runs shell commands directly, saves tokens","src":"claude-code-spinner-tips"}
+{"id":"51f278011e28","tier":"S","cat":"legacy","zh":"& 前缀在后台运行任务","en":"& prefix runs tasks in background","src":"claude-code-spinner-tips"}
+{"id":"eeee5fd20d12","tier":"S","cat":"legacy","zh":"/compact 压缩对话历史，释放上下文空间","en":"/compact to free up context window","src":"claude-code-spinner-tips"}
+{"id":"de1086e1b2d3","tier":"S","cat":"legacy","zh":"/compact [指令] 可指定保留哪些信息","en":"/compact [instructions] to specify what to preserve","src":"claude-code-spinner-tips"}
+{"id":"126c512be2df","tier":"S","cat":"legacy","zh":"/clear 新任务前清空对话，避免浪费 token","en":"/clear before new tasks to save tokens","src":"claude-code-spinner-tips"}
+{"id":"b7a7730ac7b8","tier":"S","cat":"legacy","zh":"/context 可视化上下文窗口使用量","en":"/context to visualize context window usage","src":"claude-code-spinner-tips"}
+{"id":"a4ce0fbfd6f0","tier":"S","cat":"legacy","zh":"/cost 查看当前会话 token 用量和费用","en":"/cost to check session token usage and cost","src":"claude-code-spinner-tips"}
+{"id":"693ed6b52309","tier":"S","cat":"legacy","zh":"/usage 查看套餐用量和速率限制","en":"/usage to check plan usage and rate limits","src":"claude-code-spinner-tips"}
+{"id":"fb45008d0547","tier":"S","cat":"legacy","zh":"/model 切换模型","en":"/model to switch between models","src":"claude-code-spinner-tips"}
+{"id":"7f0f4fba496c","tier":"S","cat":"legacy","zh":"/fast 切换快速模式，同模型 2.5x 速度","en":"/fast toggles Fast Mode (same model, 2.5x speed)","src":"claude-code-spinner-tips"}
+{"id":"c69833f3a54e","tier":"S","cat":"legacy","zh":"/plan 进入计划模式，只读分析不改代码","en":"/plan for read-only planning mode","src":"claude-code-spinner-tips"}
+{"id":"8cbaa7bd43e7","tier":"S","cat":"legacy","zh":"/rewind 选择性回滚对话或代码修改","en":"/rewind for selective rollback of conversation or code","src":"claude-code-spinner-tips"}
+{"id":"32933c60a630","tier":"S","cat":"legacy","zh":"/init 自动生成 CLAUDE.md 项目规则文件","en":"/init to auto-generate CLAUDE.md","src":"claude-code-spinner-tips"}
+{"id":"b0c75c1c0093","tier":"S","cat":"legacy","zh":"/doctor 运行环境诊断，排查问题","en":"/doctor to run environment diagnostics","src":"claude-code-spinner-tips"}
+{"id":"ccc30bd140e8","tier":"S","cat":"legacy","zh":"/install-github-app 启用自动 PR 审查","en":"/install-github-app for automatic PR reviews","src":"claude-code-spinner-tips"}
+{"id":"80bf1035682a","tier":"M","cat":"legacy","zh":"/terminal-setup 配置 Shift+Enter 多行输入","en":"/terminal-setup enables Shift+Enter for newlines","src":"claude-code-spinner-tips"}
+{"id":"19e56f674886","tier":"S","cat":"legacy","zh":"/hooks 配置自动化钩子","en":"/hooks to configure automation hooks","src":"claude-code-spinner-tips"}
+{"id":"c29afac34538","tier":"S","cat":"legacy","zh":"/insights 生成使用分析报告，每月跑一次","en":"/insights for usage analysis; run monthly","src":"claude-code-spinner-tips"}
+{"id":"9bc3f6aa7e20","tier":"S","cat":"legacy","zh":"/copy 复制上一条回复为 Markdown","en":"/copy to copy last response as markdown","src":"claude-code-spinner-tips"}
+{"id":"2eeedfdce145","tier":"S","cat":"legacy","zh":"/memory 编辑 CLAUDE.md 项目记忆","en":"/memory to edit CLAUDE.md project memory","src":"claude-code-spinner-tips"}
+{"id":"3baf2662305a","tier":"S","cat":"legacy","zh":"/sandbox 启用隔离的 bash 环境","en":"/sandbox for isolated bash environment","src":"claude-code-spinner-tips"}
+{"id":"ce0735374d8c","tier":"M","cat":"legacy","zh":"claude -p 'prompt' 非交互式运行，适合脚本和 CI/CD","en":"claude -p for scripting and CI/CD","src":"claude-code-spinner-tips"}
+{"id":"df5d5cd9875d","tier":"S","cat":"legacy","zh":"claude -c 继续最近一次会话","en":"claude -c to resume most recent session","src":"claude-code-spinner-tips"}
+{"id":"0e30ee3b4191","tier":"S","cat":"legacy","zh":"claude -r 恢复指定历史会话","en":"claude -r to resume a specific session","src":"claude-code-spinner-tips"}
+{"id":"f0ce1a23875a","tier":"S","cat":"legacy","zh":"claude --model opus 指定模型启动","en":"claude --model to specify model on launch","src":"claude-code-spinner-tips"}
+{"id":"276cbe7c7e4c","tier":"S","cat":"legacy","zh":"claude --max-turns 3 限制对话轮数","en":"claude --max-turns to limit conversation turns","src":"claude-code-spinner-tips"}
+{"id":"08431e1f4aa8","tier":"S","cat":"legacy","zh":"claude --add-dir ../lib 添加额外工作目录","en":"claude --add-dir to add working directories","src":"claude-code-spinner-tips"}
+{"id":"0bd66e07df1b","tier":"S","cat":"legacy","zh":"claude --allowedTools 预批准特定工具","en":"claude --allowedTools to pre-approve tools","src":"claude-code-spinner-tips"}
+{"id":"28d44723d424","tier":"M","cat":"legacy","zh":"claude --output-format json 输出 JSON 格式","en":"claude --output-format json for structured output","src":"claude-code-spinner-tips"}
+{"id":"b5438992e346","tier":"S","cat":"legacy","zh":"claude --mcp-debug 调试 MCP 连接问题","en":"claude --mcp-debug to troubleshoot MCP connections","src":"claude-code-spinner-tips"}
+{"id":"39eaf7dc9298","tier":"S","cat":"legacy","zh":"cat file","en":"claude -p '分析' 管道输入处理 | Pipe input: cat file | claude -p 'analyze'","src":"claude-code-spinner-tips"}
+{"id":"17d545fdeaf5","tier":"S","cat":"legacy","zh":"CLAUDE.md 设置项目规则，每次自动加载","en":"CLAUDE.md for persistent project instructions","src":"claude-code-spinner-tips"}
+{"id":"1047e268d437","tier":"S","cat":"legacy","zh":"CLAUDE.md 支持层级: 全局 → 项目根 → 子目录","en":"CLAUDE.md works hierarchically: global → project → subdirs","src":"claude-code-spinner-tips"}
+{"id":"6e3eabffae13","tier":"S","cat":"legacy","zh":".claude/commands/ 创建自定义斜杠命令","en":".claude/commands/ for custom slash commands","src":"claude-code-spinner-tips"}
+{"id":"193fd376cc80","tier":"S","cat":"legacy","zh":".claude/skills/ 存放技能定义，Claude 自动调用","en":".claude/skills/ for auto-invoked skill definitions","src":"claude-code-spinner-tips"}
+{"id":"4f6d160b8c12","tier":"S","cat":"legacy","zh":"上下文 95% 时自动压缩，也可手动 /compact","en":"Auto-compact at 95%; use /compact manually","src":"claude-code-spinner-tips"}
+{"id":"26a6beb73446","tier":"S","cat":"legacy","zh":"配置优先级: 企业 → CLI参数 → 本地 → 项目 → 全局","en":"Config priority: managed → CLI → local → project → global","src":"claude-code-spinner-tips"}
+{"id":"023622c0ae20","tier":"S","cat":"legacy","zh":"claude mcp add 添加 MCP 服务器扩展能力","en":"claude mcp add to extend with MCP servers","src":"claude-code-spinner-tips"}
+{"id":"4d400475f7d5","tier":"S","cat":"legacy","zh":"AI 上下文像牛奶，越新鲜越好，常 /clear","en":"AI context is like milk — keep it fresh with /clear","src":"claude-code-spinner-tips"}
+{"id":"925b2406ae50","tier":"S","cat":"legacy","zh":"大问题拆成小任务，Claude 表现更好","en":"Break large problems into smaller tasks","src":"claude-code-spinner-tips"}
+{"id":"7aaeea5854fd","tier":"S","cat":"legacy","zh":"多写测试，用 TDD 让 Claude 自主完成任务","en":"Write tests + TDD for autonomous Claude tasks","src":"claude-code-spinner-tips"}
+{"id":"d5ba69bbc84d","tier":"S","cat":"legacy","zh":"重构前先进 /plan 模式分析","en":"Enter /plan mode before major refactoring","src":"claude-code-spinner-tips"}
+{"id":"3ad5fbb3d20b","tier":"S","cat":"legacy","zh":"HANDOFF.md 记录进展，方便下次会话续接","en":"Write HANDOFF.md to continue across sessions","src":"claude-code-spinner-tips"}
+{"id":"45279260be53","tier":"S","cat":"legacy","zh":"开多个终端标签页并行跑 Claude 任务","en":"Use multiple terminal tabs for parallel Claude tasks","src":"claude-code-spinner-tips"}
+{"id":"37d5b5c86b81","tier":"S","cat":"legacy","zh":"用 git worktree 隔离不同功能分支的开发","en":"Use git worktree to isolate feature branch work","src":"claude-code-spinner-tips"}
+{"id":"c63a9813726b","tier":"S","cat":"legacy","zh":"定期审查已批准的命令权限","en":"Audit your approved command permissions regularly","src":"claude-code-spinner-tips"}
+{"id":"1c6e34b819fc","tier":"S","cat":"legacy","zh":"git stash -p 选择性暂存部分修改","en":"git stash -p for selective stashing","src":"claude-code-spinner-tips"}
+{"id":"b6cace6d9fa0","tier":"S","cat":"legacy","zh":"git reflog 找回任何删除的 commit","en":"git reflog recovers deleted commits","src":"claude-code-spinner-tips"}
+{"id":"5963e4a6d473","tier":"S","cat":"legacy","zh":"git bisect 二分法定位引入 bug 的 commit","en":"git bisect to binary-search for bugs","src":"claude-code-spinner-tips"}
+{"id":"9134189cd6de","tier":"S","cat":"legacy","zh":"git worktree add 同时在多个分支工作","en":"git worktree for parallel branch work","src":"claude-code-spinner-tips"}
+{"id":"86049141cace","tier":"M","cat":"legacy","zh":"git log --oneline --graph --all 查看分支图","en":"Pretty branch visualization","src":"claude-code-spinner-tips"}
+{"id":"ea137c45ecdc","tier":"S","cat":"legacy","zh":"git diff --word-diff 按单词显示差异","en":"Word-level diff for precise changes","src":"claude-code-spinner-tips"}
+{"id":"696bf01e659b","tier":"S","cat":"legacy","zh":"git cherry-pick 把别的分支的 commit 拿过来","en":"git cherry-pick to grab commits from other branches","src":"claude-code-spinner-tips"}
+{"id":"73c0a80cac20","tier":"S","cat":"legacy","zh":"git rebase -i 交互式整理 commit 历史","en":"git rebase -i to clean up commit history","src":"claude-code-spinner-tips"}
+{"id":"f29e7a2235b9","tier":"S","cat":"legacy","zh":"git blame -L 10,20 file 查看指定行的修改者","en":"git blame -L to see who changed specific lines","src":"claude-code-spinner-tips"}
+{"id":"8935988d7f07","tier":"M","cat":"legacy","zh":"git log -S 'keyword' 搜索引入某段代码的 commit","en":"git log -S to find commits adding specific code","src":"claude-code-spinner-tips"}
+{"id":"db2f6d09d7cd","tier":"S","cat":"legacy","zh":"git diff --stat 只看修改了哪些文件和行数","en":"git diff --stat for file-level change summary","src":"claude-code-spinner-tips"}
+{"id":"525d9d0ab0c9","tier":"M","cat":"legacy","zh":"git stash list && git stash pop 管理多个 stash","en":"Manage multiple stashes with list and pop","src":"claude-code-spinner-tips"}
+{"id":"a77057faa039","tier":"S","cat":"legacy","zh":"structuredClone(obj) 深拷贝 (ES2022)","en":"Native deep clone in JavaScript","src":"claude-code-spinner-tips"}
+{"id":"3026212c369b","tier":"S","cat":"legacy","zh":"Array.at(-1) 优雅获取最后一个元素","en":"Negative indexing for arrays","src":"claude-code-spinner-tips"}
+{"id":"e81d367692d0","tier":"M","cat":"legacy","zh":"Promise.allSettled() 等所有 Promise 完成","en":"Wait for all promises regardless of outcome","src":"claude-code-spinner-tips"}
+{"id":"15d2f5116336","tier":"S","cat":"legacy","zh":"?. 可选链 + ?? 空值合并","en":"Optional chaining with nullish coalescing","src":"claude-code-spinner-tips"}
+{"id":"ee1769763703","tier":"S","cat":"legacy","zh":"console.table(data) 表格形式打印","en":"Pretty-print arrays as tables","src":"claude-code-spinner-tips"}
+{"id":"69bb5244c2e4","tier":"M","cat":"legacy","zh":"Object.groupBy(array, fn) 一行分组 (ES2024)","en":"Native array grouping","src":"claude-code-spinner-tips"}
+{"id":"6f48afff0c03","tier":"S","cat":"legacy","zh":"satisfies 检查类型但保留推断 (TS)","en":"Type checking without widening","src":"claude-code-spinner-tips"}
+{"id":"317597ddc59f","tier":"S","cat":"legacy","zh":"as const 创建窄类型常量","en":"Narrow literal types from constants","src":"claude-code-spinner-tips"}
+{"id":"efb0a3b5f877","tier":"M","cat":"legacy","zh":"Array.from({length:5}, (_,i) => i) 快速生成序列","en":"Generate sequences with Array.from","src":"claude-code-spinner-tips"}
+{"id":"2fee8cde779d","tier":"S","cat":"legacy","zh":"Map 比 Object 做字典更快，键可以是任意类型","en":"Map is faster than Object for dictionaries","src":"claude-code-spinner-tips"}
+{"id":"6c25c1217ac5","tier":"S","cat":"legacy","zh":"using 关键字自动资源管理 (TC39 Stage 3)","en":"using keyword for auto resource disposal","src":"claude-code-spinner-tips"}
+{"id":"2c0ac1958be7","tier":"M","cat":"legacy","zh":"Promise.withResolvers() 更灵活的 Promise 创建","en":"Promise.withResolvers() for flexible promise creation","src":"claude-code-spinner-tips"}
+{"id":"c2d09afb1ea5","tier":"S","cat":"legacy","zh":"f'{variable=}' 自动打印变量名和值 (3.8+)","en":"Debug with f-string = syntax","src":"claude-code-spinner-tips"}
+{"id":"806dacdfb8ae","tier":"S","cat":"legacy","zh":"collections.Counter 一行统计频率","en":"One-line frequency counting in Python","src":"claude-code-spinner-tips"}
+{"id":"e8d4c51b8e13","tier":"S","cat":"legacy","zh":"pathlib.Path 代替 os.path，更优雅","en":"pathlib for modern path handling","src":"claude-code-spinner-tips"}
+{"id":"f492f31eccfc","tier":"M","cat":"legacy","zh":"@dataclass 自动生成 __init__ __repr__ __eq__","en":"Dataclasses reduce boilerplate","src":"claude-code-spinner-tips"}
+{"id":"2e2da1eb372b","tier":"S","cat":"legacy","zh":"@lru_cache 一行实现记忆化缓存","en":"Instant memoization with lru_cache","src":"claude-code-spinner-tips"}
+{"id":"e2eafbcf77b8","tier":"M","cat":"legacy","zh":"breakpoint() 替代 import pdb; pdb.set_trace()","en":"Modern Python debugging","src":"claude-code-spinner-tips"}
+{"id":"e4225cd4f3e6","tier":"S","cat":"legacy","zh":"python -m json.tool 格式化 JSON","en":"python -m json.tool to pretty-print JSON","src":"claude-code-spinner-tips"}
+{"id":"82a6ede2facb","tier":"S","cat":"legacy","zh":"isinstance(x, (int, float)) 检查多种类型","en":"isinstance with tuple for multi-type checks","src":"claude-code-spinner-tips"}
+{"id":"76e94348139b","tier":"S","cat":"legacy","zh":"dict","en":"dict2 合并字典 (3.9+) | Merge dicts with | operator (Python 3.9+)","src":"claude-code-spinner-tips"}
+{"id":"d4a8a018460c","tier":"S","cat":"legacy","zh":"match/case 结构化模式匹配 (3.10+)","en":"Structural pattern matching (Python 3.10+)","src":"claude-code-spinner-tips"}
+{"id":"b76cc01316f4","tier":"S","cat":"legacy","zh":"python -m http.server 8000 一行文件服务器","en":"Instant file server in one command","src":"claude-code-spinner-tips"}
+{"id":"5169cb8538c7","tier":"S","cat":"legacy","zh":"list[::2] 切片步长取偶数位元素","en":"Slice with step for every nth element","src":"claude-code-spinner-tips"}
+{"id":"7b48e041c048","tier":"S","cat":"legacy","zh":"Ctrl+A 行首 Ctrl+E 行尾 Ctrl+W 删词","en":"Essential terminal navigation shortcuts","src":"claude-code-spinner-tips"}
+{"id":"b49cb16be39e","tier":"S","cat":"legacy","zh":"Ctrl+R 搜索历史命令","en":"Search command history interactively","src":"claude-code-spinner-tips"}
+{"id":"14bba3376f13","tier":"S","cat":"legacy","zh":"!! 重复上一条命令，sudo !! 提权重跑","en":"Repeat last command with sudo","src":"claude-code-spinner-tips"}
+{"id":"f153554b136a","tier":"S","cat":"legacy","zh":"cd - 回到上一个目录","en":"Quick directory toggle","src":"claude-code-spinner-tips"}
+{"id":"1925f7930935","tier":"S","cat":"legacy","zh":"command","en":"tee file.txt 同时输出和保存 | Output to screen and file simultaneously","src":"claude-code-spinner-tips"}
+{"id":"9720620ab35b","tier":"S","cat":"legacy","zh":"Ctrl+Z 暂停，fg 恢复，bg 后台运行","en":"Process control: suspend, foreground, background","src":"claude-code-spinner-tips"}
+{"id":"61384b85a1a8","tier":"S","cat":"legacy","zh":"pbcopy/pbpaste 终端和剪贴板互通 (macOS)","en":"Terminal clipboard integration","src":"claude-code-spinner-tips"}
+{"id":"611df20ac2ea","tier":"S","cat":"legacy","zh":"realpath file 获取文件的绝对路径","en":"realpath to get absolute file path","src":"claude-code-spinner-tips"}
+{"id":"dca0f53710c0","tier":"S","cat":"legacy","zh":"alias c=claude 设置常用命令别名","en":"Set aliases for frequent commands in .zshrc","src":"claude-code-spinner-tips"}
+{"id":"5c6d0e156fe4","tier":"S","cat":"legacy","zh":"diff <(cmd1) <(cmd2) 比较两个命令的输出","en":"Process substitution for comparing outputs","src":"claude-code-spinner-tips"}
+{"id":"d892f442a07e","tier":"S","cat":"legacy","zh":"jq '.key' file.json 命令行 JSON 查询利器","en":"jq for command-line JSON processing","src":"claude-code-spinner-tips"}
+{"id":"6b2eba4eb350","tier":"S","cat":"legacy","zh":"watch -n 2 command 每 2 秒刷新命令输出","en":"watch to repeat commands at intervals","src":"claude-code-spinner-tips"}
+{"id":"fc7b711e4695","tier":"S","cat":"legacy","zh":"过早优化是万恶之源 - Knuth","en":"Premature optimization is the root of all evil","src":"claude-code-spinner-tips"}
+{"id":"c0c703fa5ce7","tier":"S","cat":"legacy","zh":"先让代码工作，再正确，最后快速","en":"Make it work, make it right, make it fast","src":"claude-code-spinner-tips"}
+{"id":"cac441d9b635","tier":"S","cat":"legacy","zh":"删除代码比写代码更有价值","en":"Deleting code is more valuable than writing it","src":"claude-code-spinner-tips"}
+{"id":"de34c05b8a5d","tier":"S","cat":"legacy","zh":"YAGNI: 不要提前实现用不到的功能","en":"You Aren't Gonna Need It","src":"claude-code-spinner-tips"}
+{"id":"aa80d4b329cb","tier":"S","cat":"legacy","zh":"Bug 不会凭空消失，找到根因","en":"Bugs don't vanish - find the root cause","src":"claude-code-spinner-tips"}
+{"id":"b501b83fb78c","tier":"S","cat":"legacy","zh":"代码被阅读的次数远多于编写的次数","en":"Code is read far more often than written","src":"claude-code-spinner-tips"}
+{"id":"5b93146f058f","tier":"S","cat":"legacy","zh":"最好的工具是你投入时间定制的工具","en":"The best tool is one you invest time customizing","src":"claude-code-spinner-tips"}
+{"id":"9d5371e97d40","tier":"S","cat":"legacy","zh":"个人化软件的时代已经到来","en":"The era of personalized software is here","src":"claude-code-spinner-tips"}
+{"id":"f7ac7bfa9511","tier":"S","cat":"legacy","zh":"在未知领域要更勇敢，迭代式解决问题","en":"Be braver in the unknown; iterate to solve problems","src":"claude-code-spinner-tips"}
+{"id":"cd698ba4da88","tier":"S","cat":"legacy","zh":"花时间做计划，但也要快速验证原型","en":"Plan carefully, but also prototype quickly","src":"claude-code-spinner-tips"}
+{"id":"55a8dfa418ca","tier":"S","cat":"legacy","zh":"分享知识，回馈社区，教学相长","en":"Share knowledge, give back, learn by teaching","src":"claude-code-spinner-tips"}
+{"id":"beb2bfe79684","tier":"S","cat":"legacy","zh":"给 AI 足够的上下文，回答质量翻倍","en":"Give AI enough context — quality doubles","src":"openclaw-waiting-tips"}
+{"id":"3549042faae0","tier":"S","cat":"legacy","zh":"一次只问一个问题，AI 回答更精准","en":"Ask one question at a time for better answers","src":"openclaw-waiting-tips"}
+{"id":"c2313a773e8f","tier":"S","cat":"legacy","zh":"不满意回答？换个角度重新问","en":"Not satisfied? Rephrase and ask again","src":"openclaw-waiting-tips"}
+{"id":"b9d1e179847b","tier":"S","cat":"legacy","zh":"让 AI 扮演专家角色，回答更专业","en":"Ask AI to role-play as an expert","src":"openclaw-waiting-tips"}
+{"id":"c4295392642e","tier":"S","cat":"legacy","zh":"用\"step by step\"让 AI 展示推理过程","en":"Use \"step by step\" for reasoning chains","src":"openclaw-waiting-tips"}
+{"id":"46f04b2ecba9","tier":"S","cat":"legacy","zh":"先让 AI 理解问题，再让它解决问题","en":"Let AI understand before solving","src":"openclaw-waiting-tips"}
+{"id":"14a69ed94e4a","tier":"S","cat":"legacy","zh":"给 AI 示例，few-shot 比 zero-shot 好","en":"Few-shot examples beat zero-shot prompts","src":"openclaw-waiting-tips"}
+{"id":"8f440ffc72f4","tier":"S","cat":"legacy","zh":"告诉 AI 输出格式，结构化回答更有用","en":"Specify output format for structured answers","src":"openclaw-waiting-tips"}
+{"id":"7dfaae2f24f1","tier":"S","cat":"legacy","zh":"长对话记得总结上文，避免 AI 遗忘","en":"Summarize context in long chats to prevent forgetting","src":"openclaw-waiting-tips"}
+{"id":"6c9125ad6335","tier":"S","cat":"legacy","zh":"AI 不确定时会编造，要求它说\"不知道\"","en":"AI may hallucinate — ask it to say \"I don't know\"","src":"openclaw-waiting-tips"}
+{"id":"9e8a45370ff0","tier":"S","cat":"legacy","zh":"复杂任务拆成多轮对话，效果更好","en":"Break complex tasks into multi-turn conversations","src":"openclaw-waiting-tips"}
+{"id":"7ee4e4320b52","tier":"S","cat":"legacy","zh":"让 AI 先列大纲，再逐步展开细节","en":"Ask AI for an outline first, then expand","src":"openclaw-waiting-tips"}
+{"id":"05fcff40c8e4","tier":"S","cat":"legacy","zh":"用对比提问: \"A 和 B 的区别是什么?\"","en":"Compare and contrast: \"What's the diff between A and B?\"","src":"openclaw-waiting-tips"}
+{"id":"50be6f58a251","tier":"S","cat":"legacy","zh":"让 AI 检查自己的回答是否有错","en":"Ask AI to verify its own answer","src":"openclaw-waiting-tips"}
+{"id":"e3d4a6c0c493","tier":"S","cat":"legacy","zh":"提供约束条件: 字数限制、语言、风格","en":"Add constraints: word limit, language, style","src":"openclaw-waiting-tips"}
+{"id":"d52e81bd4074","tier":"S","cat":"legacy","zh":"OpenClaw 支持多轮对话，保持上下文连贯","en":"OpenClaw supports multi-turn context","src":"openclaw-waiting-tips"}
+{"id":"9787b239f7e1","tier":"S","cat":"legacy","zh":"发送图片让 OpenClaw 识别和分析","en":"Send images for OpenClaw to analyze","src":"openclaw-waiting-tips"}
+{"id":"2baf03f83cae","tier":"S","cat":"legacy","zh":"长文本可以分段发送，最后说\"开始处理\"","en":"Split long text, then say \"start processing\"","src":"openclaw-waiting-tips"}
+{"id":"61272e9b7ce8","tier":"S","cat":"legacy","zh":"用 /help 查看所有可用命令","en":"Use /help to see all available commands","src":"openclaw-waiting-tips"}
+{"id":"adbec1059003","tier":"S","cat":"legacy","zh":"用 /clear 清除对话历史重新开始","en":"Use /clear to reset conversation history","src":"openclaw-waiting-tips"}
+{"id":"6bb575a7cf41","tier":"S","cat":"legacy","zh":"OpenClaw 可以翻译、写作、编程、分析数据","en":"OpenClaw can translate, write, code, analyze data","src":"openclaw-waiting-tips"}
+{"id":"1ad82ce220d7","tier":"S","cat":"legacy","zh":"发送文件让 OpenClaw 解读内容","en":"Send files for OpenClaw to interpret","src":"openclaw-waiting-tips"}
+{"id":"31397e8f5fdb","tier":"S","cat":"legacy","zh":"私聊和群聊中都可以 @OpenClaw","en":"@OpenClaw works in both DM and group chats","src":"openclaw-waiting-tips"}
+{"id":"c3b6c6bd6461","tier":"S","cat":"legacy","zh":"设置语言偏好获取更好的回复体验","en":"Set language preference for better responses","src":"openclaw-waiting-tips"}
+{"id":"b0718ca0db13","tier":"S","cat":"legacy","zh":"OpenClaw 记住本轮对话，充分利用多轮交互","en":"OpenClaw remembers current session — use multi-turn","src":"openclaw-waiting-tips"}
+{"id":"c8fcb0fe49ce","tier":"S","cat":"legacy","zh":"用 /model 切换不同的 AI 模型","en":"Use /model to switch AI models","src":"openclaw-waiting-tips"}
+{"id":"9b714e6a55c8","tier":"S","cat":"legacy","zh":"复杂问题分步提问，效果优于一次性提问","en":"Complex questions: ask step by step","src":"openclaw-waiting-tips"}
+{"id":"d12e6c81185a","tier":"S","cat":"legacy","zh":"发送语音消息，OpenClaw 也能理解","en":"Send voice messages — OpenClaw understands them too","src":"openclaw-waiting-tips"}
+{"id":"82653025eabc","tier":"S","cat":"legacy","zh":"用 /settings 自定义你的交互偏好","en":"Use /settings to customize your preferences","src":"openclaw-waiting-tips"}
+{"id":"dde32ea4d782","tier":"S","cat":"legacy","zh":"连续对话超过 20 轮建议 /clear 重新开始","en":"After 20+ turns, consider /clear for fresh start","src":"openclaw-waiting-tips"}
+{"id":"04a871acc659","tier":"S","cat":"legacy","zh":"用 AI 生成模板，再手动调整细节","en":"Use AI to generate templates, then fine-tune","src":"openclaw-waiting-tips"}
+{"id":"237e4d3c42a1","tier":"S","cat":"legacy","zh":"让 AI 帮你做代码审查","en":"Let AI review your code","src":"openclaw-waiting-tips"}
+{"id":"bee5768ef31c","tier":"S","cat":"legacy","zh":"用 AI 快速学习新概念: \"像我5岁一样解释\"","en":"Quick learning: \"Explain like I'm 5\"","src":"openclaw-waiting-tips"}
+{"id":"e1b51dc6ce6b","tier":"S","cat":"legacy","zh":"让 AI 生成测试数据和 mock 数据","en":"Ask AI to generate test data and mocks","src":"openclaw-waiting-tips"}
+{"id":"d788f1c91f5d","tier":"S","cat":"legacy","zh":"用 AI 写正则表达式比自己写快10倍","en":"AI writes regex 10x faster than you","src":"openclaw-waiting-tips"}
+{"id":"72699bfa95ca","tier":"S","cat":"legacy","zh":"让 AI 把会议记录整理成行动项","en":"Ask AI to extract action items from meeting notes","src":"openclaw-waiting-tips"}
+{"id":"6dc1b1153bec","tier":"S","cat":"legacy","zh":"用 AI 翻译技术文档，再人工校对","en":"AI-translate tech docs, then human-review","src":"openclaw-waiting-tips"}
+{"id":"33c5868c2e79","tier":"S","cat":"legacy","zh":"让 AI 帮你写 commit message","en":"Let AI write your commit messages","src":"openclaw-waiting-tips"}
+{"id":"8d5cb88863da","tier":"S","cat":"legacy","zh":"用 AI 将复杂概念做成思维导图文本版","en":"Use AI to create text-based mind maps","src":"openclaw-waiting-tips"}
+{"id":"b366a6f45cd5","tier":"S","cat":"legacy","zh":"发邮件前让 AI 帮你检查语法和语气","en":"Ask AI to proofread emails for tone and grammar","src":"openclaw-waiting-tips"}
+{"id":"818b028d2339","tier":"S","cat":"legacy","zh":"让 AI 帮你做竞品分析框架","en":"Ask AI to build a competitive analysis framework","src":"openclaw-waiting-tips"}
+{"id":"fde3822925fd","tier":"S","cat":"legacy","zh":"用 AI 批量处理格式转换任务","en":"Use AI for batch format conversion tasks","src":"openclaw-waiting-tips"}
+{"id":"5912488a8fb7","tier":"S","cat":"legacy","zh":"让 AI 帮你写 SQL 查询语句","en":"Let AI write SQL queries for you","src":"openclaw-waiting-tips"}
+{"id":"6e242dcffcbb","tier":"S","cat":"legacy","zh":"用 AI 做日报/周报的初稿","en":"Use AI to draft daily/weekly reports","src":"openclaw-waiting-tips"}
+{"id":"94c901db8427","tier":"S","cat":"legacy","zh":"让 AI 帮你排查错误日志","en":"Ask AI to analyze error logs","src":"openclaw-waiting-tips"}
+{"id":"064ed729ef69","tier":"S","cat":"legacy","zh":"System Prompt 定义 AI 人格和规则","en":"System prompt defines AI personality and rules","src":"openclaw-waiting-tips"}
+{"id":"8c3c3715f7e2","tier":"S","cat":"legacy","zh":"温度越低越确定，越高越有创意","en":"Lower temperature = deterministic, higher = creative","src":"openclaw-waiting-tips"}
+{"id":"c9ed8f41cbbf","tier":"S","cat":"legacy","zh":"Prompt 开头比结尾权重更大","en":"Beginning of prompt carries more weight than the end","src":"openclaw-waiting-tips"}
+{"id":"88c474bbb6d1","tier":"S","cat":"legacy","zh":"用 Markdown 格式化 prompt，AI 解析更好","en":"Format prompts with Markdown for better parsing","src":"openclaw-waiting-tips"}
+{"id":"83a8dde46fd1","tier":"S","cat":"legacy","zh":"Chain of Thought: 让 AI 一步步思考","en":"Chain of Thought: make AI think step by step","src":"openclaw-waiting-tips"}
+{"id":"1a92f89a478b","tier":"S","cat":"legacy","zh":"\"请以 JSON 格式回答\" 是最实用的约束","en":"\"Answer in JSON format\" is the most practical constraint","src":"openclaw-waiting-tips"}
+{"id":"a3bde83d3707","tier":"S","cat":"legacy","zh":"负面指令不如正面指令: 说\"做什么\"而非\"不做什么\"","en":"Positive instructions > negative: say what TO do","src":"openclaw-waiting-tips"}
+{"id":"61b1025c9585","tier":"S","cat":"legacy","zh":"用分隔符标记输入区域: --- 或 ```","en":"Use delimiters to mark input sections: --- or ```","src":"openclaw-waiting-tips"}
+{"id":"659c87d2063d","tier":"S","cat":"legacy","zh":"ReAct 模式: 思考-行动-观察循环","en":"ReAct pattern: Think-Act-Observe loop","src":"openclaw-waiting-tips"}
+{"id":"00bd7015c2e4","tier":"S","cat":"legacy","zh":"Prompt 越具体，AI 越少猜测","en":"More specific prompts = less AI guessing","src":"openclaw-waiting-tips"}
+{"id":"6ccd5ba6d106","tier":"S","cat":"legacy","zh":"给 AI 一个\"退出条件\"防止无限循环","en":"Give AI an exit condition to prevent loops","src":"openclaw-waiting-tips"}
+{"id":"b6e5cf99450d","tier":"S","cat":"legacy","zh":"用英文写 prompt 通常效果更好","en":"English prompts often perform better","src":"openclaw-waiting-tips"}
+{"id":"5fb2176304c8","tier":"S","cat":"legacy","zh":"先写一个糟糕的 prompt，再迭代优化","en":"Start with a bad prompt, then iterate","src":"openclaw-waiting-tips"}
+{"id":"987ddff5c1f2","tier":"S","cat":"legacy","zh":"Meta-prompting: 让 AI 帮你写更好的 prompt","en":"Meta-prompting: ask AI to improve your prompt","src":"openclaw-waiting-tips"}
+{"id":"f45197d161ed","tier":"S","cat":"legacy","zh":"设定输出长度: \"用3句话总结\"","en":"Set output length: \"Summarize in 3 sentences\"","src":"openclaw-waiting-tips"}
+{"id":"7c05d4a4d06b","tier":"S","cat":"legacy","zh":"AI 是工具不是答案，最终决策在你","en":"AI is a tool, not the answer — you decide","src":"openclaw-waiting-tips"}
+{"id":"9ab3fde83555","tier":"S","cat":"legacy","zh":"好的提问是一种超能力","en":"Asking good questions is a superpower","src":"openclaw-waiting-tips"}
+{"id":"ed84021731c7","tier":"S","cat":"legacy","zh":"AI 让每个人都有了一个不知疲倦的助手","en":"AI gives everyone a tireless assistant","src":"openclaw-waiting-tips"}
+{"id":"bcd762134b2a","tier":"S","cat":"legacy","zh":"不要害怕试错，AI 回答不满意就重来","en":"Don't fear trial and error — just retry","src":"openclaw-waiting-tips"}
+{"id":"cf26740838b7","tier":"S","cat":"legacy","zh":"学会和 AI 协作是这个时代的核心技能","en":"AI collaboration is THE skill of this era","src":"openclaw-waiting-tips"}
+{"id":"ac18587c4f36","tier":"S","cat":"legacy","zh":"AI 越强大，人类判断力越重要","en":"The stronger AI gets, the more human judgment matters","src":"openclaw-waiting-tips"}
+{"id":"d8b6b8776f0e","tier":"S","cat":"legacy","zh":"先理解原理，再用 AI 加速执行","en":"Understand principles first, then use AI to accelerate","src":"openclaw-waiting-tips"}
+{"id":"ff55e68f4555","tier":"S","cat":"legacy","zh":"AI 的输出质量 = 你的输入质量","en":"AI output quality = your input quality","src":"openclaw-waiting-tips"}
+{"id":"8015e6a1089d","tier":"S","cat":"legacy","zh":"自动化重复劳动，把创造力留给自己","en":"Automate repetitive work, save creativity for yourself","src":"openclaw-waiting-tips"}
+{"id":"a4cfe2e96ac7","tier":"S","cat":"legacy","zh":"未来属于会使用工具的人","en":"The future belongs to those who master their tools","src":"openclaw-waiting-tips"}
+{"id":"26ed6a0260f6","tier":"S","cat":"legacy","zh":"每天花 10 分钟学一个新的 AI 技巧","en":"Spend 10 minutes daily learning a new AI trick","src":"openclaw-waiting-tips"}
+{"id":"aa26aa0faa92","tier":"S","cat":"legacy","zh":"知识的半衰期在缩短，持续学习是唯一出路","en":"Knowledge half-life is shrinking — keep learning","src":"openclaw-waiting-tips"}
+{"id":"40d48b881a69","tier":"S","cat":"legacy","zh":"用 AI 不是偷懒，是高效利用时间","en":"Using AI isn't lazy — it's efficient time management","src":"openclaw-waiting-tips"}
+{"id":"4888c9084c3a","tier":"S","cat":"legacy","zh":"分享你的 AI 使用心得，帮助更多人","en":"Share your AI tips to help others","src":"openclaw-waiting-tips"}
+{"id":"9bd9438a6106","tier":"S","cat":"legacy","zh":"保持好奇心，AI 世界每天都在进化","en":"Stay curious — the AI world evolves daily","src":"openclaw-waiting-tips"}
+{"id":"4672af70ee0d","tier":"S","cat":"legacy","zh":"Esc×2 打开 /rewind 菜单，撤销代码或对话","en":"Press Esc twice to open /rewind menu","src":"i18n-spinner-tips"}
+{"id":"55fad3f84c9a","tier":"S","cat":"legacy","zh":"Shift+Tab 循环: 普通→自动接受→计划模式","en":"Shift+Tab cycles Normal → Auto → Plan","src":"i18n-spinner-tips"}
+{"id":"0835fa7d92c7","tier":"S","cat":"legacy","zh":"/compact 压缩对话，释放上下文空间","en":"/compact to free up context window","src":"i18n-spinner-tips"}
+{"id":"bb68f5e22c3a","tier":"S","cat":"legacy","zh":"/clear 新任务前清空对话，省 token","en":"/clear before new tasks to save tokens","src":"i18n-spinner-tips"}
+{"id":"2d9b55138142","tier":"S","cat":"legacy","zh":"/cost 查看本次会话 token 用量和费用","en":"/cost to check session token usage","src":"i18n-spinner-tips"}
+{"id":"bfa8c79b00c2","tier":"S","cat":"legacy","zh":"/fast 切换快速模式，同模型更快输出","en":"/fast toggles Fast Mode, same model faster","src":"i18n-spinner-tips"}
+{"id":"bdc2a152194e","tier":"S","cat":"legacy","zh":"/plan 进入只读计划模式，不改代码","en":"/plan for read-only planning mode","src":"i18n-spinner-tips"}
+{"id":"581ef1d2abe2","tier":"S","cat":"legacy","zh":"# 前缀将内容保存到项目记忆","en":"# prefix saves to project memory","src":"i18n-spinner-tips"}
+{"id":"96dba8104cb4","tier":"S","cat":"legacy","zh":"! 前缀直接执行 shell 命令","en":"! prefix runs shell commands directly","src":"i18n-spinner-tips"}
+{"id":"d5142280f99c","tier":"S","cat":"legacy","zh":"@ 引用文件，Claude 自动读取","en":"@ to reference files for Claude to read","src":"i18n-spinner-tips"}
+{"id":"8e6e15151d2b","tier":"S","cat":"legacy","zh":"claude -p 非交互式运行，适合脚本","en":"claude -p for non-interactive scripting","src":"i18n-spinner-tips"}
+{"id":"222669ef741c","tier":"S","cat":"legacy","zh":"claude -c 继续上次会话","en":"claude -c to resume last session","src":"i18n-spinner-tips"}
+{"id":"b54fc1a14c41","tier":"S","cat":"legacy","zh":"CLAUDE.md 设项目规则，每次自动加载","en":"CLAUDE.md for persistent project rules","src":"i18n-spinner-tips"}
+{"id":"89ea2bb6a542","tier":"S","cat":"legacy","zh":"大问题拆小任务，Claude 表现更好","en":"Break large problems into smaller tasks","src":"i18n-spinner-tips"}
+{"id":"4be9ba874f46","tier":"S","cat":"legacy","zh":"先写测试再让 Claude 实现，TDD 效率高","en":"Write tests first, let Claude implement (TDD)","src":"i18n-spinner-tips"}
+{"id":"f0e0eb0b536b","tier":"S","cat":"legacy","zh":"git diff --stat 只看修改了哪些文件","en":"git diff --stat for file-level summary","src":"i18n-spinner-tips"}
+{"id":"c0ebee0b30f4","tier":"S","cat":"legacy","zh":"structuredClone(obj) 原生深拷贝","en":"Native deep clone in JavaScript (ES2022)","src":"i18n-spinner-tips"}
+{"id":"b69ca83bc454","tier":"S","cat":"legacy","zh":"Object.groupBy(arr, fn) 一行分组","en":"Native array grouping (ES2024)","src":"i18n-spinner-tips"}
+{"id":"64f3a0775b2c","tier":"S","cat":"legacy","zh":"?.可选链 + ??空值合并 = 安全取值","en":"Optional chaining + nullish coalescing","src":"i18n-spinner-tips"}
+{"id":"8e155dcc5be6","tier":"S","cat":"legacy","zh":"f'{var=}' 自动打印变量名和值","en":"Python f-string = for debug printing","src":"i18n-spinner-tips"}
+{"id":"832bf9b6bd59","tier":"S","cat":"legacy","zh":"pathlib.Path 替代 os.path 更优雅","en":"pathlib for modern Python path handling","src":"i18n-spinner-tips"}
+{"id":"ab3f503ae632","tier":"S","cat":"legacy","zh":"jq '.key' file.json 命令行 JSON 查询","en":"jq for command-line JSON processing","src":"i18n-spinner-tips"}
+{"id":"0a6f1265bbda","tier":"S","cat":"legacy","zh":"先让代码跑起来，再优化","en":"Make it work, make it right, make it fast","src":"i18n-spinner-tips"}

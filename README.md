@@ -56,8 +56,9 @@ node adapters/cli/waitread.mjs progress
 
 ```
 core/                 纯逻辑：分档、选条、冷却（零依赖、可单测）
-content/tips.jsonl    339 条（S 269 / M 59 / L 11），中英双语
+content/tips.jsonl    553 条（S 470 / M 72 / L 11），中英双语
 content/booklets/     两本小册子：vibe coding 六条规矩 / AI 协作五种失败
+legacy/               2026 之前在 Windows 做的四套旧版（归档，只读），见 legacy/README.md
 adapters/dsh-wait-tips/   DSH 插件（Host RPC + Client 渲染）
 adapters/claude/      Claude Code 配置注入
 adapters/cli/         waitread CLI（旁路宿主用）
@@ -65,6 +66,8 @@ docs/                 设计裁决、宿主矩阵、内容规范、赞助位规�
 ```
 
 ## 内容
+
+`content/tips.jsonl` 是唯一真相源；旧版四套档案的内容已用 `scripts/import-legacy.mjs` 合并进来（幂等）。
 
 一条内容 = `id`（文本哈希）+ `tier`（S/M/L）+ `cat` + `zh` + `en` + 可选 `booklet/order`。规范见 [docs/CONTENT.md](docs/CONTENT.md)。
 
