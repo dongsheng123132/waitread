@@ -32,6 +32,7 @@ export function mixWeights(tips, mix) {
   return weights
 }
 const CORPUS = path.join(HERE, 'data', 'tips.jsonl')
+const CURATED = path.join(HERE, 'data', 'curated.json')
 /** User-owned files: edit them with any editor; the plugin only reads. */
 const CONFIG_DIR = path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config'), 'waitread')
 const CUSTOM = path.join(CONFIG_DIR, 'tips.jsonl')
@@ -51,6 +52,11 @@ const DEFAULT_CONFIG = {
   displayTier: 'S',
   /** "auto" follows the client's DSH language; "zh" / "en" force one. */
   lang: 'auto',
+  /**
+   * `curated` rotates only the hand-picked set (content/curated.json): universal,
+   * philosophical, one line. `all` falls back to the whole corpus minus excludeCats.
+   */
+  collection: 'curated',
   /**
    * Which kind of line deserves the wait. Judgment and craft outrank vendor
    * facts, and tool details sit in the middle: the product is "how to get
@@ -95,12 +101,28 @@ function loadCorpus(file) {
 }
 
 /**
+ * Ids of the curated collection, or null when absent (then the whole corpus is used).
+ * @param {string} file
+ */
+function loadCurated(file) {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'))
+    return Array.isArray(parsed.ids) && parsed.ids.length ? new Set(parsed.ids) : null
+  } catch {
+    return null
+  }
+}
+
+/**
  * @param {import('@deepseek-ai/cordis').Context} ctx
  * @param {{idleMs?: number, cooldownDays?: number}} [config]
  */
 export function apply(ctx, config = {}) {
   const cfg = { ...DEFAULT_CONFIG, ...config }
-  const tips = loadCorpus(CORPUS)
+  const allTips = loadCorpus(CORPUS)
+  const curatedIds = loadCurated(CURATED)
+  const picked = cfg.collection === 'curated' && curatedIds ? allTips.filter((t) => curatedIds.has(t.id)) : allTips
+  const tips = picked.length ? picked : allTips
   /**
    * sessionId -> { start: busy-since, last: last event seen }.
    * The tier is measured from `start`, never from `last`: a streaming Turn emits

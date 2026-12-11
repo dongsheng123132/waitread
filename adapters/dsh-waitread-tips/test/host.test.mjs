@@ -113,6 +113,16 @@ test('legacy cheatsheet entries do not rotate in the DSH line', async () => {
   assert.notEqual(tip.cat, 'legacy')
 })
 
+test('default collection only rotates the curated set', async () => {
+  const curated = new Set(JSON.parse(fs.readFileSync(new URL('../data/curated.json', import.meta.url), 'utf8')).ids)
+  const host = mount()
+  host.emit({ id: 's8' }, { type: 'turn/start' })
+  await wait(5200)
+  const tip = (await host.call('state')).body.result.value.tip
+  assert.ok(tip, 'a line is shown')
+  assert.ok(curated.has(tip.id), `picked ${tip.id} outside the curated collection`)
+})
+
 test('turn/end retracts the line immediately', async () => {
   const host = mount()
   host.emit({ id: 's2' }, { type: 'turn/start' })

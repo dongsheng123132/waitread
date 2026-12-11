@@ -34,6 +34,15 @@ gh repo view --web
 gh api repos/<owner>/waitread --jq '.license.spdx_id,.size'
 ```
 
+## 2.5 插件索引（让「发现」页能收到）
+
+仓库根 `plugin-index.json` 是 DSH 官方实验市场（Discover）的索引格式 1：用户把它当索引源 URL 加进去
+（`https://raw.githubusercontent.com/<owner>/waitread/master/plugin-index.json`）就能在「发现」里看到并安装。
+
+格式要点（以 `@deepseek-ai/dsh-plugin-market-index` 校验器为准）：`format: 1`、`plugins[].versions[].source`
+用 `git` + 40 位 commit + `path`，或 `npm` + 版本号；`versions` 按 SemVer 降序；`engines.dsh` 写宿主兼容区间。
+每次发版都要把 `plugin-index.json` 里的 `version` / `commit` / `publishTimestamp` 更新为新提交。
+
 ## 3. 从 GitHub 装一遍（验证发布物可用）
 
 ```bash
