@@ -363,3 +363,19 @@ B（只发原创 + 新写条目）。默认建议 A。
   所以 14 条的 philosophy 和 312 条的 ai 拿到的份额一样大（否则大池子永远压死小池子）。
 - 新增回归测试：类别占比按输出算、不按条数算（`npm test` 21/21）。
 - 想恢复均匀轮播：patch config 里传 `catMix: {}`；想要纯心法：`catMix: {philosophy:0.5, craft:0.5}`。
+
+
+## 20. v0.4.0：精品化 + 上架索引（2026-12-11 18:0x）
+
+- **出处查证**：用户点名那句「删代码比写代码更能提升系统质量」出自社区合集
+  `claude-spinner-tips`（本仓 `legacy/claude-code-spinner-tips/tips/wisdom.txt` 原句是「删除代码比写代码更有价值」），
+  不是本仓原创；`src` 字段已如实标注。
+- **精品化**：codex 从 703 条里按「通用 / 哲理 / ≤34 字 / 不重复」筛出 **85 条**（中位 24 字，零厂商名），
+  写进 `content/curated.json`；插件 `collection: 'curated'` 默认只轮播它，`'all'` 放开全库。
+  另有 21 条「差一点」清单待改写（`/tmp/near-miss-by-codex.json`，未入库）。
+- **上架索引**：仓库根 `plugin-index.json`（格式 1），用宿主自带的
+  `@deepseek-ai/dsh-plugin-market-index` 校验器验出 **VALID**，并生成了安装 spec；
+  实装验证：用该 spec 装 → 启动 → `/wait-tips/state` 401 → `/wait-tips/progress` 报 **total: 85**（精选集生效）。
+- **收录现状**：awesome-dsh-plugin（26k★）本身也是一个格式 1 索引，规则是「`dsh plugin add` 装得上、
+  描述属实、分类正确、在维护」；其索引条目优先收 **npm 已发布**的包，GitHub-only 条目以命令形式收录。
+  → 下一步二选一：提 PR 走 GitHub-only 条目，或先 `npm publish`（需用户给 OTP）。
