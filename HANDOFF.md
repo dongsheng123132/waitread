@@ -225,3 +225,14 @@ index render, so a reload always boots against the live composition"* —— 图
 
 `npm test` 17/17（新增“路由可达 / 401 / 404 / 非 POST 405”四条），`scripts/check.mjs` 全绿。
 **还差最后一步**：桌面 App 再重启一次（host 半模块已改，必须重新 import），然后跑一个 >6 秒的任务看灰字。
+
+
+### 12.1 验收通过（2026-12-11 16:14，重启后）
+
+- `POST http://127.0.0.1:<port>/wait-tips/state`（不带 cookie）→ **401**，与 `/api/*` 同档；
+  对照修复前是 **405**（路由不存在）。路由已挂上。
+- `~/.config/waitread/state.json` 生成，`seen` **19 条**，时间跨度 **13:33 → 16:14**（跨多次重启稳定出条）：
+  说明客户端在轮询、宿主在选条并落状态，整条「session 事件 → RPC → 渲染 → 记录」闭环成立。
+- `npm test` 17/17、`scripts/check.mjs` 全绿；语料 624 条（含 39 条 `dsh`）。
+
+**这条功能至此从「纸面验收」变成「运行验收」。**
