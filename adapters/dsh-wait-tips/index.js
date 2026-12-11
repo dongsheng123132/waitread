@@ -13,7 +13,7 @@ import { readState, writeState, markSeen } from './lib/state.mjs'
 
 export const name = 'dsh-wait-tips'
 /** No host service is required: session events and the RPC face are enough. */
-export const inject = []
+export const inject = ['connection', 'webServer']
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const CORPUS = path.join(HERE, 'data', 'tips.jsonl')
@@ -115,22 +115,61 @@ export function apply(ctx, config = {}) {
     return { running: true, elapsed, tier, tip: { id, zh, en, cat, tier: tipTier, booklet: booklet ?? null } }
   }
 
-  ctx.inject(['connection'], (inner) => {
-    inner.connection.rpc.handle('/wait-tips', (endpoint, payload) => {
-      const args = (payload && payload.args) || {}
-      try {
-        if (endpoint === 'state') return { ok: true, value: stateReply() }
-        if (endpoint === 'progress') return { ok: true, value: progress() }
-        if (endpoint === 'mute') {
-          const state = readState()
-          state.muted = args.muted !== false
-          writeState(state)
-          return { ok: true, value: progress() }
-        }
-        return { ok: false, error: { code: 'unknown-endpoint', message: `unknown endpoint: ${endpoint}` } }
-      } catch (error) {
-        return { ok: false, error: { code: 'wait-tips-failed', message: String(error?.message ?? error) } }
-      }
+  /**
+   * A plugin cannot use `connection.rpc.handle` here: that helper reads
+   * `owner.webServer` on the *consuming* context, where `webServer` is not
+   * visible (verified: it throws "cannot get property webServer without
+   * inject"). Mount the route on `webServer` directly, in a context that did
+   * inject it — the same shape `client-connection` uses for `/api`.
+   */
+  function registerRpc() {
+    ctx.inject(['webServer'], (web) => {
+      web.effect(() => web.webServer.register({
+        kind: 'prefix',
+        path: '/wait-tips',
+        handler: async (req, res) => {
+          const send = (status, body) => {
+            res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' })
+            res.end(JSON.stringify(body))
+          }
+          if (req.method !== 'POST') return send(405, { error: 'method not allowed' })
+          // Same browser-trust fence the built-in /api route uses; the route lives
+          // on loopback, but an unauthenticated one would be reachable by any local
+          // process, so reuse the host's own admission check.
+          try {
+            const admission = ctx.connection.admit(req)
+            if (admission && admission.rejection) return send(admission.rejection, { error: admission.rejection === 401 ? 'unauthorized' : 'forbidden' })
+          } catch {
+            // A host without the browser fence (older build) keeps serving loopback only.
+          }
+          const endpoint = new URL(req.url, 'http://localhost').pathname.slice('/wait-tips/'.length)
+          let body = ''
+          try {
+            for await (const chunk of req) body += chunk
+          } catch {
+            return send(400, { error: 'unreadable body' })
+          }
+          let message
+          try { message = JSON.parse(body) } catch { return send(400, { error: 'body is not JSON' }) }
+          const args = (message && message.payload && message.payload.args) || {}
+          try {
+            let value
+            if (endpoint === 'state') value = { ok: true, value: stateReply() }
+            else if (endpoint === 'progress') value = { ok: true, value: progress() }
+            else if (endpoint === 'mute') {
+              const state = readState()
+              state.muted = args.muted !== false
+              writeState(state)
+              value = { ok: true, value: progress() }
+            } else return send(404, { error: `unknown endpoint: ${endpoint}` })
+            return send(200, { type: 'server-response', rpcId: message.rpcId, result: value })
+          } catch (error) {
+            return send(200, { type: 'server-response', rpcId: message.rpcId, result: { ok: false, error: { code: 'wait-tips-failed', message: String(error && error.message || error) } } })
+          }
+        },
+      }), 'wait-tips: rpc route')
     })
-  })
+  }
+
+  registerRpc()
 }

@@ -1,10 +1,14 @@
 /**
  * Host-half behaviour under a real event stream.
  *
- * The regression this file exists for: a streaming Turn emits `session/event`
- * every few hundred ms. When `since` was refreshed on every event, elapsed time
- * never reached the 5s threshold and the line never rendered — the plugin looked
- * "installed but silent". Tiers must be measured from the moment the Turn starts.
+ * Two regressions live here:
+ *  1. Tiers were measured from the latest event, so a streaming Turn kept
+ *     elapsed under 5s and the line never appeared. Tiers now count from the
+ *     moment the Turn started (`start`), while the idle timeout uses `last`.
+ *  2. The RPC route was registered through `connection.rpc.handle`, which reads
+ *     `owner.webServer` on a context that cannot see it and threw at boot
+ *     ("cannot get property webServer without inject"). The route is now mounted
+ *     directly on `webServer` and fenced by `connection.admit`.
  */
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -17,30 +21,53 @@ process.env.WAITREAD_STATE = stateFile
 
 const { apply } = await import('../index.js')
 
-/** Mount the host half on a fake Cordis context and return the RPC face. */
+/** Mount the host half on a fake Cordis context and drive its HTTP route. */
 function mount(config) {
   fs.rmSync(stateFile, { force: true }) // every test starts from a clean reading state
   let emit = () => {}
-  let rpc = null
+  const routes = []
+  const web = {
+    effect: (fn) => fn(),
+    webServer: { register: (route) => { routes.push(route); return () => {} } },
+  }
   const ctx = {
     on(name, fn) { if (name === 'session/event') emit = fn },
     inject(names, fn) {
-      assert.deepEqual(names, ['connection'])
-      fn({ connection: { rpc: { handle(_channel, handler) { rpc = handler } } } })
+      assert.deepEqual(names, ['webServer'], 'the route is mounted on webServer')
+      fn(web)
     },
+    connection: { admit: () => ({ peer: { principal: { kind: 'owner' } } }) },
   }
   apply(ctx, config)
+  const route = routes[0]
+  assert.ok(route, 'a route is registered')
   return {
     emit: (session, event) => emit(session, event),
-    call: (endpoint, args = {}) => rpc(endpoint, { args }),
+    route,
+    async call(endpoint, args = {}) {
+      const body = JSON.stringify({ type: 'client-request', rpcId: 't', method: endpoint, payload: { args } })
+      const req = {
+        method: 'POST',
+        url: `/wait-tips/${endpoint}`,
+        headers: { 'content-type': 'application/json' },
+        async *[Symbol.asyncIterator]() { yield Buffer.from(body) },
+      }
+      let status = 0
+      let payload = ''
+      const res = { writeHead(s) { status = s }, end(s) { payload = s } }
+      await route.handler(req, res)
+      return { status, body: payload ? JSON.parse(payload) : null }
+    },
   }
 }
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
-test('idle: nothing is advertised', () => {
+test('route is reachable and reports idle', async () => {
   const host = mount()
-  assert.deepEqual(host.call('state'), { ok: true, value: { running: false } })
+  const { status, body } = await host.call('state')
+  assert.equal(status, 200)
+  assert.deepEqual(body.result, { ok: true, value: { running: false } })
 })
 
 test('a streaming turn still reaches tier S after 5s of busy time', async () => {
@@ -50,9 +77,9 @@ test('a streaming turn still reaches tier S after 5s of busy time', async () => 
   const pump = setInterval(() => host.emit({ id: 's1' }, { type: 'step/start' }), 300)
   try {
     await wait(3000)
-    assert.equal(host.call('state').value.tip, null, 'no line before the 5s threshold')
+    assert.equal((await host.call('state')).body.result.value.tip, null, 'no line before the 5s threshold')
     await wait(2800)
-    const value = host.call('state').value
+    const value = (await host.call('state')).body.result.value
     assert.equal(value.running, true)
     assert.equal(value.tier, 'S')
     assert.ok(value.tip && value.tip.id, 'a line is shown')
@@ -67,35 +94,63 @@ test('turn/end retracts the line immediately', async () => {
   host.emit({ id: 's2' }, { type: 'turn/start' })
   await wait(20)
   host.emit({ id: 's2' }, { type: 'turn/end' })
-  assert.deepEqual(host.call('state'), { ok: true, value: { running: false } })
+  assert.deepEqual((await host.call('state')).body.result, { ok: true, value: { running: false } })
 })
 
 test('silence longer than idleMs ends the episode', async () => {
   const host = mount({ idleMs: 100 })
   host.emit({ id: 's3' }, { type: 'turn/start' })
   await wait(250)
-  assert.equal(host.call('state').value.running, false)
+  assert.equal((await host.call('state')).body.result.value.running, false)
 })
 
 test('mute suppresses the line but keeps the session busy', async () => {
   const host = mount()
-  host.call('mute', { muted: true })
+  await host.call('mute', { muted: true })
   host.emit({ id: 's4' }, { type: 'turn/start' })
   await wait(5200) // past the hidden tier, where a tip would otherwise be chosen
-  const value = host.call('state').value
+  const value = (await host.call('state')).body.result.value
   assert.equal(value.running, true)
   assert.equal(value.tip, null)
   assert.equal(value.muted, true)
-  const progress = host.call('progress').value
-  assert.equal(progress.muted, true)
-  host.call('mute', { muted: false })
+  assert.equal((await host.call('progress')).body.result.value.muted, true)
+  await host.call('mute', { muted: false })
 })
 
 test('one line per episode: polling does not burn the corpus', async () => {
   const host = mount()
   host.emit({ id: 's5' }, { type: 'turn/start' })
   await wait(5200)
-  const first = host.call('state').value.tip
-  const second = host.call('state').value.tip
+  const first = (await host.call('state')).body.result.value.tip
+  const second = (await host.call('state')).body.result.value.tip
   assert.equal(first.id, second.id)
+  const progress = (await host.call('progress')).body.result.value
+  assert.ok(progress.total > 0)
+})
+
+test('unknown endpoints and non-POST requests are refused', async () => {
+  const host = mount()
+  const unknown = await host.call('nope')
+  assert.equal(unknown.status, 404)
+  let status = 0
+  const res = { writeHead(s) { status = s }, end() {} }
+  await host.route.handler({ method: 'GET', url: '/wait-tips/state', headers: {} }, res)
+  assert.equal(status, 405)
+})
+
+test('a rejected browser peer gets 401, not tips', async () => {
+  fs.rmSync(stateFile, { force: true })
+  const routes = []
+  const web = { effect: (fn) => fn(), webServer: { register: (r) => { routes.push(r); return () => {} } } }
+  apply({
+    on() {},
+    inject(names, fn) { fn(web) },
+    connection: { admit: () => ({ rejection: 401 }) },
+  }, {})
+  const body = JSON.stringify({ type: 'client-request', rpcId: 't', method: 'state', payload: { args: {} } })
+  const req = { method: 'POST', url: '/wait-tips/state', headers: {}, async *[Symbol.asyncIterator]() { yield Buffer.from(body) } }
+  let status = 0
+  const res = { writeHead(s) { status = s }, end() {} }
+  await routes[0].handler(req, res)
+  assert.equal(status, 401)
 })

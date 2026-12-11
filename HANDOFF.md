@@ -181,3 +181,47 @@ index render, so a reload always boots against the live composition"* —— 图
 - **闸门加硬**（`scripts/check.mjs`）：`cat` 白名单、S≤40/M≤140/L≤300、`id === sha1(zh)[:12]`、
   `en` 无中文且 ≤95 字符、非 booklet 必须有 `en`。14 条 booklet 的历史 id 已按新规重算。
 - 生效方式：插件把语料烤进 `adapters/dsh-wait-tips/data/tips.jsonl`（build 已跑），**宿主需重启一次**才会读到新库。
+
+
+## 12. 重启后仍然没字 → 真根因（2026-12-11 12:4x，隔离实例实测）
+
+**现象**：App 重启（新端口 62771）后依旧看不到灰字；`~/.config/waitread/state.json` 从未生成。
+
+**取证链**
+
+1. 渲染层已加载：`~/Library/Application Support/@deepseek-ai/dsh-desktop/Code Cache/js/` 里重启后 12:36
+   仍有 `dsh-wait-tips` 的 V8 字节码缓存 → 客户端 bundle 被取回并编译过。
+2. 宿主路由没注册：`POST /wait-tips/state` 返回 **405**（对照 `POST /api/*` 返回 401），说明 webServer
+   上根本没有这条 prefix 路由。
+3. 隔离实例复现（`dsh web --profile web` + 装同一插件）拿到确切异常：
+   `[waitread] rpc.handle THREW: cannot get property "webServer" without inject`。
+
+**根因**：`connection.rpc.handle()` 在 `register()` 里读 `owner.webServer`，而 `owner` 是**消费方 context**
+（Cordis traceable 把 `.ctx` 重绑到读取方，且有 shadow 时取原型），不是插件自己的 fiber context。
+所以无论插件把 `connection` / `webServer` 写在 `inject` 里还是用 `ctx.inject([...])` 包起来，都拿不到
+`webServer` → 抛错 → 路由没注册 → 客户端 `catch` 静默降级 → 永远 `tip=null`、永远不写 state.json。
+
+> 教训：上一轮 agy 提过这条（“rpc.handle 里 owner.webServer 未 inject 会抛错”），我用一个玩具 cordis 脚本
+> 证伪了它——玩具里 owner 恰好落在能拿 webServer 的 context 上，与真实插件 fiber 不同。**复刻玩具不能代替
+> 真机复现**；这次用 `dsh web` 起真宿主才定位到。这一条应按 agy 原判记为真。
+
+**修法**（`adapters/dsh-wait-tips/index.js`）
+
+- 不再用 `connection.rpc.handle`；改成 `ctx.inject(['webServer'], web => web.webServer.register({kind:'prefix',
+  path:'/wait-tips', handler}))`，与 `client-connection` 挂 `/api` 的写法同源。
+- handler 里自解析 JSON、按 `{type:'server-response', rpcId, result:{ok,value}}` 回包（客户端协议未变）。
+- 用 `ctx.connection.admit(req)` 复用宿主浏览器鉴权：无 cookie → **401**（实测），不再裸奔。
+- `export const inject = ['connection', 'webServer']`。
+
+**验收**（隔离实例实测）
+
+| 请求 | 结果 |
+|---|---|
+| `POST /wait-tips/state`（无 cookie） | 401 `{"error":"unauthorized"}` |
+| `POST /wait-tips/state`（带 cookie） | 200 `{"ok":true,"value":{"running":false}}` |
+| `POST /wait-tips/progress` | 200 `total: 624` |
+| `POST /wait-tips/mute` | 200 `muted:true` |
+| `POST /wait-tips/nope` | 404 |
+
+`npm test` 17/17（新增“路由可达 / 401 / 404 / 非 POST 405”四条），`scripts/check.mjs` 全绿。
+**还差最后一步**：桌面 App 再重启一次（host 半模块已改，必须重新 import），然后跑一个 >6 秒的任务看灰字。
