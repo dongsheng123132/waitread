@@ -1,0 +1,27 @@
+{
+  "name": "dsh-wait-tips",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "While the agent thinks, read one useful line: engineering craft, vibe-coding rules, AI philosophy. Nothing when idle.",
+  "keywords": ["dsh-plugin", "waiting", "tips", "learning"],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": ["index.js", "client.js", "cordis.patch.yml", "lib", "data", "locale", "docs", "icon.svg"],
+  "dsh": {
+    "engines": { "dsh": ">=0.2.2-alpha.0 <0.3.0" },
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-conversation"]
+    }
+  },
+  "scripts": { "prepack": "node scripts/check.mjs" },
+  "license": "MIT"
+}

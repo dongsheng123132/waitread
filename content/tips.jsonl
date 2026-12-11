@@ -1,0 +1,339 @@
+{"id": "bec9b87fd663", "tier": "M", "cat": "ai", "zh": "Transformer 的核心是自注意力机制（Self-Attention）", "en": "Transformer's core is the Self-Attention mechanism", "src": "claude-spinner-tips"}
+{"id": "eca71c1dc57d", "tier": "S", "cat": "ai", "zh": "Token 不等于单词：一个英文单词可能是 1-3 个 token", "en": "Tokens ≠ words: one English word may be 1-3 tokens", "src": "claude-spinner-tips"}
+{"id": "c47df391ac6f", "tier": "S", "cat": "ai", "zh": "Temperature 控制输出随机性：0 确定性，1 更有创意", "en": "Temperature controls randomness: 0 is deterministic, 1 is creative", "src": "claude-spinner-tips"}
+{"id": "30802dca171a", "tier": "S", "cat": "ai", "zh": "Top-p（核采样）比 top-k 更灵活地控制输出多样性", "en": "Top-p (nucleus sampling) is more flexible than top-k for diversity", "src": "claude-spinner-tips"}
+{"id": "cdeaf73171c6", "tier": "S", "cat": "ai", "zh": "RAG = 检索增强生成，先搜索再回答，减少幻觉", "en": "RAG = Retrieval Augmented Generation — search then answer, less hallucination", "src": "claude-spinner-tips"}
+{"id": "3052634f7388", "tier": "S", "cat": "ai", "zh": "向量数据库存储 embeddings，用于语义搜索", "en": "Vector databases store embeddings for semantic search", "src": "claude-spinner-tips"}
+{"id": "5d496c3d009f", "tier": "S", "cat": "ai", "zh": "Embedding 将文本映射到高维向量空间，语义相近的向量距离近", "en": "Embeddings map text to high-dim vectors — similar meanings are close", "src": "claude-spinner-tips"}
+{"id": "5c459f66f6f5", "tier": "M", "cat": "ai", "zh": "Chain of Thought（CoT）让 LLM 分步推理，提升准确率", "en": "Chain of Thought (CoT) enables step-by-step LLM reasoning", "src": "claude-spinner-tips"}
+{"id": "d7e941bc090b", "tier": "S", "cat": "ai", "zh": "Few-shot 给几个例子，Zero-shot 不给例子，直接问", "en": "Few-shot gives examples; Zero-shot asks directly without examples", "src": "claude-spinner-tips"}
+{"id": "e0199e060579", "tier": "S", "cat": "ai", "zh": "System Prompt 设定 AI 角色和行为规则", "en": "System Prompt sets the AI's role and behavioral rules", "src": "claude-spinner-tips"}
+{"id": "f451dd4a0ba2", "tier": "M", "cat": "ai", "zh": "Function Calling 让 LLM 调用外部工具（API、数据库）", "en": "Function Calling lets LLM invoke external tools (APIs, databases)", "src": "claude-spinner-tips"}
+{"id": "798e92e6f1ca", "tier": "M", "cat": "ai", "zh": "Prompt Engineering 是 AI 时代最重要的编程技能之一", "en": "Prompt Engineering is one of the most important AI-era programming skills", "src": "claude-spinner-tips"}
+{"id": "4c0f02e18758", "tier": "S", "cat": "ai", "zh": "微调 vs RAG：微调改行为，RAG 加知识", "en": "Fine-tuning vs RAG: fine-tuning changes behavior, RAG adds knowledge", "src": "claude-spinner-tips"}
+{"id": "f6311399e329", "tier": "S", "cat": "ai", "zh": "RLHF 用人类反馈训练，让 AI 输出更符合人类偏好", "en": "RLHF trains with human feedback for more aligned AI outputs", "src": "claude-spinner-tips"}
+{"id": "9f6c0516c222", "tier": "S", "cat": "ai", "zh": "上下文窗口 = LLM 一次能处理的最大 token 数", "en": "Context window = max tokens an LLM can process at once", "src": "claude-spinner-tips"}
+{"id": "567cf38f2dbf", "tier": "S", "cat": "ai", "zh": "Agent = LLM + 工具 + 记忆 + 规划能力", "en": "Agent = LLM + tools + memory + planning capability", "src": "claude-spinner-tips"}
+{"id": "081ce26e0265", "tier": "S", "cat": "ai", "zh": "MCP 是连接 AI 和外部工具的标准协议", "en": "MCP is the standard protocol connecting AI to external tools", "src": "claude-spinner-tips"}
+{"id": "a17d11f90e64", "tier": "M", "cat": "ai", "zh": "Structured Output 让 LLM 输出严格的 JSON 格式", "en": "Structured Output forces LLM to return strict JSON format", "src": "claude-spinner-tips"}
+{"id": "f9d7855ca966", "tier": "S", "cat": "ai", "zh": "多模态 AI 同时理解文本、图片、音频、视频", "en": "Multimodal AI understands text, images, audio, and video simultaneously", "src": "claude-spinner-tips"}
+{"id": "d956c936d93a", "tier": "S", "cat": "ai", "zh": "Tokenizer 决定了模型如何切分输入文本", "en": "Tokenizer determines how the model splits input text", "src": "claude-spinner-tips"}
+{"id": "a0e8e04d55c3", "tier": "S", "cat": "ai", "zh": "LoRA 低秩适配：用少量参数高效微调大模型", "en": "LoRA: efficiently fine-tune large models with few trainable parameters", "src": "claude-spinner-tips"}
+{"id": "cd11008358cc", "tier": "S", "cat": "ai", "zh": "量化（Quantization）压缩模型大小，牺牲少量精度", "en": "Quantization compresses model size, trading minimal accuracy loss", "src": "claude-spinner-tips"}
+{"id": "33688df30f6f", "tier": "S", "cat": "ai", "zh": "Hallucination 幻觉：AI 自信地说出错误信息", "en": "Hallucination: AI confidently states incorrect information", "src": "claude-spinner-tips"}
+{"id": "b2b77b361c87", "tier": "M", "cat": "ai", "zh": "Attention is All You Need (2017) 是 Transformer 的开创论文", "en": "\"Attention is All You Need\" (2017) is the foundational Transformer paper", "src": "claude-spinner-tips"}
+{"id": "df95de54a1da", "tier": "M", "cat": "ai", "zh": "Claude API 的 tool_use 让你构建强大的 AI Agent", "en": "Claude API's tool_use lets you build powerful AI Agents", "src": "claude-spinner-tips"}
+{"id": "f84635b2ce2d", "tier": "S", "cat": "ai", "zh": "Few-shot prompting：给几个示例比长篇说明更有效", "en": "Few-shot prompting: examples beat lengthy instructions", "src": "claude-spinner-tips"}
+{"id": "d01c2587f251", "tier": "S", "cat": "ai", "zh": "RAG 检索增强生成：先搜索再生成，减少幻觉", "en": "RAG: retrieve first then generate, reduces hallucinations", "src": "claude-spinner-tips"}
+{"id": "b89ffd981a80", "tier": "S", "cat": "ai", "zh": "二分查找的时间复杂度是 O(log n)，每次排除一半", "en": "Binary search is O(log n) — eliminates half the candidates each step", "src": "claude-spinner-tips"}
+{"id": "08472f6e899e", "tier": "S", "cat": "ai", "zh": "哈希表查找是 O(1)，但最坏情况退化为 O(n)", "en": "Hash table lookup is O(1) average, but O(n) worst case with collisions", "src": "claude-spinner-tips"}
+{"id": "af399ae20e9e", "tier": "S", "cat": "ai", "zh": "快速排序平均 O(n log n)，但最坏 O(n²)（已排序数组）", "en": "QuickSort averages O(n log n) but degrades to O(n²) on sorted input", "src": "claude-spinner-tips"}
+{"id": "fbc6cf5c3e8c", "tier": "S", "cat": "ai", "zh": "归并排序稳定且始终 O(n log n)，但需要额外空间", "en": "MergeSort is stable and always O(n log n), but needs O(n) extra space", "src": "claude-spinner-tips"}
+{"id": "3305090448c2", "tier": "S", "cat": "ai", "zh": "BFS 用队列找最短路径，DFS 用栈探索深度", "en": "BFS uses queue for shortest path; DFS uses stack for depth exploration", "src": "claude-spinner-tips"}
+{"id": "e0bfe74f1eec", "tier": "S", "cat": "ai", "zh": "动态规划 = 递归 + 记忆化，避免重复计算", "en": "Dynamic programming = recursion + memoization — avoid redundant work", "src": "claude-spinner-tips"}
+{"id": "342d35aa1fda", "tier": "S", "cat": "ai", "zh": "贪心算法每步选局部最优，不保证全局最优", "en": "Greedy picks local optimum each step — doesn't guarantee global best", "src": "claude-spinner-tips"}
+{"id": "554e1c329a12", "tier": "S", "cat": "ai", "zh": "双指针技巧：一快一慢可以检测链表环", "en": "Two pointers: fast + slow can detect cycles in linked lists", "src": "claude-spinner-tips"}
+{"id": "3d24a3da5705", "tier": "S", "cat": "ai", "zh": "滑动窗口适合处理连续子数组/子串问题", "en": "Sliding window excels at contiguous subarray/substring problems", "src": "claude-spinner-tips"}
+{"id": "aaa62fcded43", "tier": "S", "cat": "ai", "zh": "回溯法 = DFS + 剪枝，适合排列组合问题", "en": "Backtracking = DFS + pruning, ideal for permutation/combination problems", "src": "claude-spinner-tips"}
+{"id": "040934417a3e", "tier": "S", "cat": "ai", "zh": "Dijkstra 算法不能处理负权边，用 Bellman-Ford", "en": "Dijkstra can't handle negative edges — use Bellman-Ford instead", "src": "claude-spinner-tips"}
+{"id": "27f1dac6ad63", "tier": "S", "cat": "ai", "zh": "拓扑排序用于 DAG 中的依赖关系排序", "en": "Topological sort orders dependencies in directed acyclic graphs", "src": "claude-spinner-tips"}
+{"id": "36c3c5b7f3e9", "tier": "S", "cat": "ai", "zh": "前缀和数组让区间查询从 O(n) 降到 O(1)", "en": "Prefix sum arrays reduce range queries from O(n) to O(1)", "src": "claude-spinner-tips"}
+{"id": "53d0958e5f6c", "tier": "S", "cat": "ai", "zh": "单调栈解决\"下一个更大元素\"类问题", "en": "Monotonic stack solves \"next greater element\" type problems", "src": "claude-spinner-tips"}
+{"id": "582d071f1d3e", "tier": "S", "cat": "ai", "zh": "并查集用于高效处理连通性和合并操作", "en": "Union-Find efficiently handles connectivity and merge operations", "src": "claude-spinner-tips"}
+{"id": "9dc083545ff3", "tier": "S", "cat": "ai", "zh": "Trie 树专门用于字符串前缀匹配和自动补全", "en": "Trie is specialized for prefix matching and autocomplete", "src": "claude-spinner-tips"}
+{"id": "2633dadf74db", "tier": "S", "cat": "ai", "zh": "堆（优先队列）适合 Top-K 和流式中位数", "en": "Heap (priority queue) excels at Top-K and streaming median problems", "src": "claude-spinner-tips"}
+{"id": "6c6b8eb75e81", "tier": "S", "cat": "ai", "zh": "位运算：n & (n-1) 可以消除最低位的 1", "en": "Bit trick: n & (n-1) clears the lowest set bit", "src": "claude-spinner-tips"}
+{"id": "22c34f8bc2e4", "tier": "S", "cat": "ai", "zh": "异或 XOR：a^b^a = b，用于找唯一出现的数", "en": "XOR trick: a^b^a = b — finds the unique element in pairs", "src": "claude-spinner-tips"}
+{"id": "9815df83180c", "tier": "S", "cat": "ai", "zh": "KMP 算法避免字符串匹配中的重复比较", "en": "KMP avoids redundant comparisons in string pattern matching", "src": "claude-spinner-tips"}
+{"id": "cd0d653448d1", "tier": "S", "cat": "ai", "zh": "分治法：将大问题分解为相似的子问题递归解决", "en": "Divide and conquer: break big problems into similar subproblems", "src": "claude-spinner-tips"}
+{"id": "eb11e9a80213", "tier": "S", "cat": "ai", "zh": "A* 算法 = Dijkstra + 启发式函数，用于路径规划", "en": "A* = Dijkstra + heuristic function, used in pathfinding", "src": "claude-spinner-tips"}
+{"id": "897a90c6f637", "tier": "S", "cat": "ai", "zh": "布隆过滤器：可能误判存在，但绝不误判不存在", "en": "Bloom filter: may false-positive, but never false-negative", "src": "claude-spinner-tips"}
+{"id": "9ad70105c2b7", "tier": "S", "cat": "ai", "zh": "LRU 缓存 = 哈希表 + 双向链表，O(1) 读写", "en": "LRU cache = hash map + doubly linked list, O(1) get/put", "src": "claude-spinner-tips"}
+{"id": "bd7e23ef7bea", "tier": "M", "cat": "ai", "zh": "Hooks 有 4 个事件点：PreToolUse, PostToolUse, Notification, Stop", "en": "Hooks fire at 4 events: PreToolUse, PostToolUse, Notification, Stop", "src": "claude-spinner-tips"}
+{"id": "34add7b3d221", "tier": "M", "cat": "ai", "zh": "Hook 返回 {\"decision\":\"block\"} 可阻止工具执行", "en": "Hook returning {\"decision\":\"block\"} prevents tool execution", "src": "claude-spinner-tips"}
+{"id": "b442f92543bd", "tier": "M", "cat": "ai", "zh": "Hook 返回 {\"decision\":\"approve\"} 可自动批准工具", "en": "Hook returning {\"decision\":\"approve\"} auto-approves tools", "src": "claude-spinner-tips"}
+{"id": "6fcc509047fd", "tier": "S", "cat": "ai", "zh": "PostToolUse hook 可修改工具输出，注入额外上下文", "en": "PostToolUse hooks can modify tool output and inject context", "src": "claude-spinner-tips"}
+{"id": "e1157e2252c7", "tier": "S", "cat": "ai", "zh": "Notification hook 在任务完成时触发，适合发通知", "en": "Notification hooks fire on task completion — great for alerts", "src": "claude-spinner-tips"}
+{"id": "1c294ce70f52", "tier": "S", "cat": "ai", "zh": "Stop hook 在 Claude 停止前触发，可强制继续", "en": "Stop hooks fire before Claude stops — can force continuation", "src": "claude-spinner-tips"}
+{"id": "7375c5770b53", "tier": "S", "cat": "ai", "zh": "MCP 服务器扩展 Claude 能力：数据库、API、文件系统", "en": "MCP servers extend Claude: databases, APIs, filesystems", "src": "claude-spinner-tips"}
+{"id": "31ddf184a7c5", "tier": "M", "cat": "ai", "zh": "claude mcp add --scope project 项目级 MCP 配置", "en": "claude mcp add --scope project for project-level MCP config", "src": "claude-spinner-tips"}
+{"id": "5fef6b7587ac", "tier": "M", "cat": "ai", "zh": "MCP stdio 和 sse 两种传输：本地用 stdio，远程用 sse", "en": "MCP transport: stdio for local, sse for remote servers", "src": "claude-spinner-tips"}
+{"id": "25161eae2374", "tier": "S", "cat": "ai", "zh": "Agent 子任务并行执行可大幅加速复杂工作", "en": "Parallel subagent execution dramatically speeds complex work", "src": "claude-spinner-tips"}
+{"id": "3adda8efb5e1", "tier": "S", "cat": "ai", "zh": "subagent_type=Explore 专用于代码库快速搜索", "en": "subagent_type=Explore is optimized for fast codebase search", "src": "claude-spinner-tips"}
+{"id": "69f1b5dca383", "tier": "M", "cat": "ai", "zh": "Agent 的 isolation:\"worktree\" 在隔离分支中工作", "en": "Agent isolation:\"worktree\" works in an isolated git branch", "src": "claude-spinner-tips"}
+{"id": "88a626f8e984", "tier": "S", "cat": "ai", "zh": "/compact 带参数可指定保留什么：\"保留 API 设计决策\"", "en": "/compact with args: \"/compact keep API design decisions\"", "src": "claude-spinner-tips"}
+{"id": "5adb02835a77", "tier": "S", "cat": "ai", "zh": "claude --resume 可恢复任意历史会话继续工作", "en": "claude --resume restores any past session to continue work", "src": "claude-spinner-tips"}
+{"id": "6e24a5c3e8e6", "tier": "S", "cat": "ai", "zh": "CLAUDE.md 支持 4 层优先级覆盖", "en": "CLAUDE.md supports 4-level priority override", "src": "claude-spinner-tips"}
+{"id": "a33693ecc335", "tier": "M", "cat": "ai", "zh": ".claude/settings.local.json 存本地个人配置，不进 git", "en": ".claude/settings.local.json for local-only config, not in git", "src": "claude-spinner-tips"}
+{"id": "70bda6151e24", "tier": "S", "cat": "ai", "zh": "claude config set 修改全局或项目配置", "en": "claude config set to modify global or project config", "src": "claude-spinner-tips"}
+{"id": "fd84fd4c8957", "tier": "S", "cat": "ai", "zh": "--permission-mode 控制工具权限级别", "en": "--permission-mode controls tool permission levels", "src": "claude-spinner-tips"}
+{"id": "3d68efd713c3", "tier": "S", "cat": "ai", "zh": "claude --print 只输出最终结果，不显示中间过程", "en": "claude --print outputs only final result, no intermediate steps", "src": "claude-spinner-tips"}
+{"id": "30e73b728e68", "tier": "M", "cat": "ai", "zh": "SDK 模式：import { Claude } from '@anthropic-ai/claude-code'", "en": "SDK mode: import { Claude } from '@anthropic-ai/claude-code'", "src": "claude-spinner-tips"}
+{"id": "9b4918c785e1", "tier": "S", "cat": "ai", "zh": "SDK 的 abortController 可编程控制会话终止", "en": "SDK's abortController programmatically terminates sessions", "src": "claude-spinner-tips"}
+{"id": "24e313658015", "tier": "S", "cat": "ai", "zh": "claude update 自动更新到最新版本", "en": "claude update to auto-update to latest version", "src": "claude-spinner-tips"}
+{"id": "ed4cc91d6e19", "tier": "S", "cat": "ai", "zh": "Ctrl+L 清屏但保留对话历史", "en": "Ctrl+L clears screen but preserves conversation history", "src": "claude-spinner-tips"}
+{"id": "c15ec275b8ec", "tier": "S", "cat": "ai", "zh": "多个 --add-dir 可同时引入多个项目目录", "en": "Multiple --add-dir flags add several project directories", "src": "claude-spinner-tips"}
+{"id": "c75091c78542", "tier": "S", "cat": "ai", "zh": "前台 Agent 阻塞等结果，后台 Agent 继续干活", "en": "Foreground agents block; background agents let you keep working", "src": "claude-spinner-tips"}
+{"id": "ecb7d1ca6664", "tier": "S", "cat": "ai", "zh": "statusline 可自定义显示 git 分支、模型等信息", "en": "Status line can show git branch, model, and custom info", "src": "claude-spinner-tips"}
+{"id": "f427eff26be5", "tier": "M", "cat": "ai", "zh": "claude --dangerously-skip-permissions 完全自动化模式", "en": "--dangerously-skip-permissions for full automation (CI only!)", "src": "claude-spinner-tips"}
+{"id": "1f3fbfd53bcc", "tier": "M", "cat": "ai", "zh": "Skill 和 Command 的区别：Skill 自动触发，Command 手动 /调用", "en": "Skills auto-trigger; Commands need manual / invocation", "src": "claude-spinner-tips"}
+{"id": "ba5752312ab1", "tier": "S", "cat": "ai", "zh": "多会话并行：开多个终端窗口各跑一个 Claude", "en": "Parallel sessions: run separate Claude in multiple terminals", "src": "claude-spinner-tips"}
+{"id": "ffdfc2c3db16", "tier": "S", "cat": "ai", "zh": "Hook 脚本收到 JSON stdin，包含工具名和参数", "en": "Hook scripts receive JSON on stdin with tool name and params", "src": "claude-spinner-tips"}
+{"id": "c7c07bb05518", "tier": "S", "cat": "ai", "zh": "YAGNI：不需要的功能就别写，未来的你会感谢现在的你", "en": "YAGNI: Don't build what you don't need — future you will thank present you", "src": "claude-spinner-tips"}
+{"id": "7734ded758b3", "tier": "S", "cat": "ai", "zh": "先让它跑起来，再让它跑得对，最后让它跑得快", "en": "Make it work, make it right, make it fast — in that order", "src": "claude-spinner-tips"}
+{"id": "7d8297d19018", "tier": "S", "cat": "ai", "zh": "代码被读的次数远多于被写的次数，为读者而写", "en": "Code is read far more than written — write for the reader", "src": "claude-spinner-tips"}
+{"id": "23551c99e3f1", "tier": "S", "cat": "ai", "zh": "过早优化是万恶之源 — Knuth", "en": "Premature optimization is the root of all evil — Knuth", "src": "claude-spinner-tips"}
+{"id": "368a4c81e3e0", "tier": "S", "cat": "ai", "zh": "最好的代码是不需要写的代码", "en": "The best code is no code at all", "src": "claude-spinner-tips"}
+{"id": "ba9d72e78e54", "tier": "S", "cat": "ai", "zh": "删代码比写代码更能提升系统质量", "en": "Deleting code improves system quality more than adding code", "src": "claude-spinner-tips"}
+{"id": "58be5f7dcda7", "tier": "S", "cat": "ai", "zh": "如果你需要注释来解释代码，说明代码不够清晰", "en": "If you need a comment to explain code, the code isn't clear enough", "src": "claude-spinner-tips"}
+{"id": "25e5eb8e9c7b", "tier": "S", "cat": "ai", "zh": "复制粘贴两次就该抽函数了（Rule of Three）", "en": "Copy-paste twice? Extract a function (Rule of Three)", "src": "claude-spinner-tips"}
+{"id": "87586c63a8f7", "tier": "S", "cat": "ai", "zh": "好的命名胜过好的注释", "en": "Good naming beats good comments", "src": "claude-spinner-tips"}
+{"id": "51ec4afa97d1", "tier": "S", "cat": "ai", "zh": "测试不是为了找 bug，是为了给你重构的勇气", "en": "Tests aren't for finding bugs — they give you courage to refactor", "src": "claude-spinner-tips"}
+{"id": "e864a4704d59", "tier": "S", "cat": "ai", "zh": "你不是在写代码，你是在写给下一个维护者的信", "en": "You're not writing code — you're writing a letter to the next maintainer", "src": "claude-spinner-tips"}
+{"id": "a11f7a2c5372", "tier": "S", "cat": "ai", "zh": "简单比聪明重要：聪明的代码调试难度是写时的两倍", "en": "Simple beats clever: debugging clever code is twice as hard as writing it", "src": "claude-spinner-tips"}
+{"id": "6e315ff07e3e", "tier": "S", "cat": "ai", "zh": "技术债就像信用卡：短期爽，长期痛", "en": "Tech debt is like credit cards: short-term gain, long-term pain", "src": "claude-spinner-tips"}
+{"id": "6e2c16c975a1", "tier": "S", "cat": "ai", "zh": "先写接口再写实现，面向契约编程", "en": "Design interfaces before implementations — program to contracts", "src": "claude-spinner-tips"}
+{"id": "d64dce16fce8", "tier": "S", "cat": "ai", "zh": "代码审查不是挑毛病，是知识共享", "en": "Code review isn't nitpicking — it's knowledge sharing", "src": "claude-spinner-tips"}
+{"id": "758d4cdc7feb", "tier": "S", "cat": "ai", "zh": "每次提交应该是一个完整的、可描述的改动", "en": "Each commit should be a complete, describable change", "src": "claude-spinner-tips"}
+{"id": "329d06bac626", "tier": "S", "cat": "ai", "zh": "重构时不加功能，加功能时不重构", "en": "When refactoring, don't add features; when adding features, don't refactor", "src": "claude-spinner-tips"}
+{"id": "bef70652aa07", "tier": "S", "cat": "ai", "zh": "Unix 哲学：每个工具做好一件事，用管道组合", "en": "Unix philosophy: each tool does one thing well, compose with pipes", "src": "claude-spinner-tips"}
+{"id": "32471cc6bc89", "tier": "S", "cat": "ai", "zh": "学新语言不是学语法，是学它的思维方式", "en": "Learning a language isn't learning syntax — it's learning its way of thinking", "src": "claude-spinner-tips"}
+{"id": "28942c8a83c1", "tier": "S", "cat": "ai", "zh": "Debugging 是侦探工作：先收集证据，再形成假设", "en": "Debugging is detective work: gather evidence first, then form hypotheses", "src": "claude-spinner-tips"}
+{"id": "1e994404afe3", "tier": "S", "cat": "ai", "zh": "索引不是越多越好：每个索引都拖慢写入速度", "en": "More indexes aren't always better — each one slows writes", "src": "claude-spinner-tips"}
+{"id": "f0aeb950dfb3", "tier": "S", "cat": "ai", "zh": "EXPLAIN ANALYZE 是数据库调优的第一步", "en": "EXPLAIN ANALYZE is step one for database tuning", "src": "claude-spinner-tips"}
+{"id": "08dd26646e56", "tier": "S", "cat": "ai", "zh": "N+1 查询是 ORM 最常见的性能杀手", "en": "N+1 queries are the most common ORM performance killer", "src": "claude-spinner-tips"}
+{"id": "31c9597e96ea", "tier": "S", "cat": "ai", "zh": "数据库事务的 ACID：原子性、一致性、隔离性、持久性", "en": "ACID: Atomicity, Consistency, Isolation, Durability", "src": "claude-spinner-tips"}
+{"id": "5dcd381ab9a2", "tier": "S", "cat": "ai", "zh": "乐观锁用版本号，悲观锁用 SELECT FOR UPDATE", "en": "Optimistic locking uses version numbers; pessimistic uses SELECT FOR UPDATE", "src": "claude-spinner-tips"}
+{"id": "c55c54faf64b", "tier": "S", "cat": "ai", "zh": "数据库三范式防冗余，但适度反范式提升查询性能", "en": "3NF prevents redundancy, but strategic denormalization improves reads", "src": "claude-spinner-tips"}
+{"id": "0e3de52a5f64", "tier": "S", "cat": "ai", "zh": "PostgreSQL 的 JSONB 类型兼具关系型和文档型优势", "en": "PostgreSQL JSONB combines relational and document store benefits", "src": "claude-spinner-tips"}
+{"id": "98e2703c5963", "tier": "S", "cat": "ai", "zh": "连接池大小 ≈ CPU核数 × 2 + 磁盘数", "en": "Connection pool size ≈ CPU cores × 2 + disk count", "src": "claude-spinner-tips"}
+{"id": "5f446f4f4bd6", "tier": "S", "cat": "ai", "zh": "慢查询日志是发现性能问题的金矿", "en": "Slow query logs are a goldmine for finding performance issues", "src": "claude-spinner-tips"}
+{"id": "2e17995f01ba", "tier": "S", "cat": "ai", "zh": "Redis 不只是缓存：还能做消息队列、排行榜、分布式锁", "en": "Redis isn't just cache: queues, leaderboards, distributed locks", "src": "claude-spinner-tips"}
+{"id": "fa35c3c2cc00", "tier": "S", "cat": "ai", "zh": "数据库迁移必须可回滚，上线前先在生产备份上测试", "en": "DB migrations must be reversible — test on production backup first", "src": "claude-spinner-tips"}
+{"id": "3f40e19ee842", "tier": "S", "cat": "ai", "zh": "CAP 定理：一致性、可用性、分区容错，最多选两个", "en": "CAP theorem: Consistency, Availability, Partition tolerance — pick two", "src": "claude-spinner-tips"}
+{"id": "e82a9344d171", "tier": "S", "cat": "ai", "zh": "SQLite 是最被低估的数据库：单文件、零配置、惊人快", "en": "SQLite is the most underrated DB: single file, zero config, blazing fast", "src": "claude-spinner-tips"}
+{"id": "9831cc22f6a8", "tier": "S", "cat": "ai", "zh": "批量插入比逐条插入快 10-100 倍", "en": "Bulk inserts are 10-100x faster than row-by-row inserts", "src": "claude-spinner-tips"}
+{"id": "13a6d3408bb3", "tier": "S", "cat": "ai", "zh": "避免 SELECT *：只查需要的列，减少 I/O 和内存", "en": "Avoid SELECT *: query only needed columns to reduce I/O and memory", "src": "claude-spinner-tips"}
+{"id": "5a8fc41ee8be", "tier": "S", "cat": "ai", "zh": "数据库索引像书的目录：没有它就得逐页翻找", "en": "DB indexes are like a book's table of contents — without them you scan every page", "src": "claude-spinner-tips"}
+{"id": "32213750588c", "tier": "S", "cat": "ai", "zh": "分库分表是最后手段，先试读写分离和缓存", "en": "Sharding is a last resort — try read replicas and caching first", "src": "claude-spinner-tips"}
+{"id": "190e30794a63", "tier": "S", "cat": "ai", "zh": "UUID 做主键要注意：随机 UUID 导致索引碎片化", "en": "UUIDs as primary keys: random UUIDs cause index fragmentation", "src": "claude-spinner-tips"}
+{"id": "aba3750dd9d7", "tier": "S", "cat": "ai", "zh": "数据库连接是昂贵资源：用完就还，别长期占用", "en": "DB connections are expensive: return them promptly, don't hog", "src": "claude-spinner-tips"}
+{"id": "e6ca7ab0b250", "tier": "S", "cat": "ai", "zh": "ORM 方便开发，但复杂查询还是手写 SQL 更可控", "en": "ORMs speed development, but hand-written SQL gives more control for complex queries", "src": "claude-spinner-tips"}
+{"id": "690589fd624c", "tier": "S", "cat": "ai", "zh": "单例模式确保全局只有一个实例，用于配置管理", "en": "Singleton ensures one global instance — good for config managers", "src": "claude-spinner-tips"}
+{"id": "e823965d58c5", "tier": "M", "cat": "ai", "zh": "观察者模式 = 发布订阅，React 的 state 管理就是这个思路", "en": "Observer = pub/sub — React state management follows this pattern", "src": "claude-spinner-tips"}
+{"id": "92edd8e765c7", "tier": "S", "cat": "ai", "zh": "工厂模式隐藏创建细节，调用者不需要知道具体类", "en": "Factory hides creation details — caller doesn't know the concrete class", "src": "claude-spinner-tips"}
+{"id": "0ae50a0d6c7a", "tier": "S", "cat": "ai", "zh": "策略模式：把算法封装成对象，运行时可以切换", "en": "Strategy: encapsulate algorithms as objects, swap at runtime", "src": "claude-spinner-tips"}
+{"id": "288cc796e236", "tier": "M", "cat": "ai", "zh": "装饰器模式：不改原代码，动态添加功能（Python @decorator）", "en": "Decorator: add behavior dynamically without modifying original code", "src": "claude-spinner-tips"}
+{"id": "9f59db287d94", "tier": "S", "cat": "ai", "zh": "适配器模式：让不兼容的接口一起工作", "en": "Adapter: makes incompatible interfaces work together", "src": "claude-spinner-tips"}
+{"id": "cea6a57671f1", "tier": "S", "cat": "ai", "zh": "代理模式：控制对对象的访问（如懒加载、权限检查）", "en": "Proxy: controls access to an object (lazy loading, auth checks)", "src": "claude-spinner-tips"}
+{"id": "048a2207b1d3", "tier": "S", "cat": "ai", "zh": "组合模式：树形结构处理部分-整体关系（如文件系统）", "en": "Composite: tree structure for part-whole hierarchies (like file systems)", "src": "claude-spinner-tips"}
+{"id": "34207cc1505f", "tier": "S", "cat": "ai", "zh": "命令模式：将请求封装为对象，支持撤销/重做", "en": "Command: encapsulate requests as objects — enables undo/redo", "src": "claude-spinner-tips"}
+{"id": "a98e2493f6fe", "tier": "S", "cat": "ai", "zh": "状态模式：对象行为随内部状态改变而改变", "en": "State: object behavior changes as internal state changes", "src": "claude-spinner-tips"}
+{"id": "78ad40d59d3d", "tier": "S", "cat": "ai", "zh": "模板方法：父类定义骨架，子类实现细节", "en": "Template Method: parent defines skeleton, subclass fills in details", "src": "claude-spinner-tips"}
+{"id": "099424069c44", "tier": "S", "cat": "ai", "zh": "迭代器模式：统一遍历集合的方式（for...of 就是）", "en": "Iterator: uniform way to traverse collections (for...of uses this)", "src": "claude-spinner-tips"}
+{"id": "88b035f11ef9", "tier": "S", "cat": "ai", "zh": "中介者模式：减少对象间直接依赖，通过中间人通信", "en": "Mediator: reduces direct coupling — objects communicate via middleman", "src": "claude-spinner-tips"}
+{"id": "1d107b55258e", "tier": "S", "cat": "ai", "zh": "建造者模式：分步构建复杂对象（链式调用风格）", "en": "Builder: construct complex objects step by step (fluent/chaining style)", "src": "claude-spinner-tips"}
+{"id": "96639ec945c8", "tier": "S", "cat": "ai", "zh": "依赖注入：不自己创建依赖，由外部注入（测试友好）", "en": "Dependency Injection: don't create deps yourself — inject from outside", "src": "claude-spinner-tips"}
+{"id": "87751200509d", "tier": "M", "cat": "ai", "zh": "MVC：Model 数据 + View 展示 + Controller 逻辑分离", "en": "MVC: Model (data) + View (display) + Controller (logic) separation", "src": "claude-spinner-tips"}
+{"id": "43e3072188dd", "tier": "S", "cat": "ai", "zh": "SOLID 中的 S：单一职责，一个类只做一件事", "en": "SOLID S: Single Responsibility — a class should do one thing only", "src": "claude-spinner-tips"}
+{"id": "c535439e4ea2", "tier": "S", "cat": "ai", "zh": "SOLID 中的 O：开闭原则，对扩展开放，对修改关闭", "en": "SOLID O: Open-Closed — open for extension, closed for modification", "src": "claude-spinner-tips"}
+{"id": "9265196a318d", "tier": "S", "cat": "ai", "zh": "SOLID 中的 D：依赖倒置，高层不依赖低层，都依赖抽象", "en": "SOLID D: Dependency Inversion — depend on abstractions, not concretions", "src": "claude-spinner-tips"}
+{"id": "64801a132d93", "tier": "S", "cat": "ai", "zh": "DRY 原则：不重复自己，但过早抽象比重复更危险", "en": "DRY: Don't Repeat Yourself — but premature abstraction is worse", "src": "claude-spinner-tips"}
+{"id": "b4f8061ec4e2", "tier": "S", "cat": "ai", "zh": "KISS 原则：保持简单，复杂方案需要更强的理由", "en": "KISS: Keep It Simple — complex solutions need stronger justification", "src": "claude-spinner-tips"}
+{"id": "b014cec97eb6", "tier": "S", "cat": "ai", "zh": "YAGNI：你不会需要它的，别为假设的未来需求编码", "en": "YAGNI: You Aren't Gonna Need It — don't code for hypothetical futures", "src": "claude-spinner-tips"}
+{"id": "01a2ccf15b14", "tier": "S", "cat": "ai", "zh": "组合优于继承：用组合拼装行为，比深层继承更灵活", "en": "Composition over inheritance: compose behaviors, more flexible than deep hierarchies", "src": "claude-spinner-tips"}
+{"id": "e38a741f2ebb", "tier": "S", "cat": "ai", "zh": "事件驱动架构：通过事件解耦系统组件", "en": "Event-driven architecture: decouple system components through events", "src": "claude-spinner-tips"}
+{"id": "29105c6a0f91", "tier": "S", "cat": "ai", "zh": "git stash 暂存当前修改，git stash pop 恢复", "en": "git stash saves current changes; git stash pop restores them", "src": "claude-spinner-tips"}
+{"id": "6c9baea813ab", "tier": "S", "cat": "ai", "zh": "git rebase -i 可以合并、重排、修改历史提交", "en": "git rebase -i lets you squash, reorder, and edit past commits", "src": "claude-spinner-tips"}
+{"id": "cbca1cebef8b", "tier": "S", "cat": "ai", "zh": "git bisect 用二分法找到引入 bug 的提交", "en": "git bisect uses binary search to find the commit that introduced a bug", "src": "claude-spinner-tips"}
+{"id": "5340d21a1f6b", "tier": "S", "cat": "ai", "zh": "git cherry-pick 从其他分支摘取单个提交", "en": "git cherry-pick takes a single commit from another branch", "src": "claude-spinner-tips"}
+{"id": "4fcc64ce4355", "tier": "S", "cat": "ai", "zh": "git reflog 是你的后悔药，能找回几乎所有丢失的提交", "en": "git reflog is your safety net — recovers almost any lost commit", "src": "claude-spinner-tips"}
+{"id": "b44527be4217", "tier": "S", "cat": "ai", "zh": "git worktree 让你同时在多个分支上工作", "en": "git worktree lets you work on multiple branches simultaneously", "src": "claude-spinner-tips"}
+{"id": "a4015907a7c7", "tier": "S", "cat": "ai", "zh": "git blame -w 忽略空白变化，找到真正的修改者", "en": "git blame -w ignores whitespace — finds the real author", "src": "claude-spinner-tips"}
+{"id": "469c4919aad6", "tier": "S", "cat": "ai", "zh": ".gitattributes 控制行尾符、合并策略、LFS 追踪", "en": ".gitattributes controls line endings, merge strategy, LFS tracking", "src": "claude-spinner-tips"}
+{"id": "6802d0626c73", "tier": "M", "cat": "ai", "zh": "git log --oneline --graph 可视化分支合并历史", "en": "git log --oneline --graph visualizes branch/merge history", "src": "claude-spinner-tips"}
+{"id": "b67b09385bb6", "tier": "S", "cat": "ai", "zh": "git diff --cached 查看已暂存的变更（即将提交的）", "en": "git diff --cached shows staged changes (what's about to be committed)", "src": "claude-spinner-tips"}
+{"id": "7adb0235ecf3", "tier": "M", "cat": "ai", "zh": "Conventional Commits：feat/fix/chore 前缀让历史更清晰", "en": "Conventional Commits: feat/fix/chore prefixes make history readable", "src": "claude-spinner-tips"}
+{"id": "fd7994f5e077", "tier": "S", "cat": "ai", "zh": "git tag -a v1.0 创建带注释的标签（发版用）", "en": "git tag -a v1.0 creates annotated tags (for releases)", "src": "claude-spinner-tips"}
+{"id": "89e0c6f6b01d", "tier": "S", "cat": "ai", "zh": "ctrl+r 反向搜索历史命令（终端神器）", "en": "ctrl+r reverse-searches command history (terminal power move)", "src": "claude-spinner-tips"}
+{"id": "43b04de7ccdb", "tier": "S", "cat": "ai", "zh": "xargs 把 stdin 转成命令参数，管道的瑞士军刀", "en": "xargs converts stdin to arguments — the Swiss army knife of pipes", "src": "claude-spinner-tips"}
+{"id": "c3452009ef45", "tier": "S", "cat": "ai", "zh": "jq 是命令行 JSON 处理器，API 调试必备", "en": "jq is a CLI JSON processor — essential for API debugging", "src": "claude-spinner-tips"}
+{"id": "8f491beb60cd", "tier": "S", "cat": "ai", "zh": "sed 's/old/new/g' 流式文本替换", "en": "sed 's/old/new/g' does stream text replacement", "src": "claude-spinner-tips"}
+{"id": "2c5c4916cb15", "tier": "S", "cat": "ai", "zh": "awk '{print $1}' 按列提取数据", "en": "awk '{print $1}' extracts data by columns", "src": "claude-spinner-tips"}
+{"id": "3803073a1bc1", "tier": "S", "cat": "ai", "zh": "tmux 终端复用器：会话不会因为断开连接而丢失", "en": "tmux terminal multiplexer: sessions survive disconnection", "src": "claude-spinner-tips"}
+{"id": "9a104a9f7ef3", "tier": "S", "cat": "ai", "zh": "curl -v 查看完整的 HTTP 请求响应头", "en": "curl -v shows complete HTTP request/response headers", "src": "claude-spinner-tips"}
+{"id": "37357ef2ba87", "tier": "M", "cat": "ai", "zh": "watch -n 5 command 每 5 秒重复执行命令并刷新输出", "en": "watch -n 5 command repeats every 5 seconds with refreshed output", "src": "claude-spinner-tips"}
+{"id": "a23b8790d4de", "tier": "S", "cat": "ai", "zh": "ssh-agent 管理 SSH 密钥，避免重复输入密码", "en": "ssh-agent manages SSH keys — avoids repeated password entry", "src": "claude-spinner-tips"}
+{"id": "7559d6c75887", "tier": "S", "cat": "ai", "zh": "rsync 比 scp 更智能：只传输变化的部分", "en": "rsync is smarter than scp: transfers only changed portions", "src": "claude-spinner-tips"}
+{"id": "69063a097e28", "tier": "S", "cat": "ai", "zh": "htop 比 top 好用，交互式进程监控", "en": "htop is better than top — interactive process monitoring", "src": "claude-spinner-tips"}
+{"id": "7d4d611467cd", "tier": "S", "cat": "ai", "zh": "alias 自定义命令缩写：alias gp='git push'", "en": "alias creates command shortcuts: alias gp='git push'", "src": "claude-spinner-tips"}
+{"id": "12bb2c90fcc6", "tier": "S", "cat": "ai", "zh": "chmod 755 = rwxr-xr-x，理解八进制权限很重要", "en": "chmod 755 = rwxr-xr-x — understanding octal permissions matters", "src": "claude-spinner-tips"}
+{"id": "7f5ca43498fc", "tier": "S", "cat": "ai", "zh": "git stash -p 可以选择性暂存部分修改", "en": "git stash -p lets you selectively stash partial changes", "src": "claude-spinner-tips"}
+{"id": "06e34a73fb27", "tier": "S", "cat": "ai", "zh": "tmux 会话不怕断线：detach 后随时 reattach", "en": "tmux sessions survive disconnects: detach and reattach anytime", "src": "claude-spinner-tips"}
+{"id": "fae375288880", "tier": "S", "cat": "ai", "zh": "列表推导式比 for 循环快 2-3 倍，且更 Pythonic", "en": "List comprehensions are 2-3x faster than for loops and more Pythonic", "src": "claude-spinner-tips"}
+{"id": "2646acedbd29", "tier": "S", "cat": "ai", "zh": "生成器用 yield 惰性求值，处理大数据不炸内存", "en": "Generators use yield for lazy evaluation — won't blow up memory", "src": "claude-spinner-tips"}
+{"id": "97beef148c5e", "tier": "S", "cat": "ai", "zh": "装饰器本质是接收函数返回函数的高阶函数", "en": "Decorators are higher-order functions that take and return functions", "src": "claude-spinner-tips"}
+{"id": "6a6ffc2d569e", "tier": "S", "cat": "ai", "zh": "f-string 是最快的字符串格式化方式（3.6+）", "en": "f-strings are the fastest string formatting method (3.6+)", "src": "claude-spinner-tips"}
+{"id": "deea0ded3515", "tier": "S", "cat": "ai", "zh": "walrus 运算符 := 在表达式内赋值（3.8+）", "en": "Walrus operator := assigns within expressions (3.8+)", "src": "claude-spinner-tips"}
+{"id": "90447107699e", "tier": "M", "cat": "ai", "zh": "match-case 是 Python 的模式匹配（3.10+），不只是 switch", "en": "match-case is pattern matching (3.10+), not just switch-case", "src": "claude-spinner-tips"}
+{"id": "5caaddb12104", "tier": "M", "cat": "ai", "zh": "dataclass 自动生成 __init__、__repr__、__eq__", "en": "dataclass auto-generates __init__, __repr__, __eq__", "src": "claude-spinner-tips"}
+{"id": "bb7cf4ad3f95", "tier": "S", "cat": "ai", "zh": "slots=True 让 dataclass 更省内存更快", "en": "slots=True makes dataclass more memory-efficient and faster", "src": "claude-spinner-tips"}
+{"id": "beabe47dcebb", "tier": "M", "cat": "ai", "zh": "collections.defaultdict 避免 KeyError，自动创建默认值", "en": "collections.defaultdict avoids KeyError with auto default values", "src": "claude-spinner-tips"}
+{"id": "9bdae05fc447", "tier": "M", "cat": "ai", "zh": "Counter 统计频率，most_common(n) 返回 Top-N", "en": "Counter counts frequencies; most_common(n) returns Top-N", "src": "claude-spinner-tips"}
+{"id": "c28225ffb15f", "tier": "M", "cat": "ai", "zh": "itertools 是隐藏的宝藏：product、combinations、chain", "en": "itertools is a hidden gem: product, combinations, chain", "src": "claude-spinner-tips"}
+{"id": "a035be89d212", "tier": "S", "cat": "ai", "zh": "functools.lru_cache 一行代码实现函数结果缓存", "en": "functools.lru_cache adds memoization in one line", "src": "claude-spinner-tips"}
+{"id": "fdaa23be023e", "tier": "M", "cat": "ai", "zh": "contextmanager 装饰器简化 with 语句的自定义上下文", "en": "contextmanager decorator simplifies custom context managers", "src": "claude-spinner-tips"}
+{"id": "a5c919a2025a", "tier": "S", "cat": "ai", "zh": "__slots__ 限制实例属性，减少内存 40% 以上", "en": "__slots__ restricts instance attributes, reducing memory 40%+", "src": "claude-spinner-tips"}
+{"id": "da3a9b226128", "tier": "M", "cat": "ai", "zh": "GIL 限制 CPU 密集多线程，用 multiprocessing 代替", "en": "GIL limits CPU-bound threading — use multiprocessing instead", "src": "claude-spinner-tips"}
+{"id": "8d54f98c29e5", "tier": "S", "cat": "ai", "zh": "asyncio 适合 IO 密集任务（网络请求、文件读写）", "en": "asyncio excels at IO-bound tasks (network, file operations)", "src": "claude-spinner-tips"}
+{"id": "c39866cce0f9", "tier": "M", "cat": "ai", "zh": "typing.Protocol 实现结构化子类型（鸭子类型的类型注解）", "en": "typing.Protocol enables structural subtyping (duck typing annotations)", "src": "claude-spinner-tips"}
+{"id": "47fd426aef67", "tier": "S", "cat": "ai", "zh": "pathlib 比 os.path 更优雅地处理文件路径", "en": "pathlib handles file paths more elegantly than os.path", "src": "claude-spinner-tips"}
+{"id": "46c51a12769c", "tier": "S", "cat": "ai", "zh": "enumerate 比手动计数更 Pythonic", "en": "enumerate is more Pythonic than manual counting", "src": "claude-spinner-tips"}
+{"id": "2cc81a50a3de", "tier": "M", "cat": "ai", "zh": "zip 并行遍历多个序列，itertools.zip_longest 处理不等长", "en": "zip iterates sequences in parallel; zip_longest for unequal lengths", "src": "claude-spinner-tips"}
+{"id": "5cbd836a49d9", "tier": "S", "cat": "ai", "zh": "any() 和 all() 短路求值，比循环更高效", "en": "any() and all() short-circuit — more efficient than manual loops", "src": "claude-spinner-tips"}
+{"id": "1e5232ccdf46", "tier": "M", "cat": "ai", "zh": "try/except/else/finally：else 在无异常时执行", "en": "try/except/else/finally: else runs when no exception occurs", "src": "claude-spinner-tips"}
+{"id": "48cfe4db7184", "tier": "S", "cat": "ai", "zh": "*args 收集位置参数，**kwargs 收集关键字参数", "en": "*args collects positional args; **kwargs collects keyword args", "src": "claude-spinner-tips"}
+{"id": "553325308edf", "tier": "M", "cat": "ai", "zh": "isinstance 检查类型，但 duck typing 更 Pythonic", "en": "isinstance checks type, but duck typing is more Pythonic", "src": "claude-spinner-tips"}
+{"id": "aecabc8ec7fe", "tier": "S", "cat": "ai", "zh": "pydantic 用类型注解做运行时数据验证，FastAPI 的核心", "en": "pydantic uses type hints for runtime validation — FastAPI's core", "src": "claude-spinner-tips"}
+{"id": "ebb50872b2ca", "tier": "S", "cat": "ai", "zh": "functools.lru_cache 自动缓存函数返回值", "en": "functools.lru_cache auto-caches function return values", "src": "claude-spinner-tips"}
+{"id": "0f3643d2cd80", "tier": "M", "cat": "ai", "zh": "useState 触发重渲染，useRef 不会——选对 Hook 很重要", "en": "useState triggers re-render, useRef doesn't — pick the right hook", "src": "claude-spinner-tips"}
+{"id": "a47e78cbb9da", "tier": "M", "cat": "ai", "zh": "useEffect 的依赖数组为空 [] 只执行一次（mount 时）", "en": "useEffect with empty [] runs only once (on mount)", "src": "claude-spinner-tips"}
+{"id": "ece048d5c70d", "tier": "S", "cat": "ai", "zh": "useMemo 缓存计算结果，useCallback 缓存函数引用", "en": "useMemo caches computed values; useCallback caches function references", "src": "claude-spinner-tips"}
+{"id": "ac8bc4b98f83", "tier": "S", "cat": "ai", "zh": "React.memo 包裹组件避免不必要的重渲染", "en": "React.memo wraps components to skip unnecessary re-renders", "src": "claude-spinner-tips"}
+{"id": "9574d88f026f", "tier": "M", "cat": "ai", "zh": "key 属性帮助 React 识别列表项变化，别用 index 做 key", "en": "key helps React track list changes — don't use index as key", "src": "claude-spinner-tips"}
+{"id": "a9b6227dc186", "tier": "S", "cat": "ai", "zh": "受控组件 vs 非受控组件：React 管理 vs DOM 自己管理", "en": "Controlled vs uncontrolled: React-managed vs DOM-managed state", "src": "claude-spinner-tips"}
+{"id": "234ba882adb7", "tier": "S", "cat": "ai", "zh": "Context 适合低频更新（主题、语言），高频数据用状态管理库", "en": "Context fits low-frequency updates (theme, locale) — use state libs for frequent", "src": "claude-spinner-tips"}
+{"id": "2f52c5bd1e10", "tier": "S", "cat": "ai", "zh": "Suspense + lazy() 实现代码分割和按需加载", "en": "Suspense + lazy() enables code splitting and on-demand loading", "src": "claude-spinner-tips"}
+{"id": "b82a6319aae6", "tier": "M", "cat": "ai", "zh": "Server Components（RSC）在服务端渲染，不发 JS 到客户端", "en": "Server Components (RSC) render on server — zero JS sent to client", "src": "claude-spinner-tips"}
+{"id": "9abc248d6573", "tier": "M", "cat": "ai", "zh": "use client 标记客户端组件，默认都是服务端组件（Next.js 13+）", "en": "'use client' marks client components — default is server (Next.js 13+)", "src": "claude-spinner-tips"}
+{"id": "4c006c3a8b12", "tier": "S", "cat": "ai", "zh": "Next.js App Router 用文件夹结构定义路由", "en": "Next.js App Router defines routes via folder structure", "src": "claude-spinner-tips"}
+{"id": "69a5ab7490bc", "tier": "M", "cat": "ai", "zh": "generateStaticParams 替代 getStaticPaths（App Router）", "en": "generateStaticParams replaces getStaticPaths in App Router", "src": "claude-spinner-tips"}
+{"id": "0bb454c49ccc", "tier": "S", "cat": "ai", "zh": "ISR 增量静态再生：静态页面自动按需更新", "en": "ISR: Incremental Static Regeneration — static pages auto-update on demand", "src": "claude-spinner-tips"}
+{"id": "00cdfc57e8ab", "tier": "S", "cat": "ai", "zh": "middleware.ts 在边缘运行，适合认证和重定向", "en": "middleware.ts runs at the edge — ideal for auth and redirects", "src": "claude-spinner-tips"}
+{"id": "1a07681468c5", "tier": "S", "cat": "ai", "zh": "Zustand 比 Redux 简单很多，小项目首选状态管理", "en": "Zustand is much simpler than Redux — first choice for small projects", "src": "claude-spinner-tips"}
+{"id": "eecb59e5d81c", "tier": "M", "cat": "ai", "zh": "React Query/TanStack Query 管理服务端状态缓存", "en": "React Query/TanStack Query manages server state caching", "src": "claude-spinner-tips"}
+{"id": "05fb4e062c9a", "tier": "S", "cat": "ai", "zh": "useOptimistic 实现乐观更新，UI 先变，服务端后确认", "en": "useOptimistic enables optimistic updates — UI changes first, server confirms", "src": "claude-spinner-tips"}
+{"id": "c0ce400acb02", "tier": "M", "cat": "ai", "zh": "Form Actions（Next.js）用 Server Action 处理表单提交", "en": "Form Actions use Server Actions for form submission handling", "src": "claude-spinner-tips"}
+{"id": "0f60898cc5a3", "tier": "S", "cat": "ai", "zh": "Parallel Routes 允许同一页面同时渲染多个页面段", "en": "Parallel Routes render multiple page segments simultaneously", "src": "claude-spinner-tips"}
+{"id": "291ea2e1d25f", "tier": "M", "cat": "ai", "zh": "Intercepting Routes 实现模态框路由（不离开当前页）", "en": "Intercepting Routes enable modal routing without leaving current page", "src": "claude-spinner-tips"}
+{"id": "ddda5eb0262f", "tier": "S", "cat": "ai", "zh": "Image 组件自动优化图片：懒加载 + WebP + 响应式", "en": "Image component auto-optimizes: lazy loading + WebP + responsive", "src": "claude-spinner-tips"}
+{"id": "5232c4c559bd", "tier": "S", "cat": "ai", "zh": "next/font 本地加载字体，避免布局偏移（CLS）", "en": "next/font loads fonts locally — prevents Cumulative Layout Shift", "src": "claude-spinner-tips"}
+{"id": "7d8ce75543cd", "tier": "M", "cat": "ai", "zh": "Edge Runtime vs Node.js Runtime：边缘更快但 API 受限", "en": "Edge Runtime vs Node.js: edge is faster but API is limited", "src": "claude-spinner-tips"}
+{"id": "d2261d39e469", "tier": "M", "cat": "ai", "zh": "revalidatePath/revalidateTag 按需清除 ISR 缓存", "en": "revalidatePath/revalidateTag invalidate ISR cache on demand", "src": "claude-spinner-tips"}
+{"id": "7b80e6932948", "tier": "M", "cat": "ai", "zh": "streaming SSR 用 loading.tsx 渐进式加载页面", "en": "Streaming SSR uses loading.tsx for progressive page loading", "src": "claude-spinner-tips"}
+{"id": "3c44c8d39c63", "tier": "S", "cat": "ai", "zh": "Server Actions 让表单提交直接调用服务端函数", "en": "Server Actions let forms call server functions directly", "src": "claude-spinner-tips"}
+{"id": "4243ff1d2c7e", "tier": "S", "cat": "ai", "zh": "React.lazy + Suspense 实现组件级代码分割", "en": "React.lazy + Suspense enables component-level code splitting", "src": "claude-spinner-tips"}
+{"id": "86fd5528cbdb", "tier": "S", "cat": "ai", "zh": "CAP 定理：一致性、可用性、分区容错性，三选二", "en": "CAP theorem: Consistency, Availability, Partition tolerance — pick two", "src": "claude-spinner-tips"}
+{"id": "8383243e012f", "tier": "S", "cat": "ai", "zh": "水平扩展 vs 垂直扩展：加机器 vs 加配置", "en": "Horizontal scaling (add machines) vs vertical scaling (upgrade specs)", "src": "claude-spinner-tips"}
+{"id": "4a833b6bdb2e", "tier": "S", "cat": "ai", "zh": "负载均衡：轮询、最少连接、IP 哈希三种常见策略", "en": "Load balancing: round-robin, least connections, IP hash are common", "src": "claude-spinner-tips"}
+{"id": "3d5e672bcce0", "tier": "S", "cat": "ai", "zh": "CDN 把静态资源分布到离用户最近的节点", "en": "CDN distributes static assets to nodes closest to users", "src": "claude-spinner-tips"}
+{"id": "5d21c898dd61", "tier": "S", "cat": "ai", "zh": "数据库读写分离：主库写，从库读，提升并发能力", "en": "DB read-write split: primary writes, replicas read — better concurrency", "src": "claude-spinner-tips"}
+{"id": "689a3f9c11fc", "tier": "S", "cat": "ai", "zh": "缓存穿透：查不存在的数据，布隆过滤器可以防御", "en": "Cache penetration: querying non-existent data — Bloom filter defends", "src": "claude-spinner-tips"}
+{"id": "4caa9dcb3e67", "tier": "S", "cat": "ai", "zh": "缓存雪崩：大量缓存同时过期，设置随机过期时间", "en": "Cache avalanche: mass expiration — use random TTL offsets", "src": "claude-spinner-tips"}
+{"id": "48fb332a9121", "tier": "S", "cat": "ai", "zh": "消息队列解耦服务：生产者不用等消费者处理完", "en": "Message queue decouples services: producer doesn't wait for consumer", "src": "claude-spinner-tips"}
+{"id": "8830856feda0", "tier": "S", "cat": "ai", "zh": "微服务 vs 单体：小团队用单体，规模大了再拆分", "en": "Microservices vs monolith: start monolith, split when team grows", "src": "claude-spinner-tips"}
+{"id": "e778702529fa", "tier": "S", "cat": "ai", "zh": "API 限流：令牌桶和漏桶是两种经典算法", "en": "Rate limiting: token bucket and leaky bucket are classic algorithms", "src": "claude-spinner-tips"}
+{"id": "67ddd2db3064", "tier": "S", "cat": "ai", "zh": "数据库索引加速查询，但增删改会变慢", "en": "DB index speeds reads but slows writes (insert/update/delete)", "src": "claude-spinner-tips"}
+{"id": "6865895148f2", "tier": "S", "cat": "ai", "zh": "B+ 树是数据库索引的主流数据结构", "en": "B+ tree is the dominant data structure for database indexes", "src": "claude-spinner-tips"}
+{"id": "48ca1129ac31", "tier": "M", "cat": "ai", "zh": "SQL vs NoSQL：关系型保证 ACID，NoSQL 追求扩展性", "en": "SQL guarantees ACID; NoSQL prioritizes scalability", "src": "claude-spinner-tips"}
+{"id": "599b7487d20c", "tier": "S", "cat": "ai", "zh": "分布式事务：两阶段提交（2PC）和 Saga 模式", "en": "Distributed transactions: Two-Phase Commit (2PC) and Saga pattern", "src": "claude-spinner-tips"}
+{"id": "6d63c8602e40", "tier": "S", "cat": "ai", "zh": "一致性哈希解决节点增减时的数据重分布问题", "en": "Consistent hashing solves data redistribution when nodes change", "src": "claude-spinner-tips"}
+{"id": "6c751ce8fa7d", "tier": "S", "cat": "ai", "zh": "WebSocket 实现全双工通信，适合实时场景", "en": "WebSocket enables full-duplex communication — ideal for real-time", "src": "claude-spinner-tips"}
+{"id": "b42a4a05faf6", "tier": "M", "cat": "ai", "zh": "gRPC 比 REST 快 7-10 倍，用 Protobuf 序列化", "en": "gRPC is 7-10x faster than REST, using Protobuf serialization", "src": "claude-spinner-tips"}
+{"id": "53b20a4e4e9f", "tier": "S", "cat": "ai", "zh": "JWT 无状态认证：服务端不存 session，扩展性好", "en": "JWT stateless auth: server stores no session — scales well", "src": "claude-spinner-tips"}
+{"id": "3080a7c0c57d", "tier": "S", "cat": "ai", "zh": "OAuth 2.0 四种授权模式：授权码、隐式、密码、客户端", "en": "OAuth 2.0 has 4 grant types: auth code, implicit, password, client credentials", "src": "claude-spinner-tips"}
+{"id": "16de76136814", "tier": "S", "cat": "ai", "zh": "数据库分库分表：垂直拆业务，水平拆数据量", "en": "DB sharding: vertical splits by business, horizontal splits by data volume", "src": "claude-spinner-tips"}
+{"id": "6d4afdf174bd", "tier": "S", "cat": "ai", "zh": "幂等性：同一操作执行多次结果一样（支付必须幂等）", "en": "Idempotency: same operation, same result — payments must be idempotent", "src": "claude-spinner-tips"}
+{"id": "abb28dc46ee5", "tier": "S", "cat": "ai", "zh": "事件溯源：存储事件而非状态，可以重放历史", "en": "Event sourcing: store events not state — can replay history", "src": "claude-spinner-tips"}
+{"id": "9f256d77cbc8", "tier": "S", "cat": "ai", "zh": "CQRS：读写分离模型，查询和命令用不同数据模型", "en": "CQRS: separate read/write models — queries and commands use different models", "src": "claude-spinner-tips"}
+{"id": "a64c3ba3cb8f", "tier": "M", "cat": "ai", "zh": "服务发现：让服务自动找到彼此（Consul, etcd, Nacos）", "en": "Service discovery: services find each other (Consul, etcd, Nacos)", "src": "claude-spinner-tips"}
+{"id": "bc356f143a2d", "tier": "S", "cat": "ai", "zh": "断路器模式：防止级联故障，快速失败比慢等好", "en": "Circuit breaker: prevents cascade failures — fail fast beats slow wait", "src": "claude-spinner-tips"}
+{"id": "99feb4873802", "tier": "S", "cat": "ai", "zh": "事件驱动架构解耦服务，提高系统弹性", "en": "Event-driven architecture decouples services and improves resilience", "src": "claude-spinner-tips"}
+{"id": "62a71cff99be", "tier": "S", "cat": "ai", "zh": "API 网关统一处理认证、限流、日志", "en": "API gateway centralizes auth, rate limiting, and logging", "src": "claude-spinner-tips"}
+{"id": "49bb2e49f382", "tier": "S", "cat": "ai", "zh": "unknown 比 any 安全：必须先类型检查才能使用", "en": "unknown is safer than any — must type-check before use", "src": "claude-spinner-tips"}
+{"id": "46e90d8510cd", "tier": "S", "cat": "ai", "zh": "never 类型表示永远不会发生的值（如抛异常的函数）", "en": "never represents values that never occur (e.g., functions that always throw)", "src": "claude-spinner-tips"}
+{"id": "d5338c0883db", "tier": "S", "cat": "ai", "zh": "as const 让对象/数组变成只读字面量类型", "en": "as const makes objects/arrays become readonly literal types", "src": "claude-spinner-tips"}
+{"id": "3ffff62cf493", "tier": "M", "cat": "ai", "zh": "type vs interface：type 更灵活，interface 可以合并声明", "en": "type is more flexible; interface supports declaration merging", "src": "claude-spinner-tips"}
+{"id": "a41f8f3b4969", "tier": "M", "cat": "ai", "zh": "泛型约束 <T extends Foo> 限制 T 必须满足 Foo 的结构", "en": "Generic constraint <T extends Foo> ensures T has Foo's shape", "src": "claude-spinner-tips"}
+{"id": "e9978da28b93", "tier": "S", "cat": "ai", "zh": "keyof 获取对象类型的所有键的联合类型", "en": "keyof extracts a union of all keys from an object type", "src": "claude-spinner-tips"}
+{"id": "30b5658edcc5", "tier": "S", "cat": "ai", "zh": "typeof 在类型位置获取值的类型（运行时到编译时的桥梁）", "en": "typeof in type position gets a value's type (runtime → compile-time bridge)", "src": "claude-spinner-tips"}
+{"id": "b42e920f6e26", "tier": "M", "cat": "ai", "zh": "Partial<T> 让所有属性变可选，Required<T> 反过来", "en": "Partial<T> makes all props optional; Required<T> does the opposite", "src": "claude-spinner-tips"}
+{"id": "3f075a289087", "tier": "S", "cat": "ai", "zh": "Pick<T, K> 挑选属性，Omit<T, K> 排除属性", "en": "Pick<T, K> selects properties; Omit<T, K> excludes them", "src": "claude-spinner-tips"}
+{"id": "d1d2f1e34f5a", "tier": "S", "cat": "ai", "zh": "Record<K, V> 创建键值对类型映射", "en": "Record<K, V> creates a key-value type mapping", "src": "claude-spinner-tips"}
+{"id": "384fad3c5c22", "tier": "S", "cat": "ai", "zh": "可辨识联合：用 type/kind 字段区分联合类型的各分支", "en": "Discriminated unions: use a type/kind field to distinguish branches", "src": "claude-spinner-tips"}
+{"id": "39e455f519bc", "tier": "M", "cat": "ai", "zh": "条件类型 T extends U ? X : Y 实现类型级别的 if-else", "en": "Conditional types T extends U ? X : Y enable type-level if-else", "src": "claude-spinner-tips"}
+{"id": "48dc253bb610", "tier": "S", "cat": "ai", "zh": "infer 关键字在条件类型中提取子类型", "en": "infer keyword extracts sub-types within conditional types", "src": "claude-spinner-tips"}
+{"id": "0dba0a51a393", "tier": "S", "cat": "ai", "zh": "映射类型 [K in keyof T] 遍历并转换类型的每个属性", "en": "Mapped types [K in keyof T] iterate and transform each property", "src": "claude-spinner-tips"}
+{"id": "8f26f3e75f3d", "tier": "S", "cat": "ai", "zh": "模板字面量类型可以拼接字符串类型", "en": "Template literal types can concatenate string types", "src": "claude-spinner-tips"}
+{"id": "127c1e943e9e", "tier": "S", "cat": "ai", "zh": "satisfies 运算符：检查类型但不改变推断结果", "en": "satisfies operator: checks type without changing inference result", "src": "claude-spinner-tips"}
+{"id": "8b14d9fb2992", "tier": "S", "cat": "ai", "zh": "enum 有运行时开销，const enum 会被内联替换", "en": "enum has runtime cost; const enum gets inlined at compile time", "src": "claude-spinner-tips"}
+{"id": "929796f3c0d7", "tier": "S", "cat": "ai", "zh": "! 非空断言要慎用，不如用可选链 ?. 安全", "en": "Non-null assertion ! is risky — optional chaining ?. is safer", "src": "claude-spinner-tips"}
+{"id": "e724b688049f", "tier": "M", "cat": "ai", "zh": "strictNullChecks 开启后，null/undefined 必须显式处理", "en": "With strictNullChecks, null/undefined must be handled explicitly", "src": "claude-spinner-tips"}
+{"id": "e73ae2f0babf", "tier": "S", "cat": "ai", "zh": "类型守卫 is 关键字让函数返回值缩窄类型", "en": "Type guard is keyword narrows types via function return value", "src": "claude-spinner-tips"}
+{"id": "cbddf1a9e265", "tier": "M", "cat": "ai", "zh": "装饰器 5.0+ 原生支持，不再需要 experimentalDecorators", "en": "Decorators natively supported in 5.0+ — no more experimentalDecorators", "src": "claude-spinner-tips"}
+{"id": "87e87c52aec6", "tier": "S", "cat": "ai", "zh": "using 关键字（TC39 提案）实现自动资源释放", "en": "using keyword (TC39 proposal) enables automatic resource disposal", "src": "claude-spinner-tips"}
+{"id": "2ae7085080c1", "tier": "M", "cat": "ai", "zh": "Promise.allSettled 等所有 Promise 完成，不会因一个失败而中断", "en": "Promise.allSettled waits for all to finish — won't short-circuit on failure", "src": "claude-spinner-tips"}
+{"id": "876967dcb9d0", "tier": "S", "cat": "ai", "zh": "Zod 等库实现运行时类型验证，弥补 TS 编译时的不足", "en": "Zod adds runtime type validation — fills TS's compile-time-only gap", "src": "claude-spinner-tips"}
+{"id": "5e95b9cbc422", "tier": "M", "cat": "ai", "zh": "const 泛型参数 <const T> 让泛型推断更精确的字面量类型", "en": "const generic parameter <const T> infers more precise literal types", "src": "claude-spinner-tips"}
+{"id": "ffd59bf18bca", "tier": "S", "cat": "ai", "zh": "Zod 搭配 TypeScript 实现运行时类型验证", "en": "Zod with TypeScript enables runtime type validation", "src": "claude-spinner-tips"}
+{"id": "5d5cb9b5dcc5", "tier": "S", "cat": "ai", "zh": "模板字面量类型可以构建复杂的字符串类型", "en": "Template literal types can build complex string types", "src": "claude-spinner-tips"}
+{"id": "7588eb7ea4fa", "tier": "S", "cat": "ai", "zh": "XSS 跨站脚本：永远不要信任用户输入，转义 HTML", "en": "XSS: never trust user input — always escape HTML output", "src": "claude-spinner-tips"}
+{"id": "9cc155291c6a", "tier": "S", "cat": "ai", "zh": "SQL 注入：用参数化查询代替字符串拼接", "en": "SQL injection: use parameterized queries, never string concatenation", "src": "claude-spinner-tips"}
+{"id": "b98e7133266d", "tier": "S", "cat": "ai", "zh": "CSRF 跨站请求伪造：用 Token 验证请求来源", "en": "CSRF: use tokens to verify request origin", "src": "claude-spinner-tips"}
+{"id": "412bc8545083", "tier": "S", "cat": "ai", "zh": "CORS 控制哪些域名可以访问你的 API", "en": "CORS controls which domains can access your API", "src": "claude-spinner-tips"}
+{"id": "b82bfec6f903", "tier": "S", "cat": "ai", "zh": "HTTPS = HTTP + TLS，所有生产环境都必须用", "en": "HTTPS = HTTP + TLS — mandatory for all production environments", "src": "claude-spinner-tips"}
+{"id": "4ae0e96baf43", "tier": "S", "cat": "ai", "zh": "bcrypt 哈希密码，永远不要明文存储", "en": "bcrypt hashes passwords — never store them in plaintext", "src": "claude-spinner-tips"}
+{"id": "263658da5474", "tier": "S", "cat": "ai", "zh": "JWT 签名验证不等于加密，敏感数据别放 payload", "en": "JWT signing ≠ encryption — don't put sensitive data in payload", "src": "claude-spinner-tips"}
+{"id": "63e574ff1922", "tier": "M", "cat": "ai", "zh": "Content-Security-Policy 防止 XSS 和数据注入攻击", "en": "Content-Security-Policy prevents XSS and data injection attacks", "src": "claude-spinner-tips"}
+{"id": "3832c514c940", "tier": "S", "cat": "ai", "zh": "Rate Limiting 防止暴力破解和 DDoS", "en": "Rate Limiting prevents brute force and DDoS attacks", "src": "claude-spinner-tips"}
+{"id": "fec8a9f7fcdf", "tier": "S", "cat": "ai", "zh": "环境变量存储密钥，永远不要提交 .env 到 Git", "en": "Store secrets in env vars — never commit .env to Git", "src": "claude-spinner-tips"}
+{"id": "eb23cbfc2a86", "tier": "S", "cat": "ai", "zh": "OWASP Top 10 是 Web 安全的必读清单", "en": "OWASP Top 10 is the must-read checklist for web security", "src": "claude-spinner-tips"}
+{"id": "8b24396a3424", "tier": "S", "cat": "ai", "zh": "输入验证在客户端做 UX，在服务端做安全", "en": "Validate on client for UX, on server for security", "src": "claude-spinner-tips"}
+{"id": "1abd7b5bc31a", "tier": "M", "cat": "ai", "zh": "HTTP-only Cookie 防止 JavaScript 读取（防 XSS）", "en": "HTTP-only cookies prevent JavaScript access (anti-XSS)", "src": "claude-spinner-tips"}
+{"id": "425af0199824", "tier": "S", "cat": "ai", "zh": "SameSite Cookie 属性防止 CSRF 攻击", "en": "SameSite cookie attribute prevents CSRF attacks", "src": "claude-spinner-tips"}
+{"id": "47d2183ca356", "tier": "S", "cat": "ai", "zh": "最小权限原则：只给必要的最少权限", "en": "Principle of Least Privilege: grant only minimum necessary permissions", "src": "claude-spinner-tips"}
+{"id": "a4f3d6b971f0", "tier": "S", "cat": "ai", "zh": "安全头 X-Frame-Options 防止点击劫持", "en": "X-Frame-Options header prevents clickjacking attacks", "src": "claude-spinner-tips"}
+{"id": "6439684223b0", "tier": "S", "cat": "ai", "zh": "密码策略：长度比复杂度更重要（NIST 最新建议）", "en": "Password policy: length matters more than complexity (NIST latest)", "src": "claude-spinner-tips"}
+{"id": "bec999b649b8", "tier": "S", "cat": "ai", "zh": "2FA 双因素认证大幅提升账户安全性", "en": "2FA significantly improves account security", "src": "claude-spinner-tips"}
+{"id": "7a9b8701da55", "tier": "S", "cat": "ai", "zh": "依赖项审计：npm audit / pip-audit 定期检查漏洞", "en": "Dependency audit: npm audit / pip-audit — check regularly for vulnerabilities", "src": "claude-spinner-tips"}
+{"id": "41099c75c986", "tier": "S", "cat": "ai", "zh": "API Key 轮换策略：定期更换，出事时能快速撤销", "en": "API key rotation: rotate regularly, revoke quickly when compromised", "src": "claude-spinner-tips"}
+{"id": "a74fd72ad5c3", "tier": "S", "cat": "craft", "zh": "先让它跑，再让它对，最后让它快", "en": "Make it run, make it right, make it fast", "src": "waitread"}
+{"id": "ab946e36bfcf", "tier": "S", "cat": "craft", "zh": "你写的不是代码，是别人明天要读的意图", "en": "You are not writing code, you are writing intent someone reads tomorrow", "src": "waitread"}
+{"id": "6e17a685d9da", "tier": "S", "cat": "craft", "zh": "命名是最便宜的文档", "en": "Naming is the cheapest documentation", "src": "waitread"}
+{"id": "50c51ca4c163", "tier": "S", "cat": "craft", "zh": "一个函数只做一件事，一个提交只改一件事", "en": "One function, one job; one commit, one change", "src": "waitread"}
+{"id": "feffd12d2348", "tier": "S", "cat": "craft", "zh": "报错信息是写给凌晨三点的自己", "en": "Error messages are for yourself at 3am", "src": "waitread"}
+{"id": "8de6ae7282f5", "tier": "S", "cat": "craft", "zh": "能稳定复现的 bug，已经修好一半", "en": "A reliably reproducible bug is half fixed", "src": "waitread"}
+{"id": "8c12240d2be2", "tier": "S", "cat": "craft", "zh": "不要为了省一次思考而写一行注释", "en": "Do not write a comment to avoid a thought", "src": "waitread"}
+{"id": "9edf91e2a328", "tier": "S", "cat": "craft", "zh": "抽象等到第三次重复再出现", "en": "Abstract on the third repetition", "src": "waitread"}
+{"id": "8c2fac1d1375", "tier": "S", "cat": "craft", "zh": "测试证明的不是它对，而是它没变", "en": "Tests prove it did not change, not that it is right", "src": "waitread"}
+{"id": "08510488a3f4", "tier": "S", "cat": "craft", "zh": "日志比断点便宜，断点比猜测便宜", "en": "Logs are cheaper than breakpoints, breakpoints cheaper than guesses", "src": "waitread"}
+{"id": "5c3bbaf2285a", "tier": "S", "cat": "craft", "zh": "配置项每多一个，能坏的组合就翻一倍", "en": "Every config option doubles the ways it can break", "src": "waitread"}
+{"id": "3d138c4fe5d0", "tier": "S", "cat": "vibe", "zh": "让 AI 写代码，你负责定义什么是对", "en": "Let AI write the code; you own the definition of correct", "src": "waitread"}
+{"id": "58bc24cf5834", "tier": "S", "cat": "vibe", "zh": "提示词的第一行，应该是验收标准", "en": "The first line of a prompt should be the acceptance criterion", "src": "waitread"}
+{"id": "307a9089bf73", "tier": "S", "cat": "vibe", "zh": "上下文给够，模型自己会找路", "en": "Give enough context and the model finds the path", "src": "waitread"}
+{"id": "2cfc0c0be711", "tier": "S", "cat": "vibe", "zh": "让 AI 重写，通常比让 AI 打补丁可靠", "en": "Asking AI to rewrite is usually safer than asking it to patch", "src": "waitread"}
+{"id": "0c09f8d84583", "tier": "S", "cat": "vibe", "zh": "一次只改一个变量，否则你不知道是谁的功劳", "en": "Change one variable at a time, or you cannot tell what worked", "src": "waitread"}
+{"id": "f6395e858b73", "tier": "S", "cat": "vibe", "zh": "先写失败的测试，再让 AI 把它变绿", "en": "Write the failing test first, then let AI make it green", "src": "waitread"}
+{"id": "2553f4a4c397", "tier": "S", "cat": "vibe", "zh": "代码审查看的是边界，不是风格", "en": "Review the boundaries, not the style", "src": "waitread"}
+{"id": "12ba447371bc", "tier": "S", "cat": "vibe", "zh": "删掉一个功能，比新增一个更需要勇气", "en": "Deleting a feature takes more courage than adding one", "src": "waitread"}
+{"id": "9401cb14f9ff", "tier": "S", "cat": "vibe", "zh": "想清楚再让代理动手，慢就是快", "en": "Think before the agent acts; slow is fast", "src": "waitread"}
+{"id": "a73f6b97802e", "tier": "S", "cat": "vibe", "zh": "工具越强，提交越要小", "en": "The stronger the tool, the smaller the commits", "src": "waitread"}
+{"id": "e1be5880bec4", "tier": "S", "cat": "vibe", "zh": "你无法审查你没读过的 diff", "en": "You cannot review a diff you never read", "src": "waitread"}
+{"id": "74ce169e267c", "tier": "S", "cat": "vibe", "zh": "自动化之前，先手动做三遍", "en": "Do it by hand three times before you automate it", "src": "waitread"}
+{"id": "bc4752be324d", "tier": "S", "cat": "philosophy", "zh": "模型不是知道，它是在续写", "en": "Models do not know; they continue", "src": "waitread"}
+{"id": "e7af24b0e716", "tier": "S", "cat": "philosophy", "zh": "幻觉不是撒谎，是填补空白", "en": "Hallucination is not lying, it is filling a gap", "src": "waitread"}
+{"id": "9db776adcae3", "tier": "S", "cat": "philosophy", "zh": "评测集才是你的产品定义", "en": "Your eval set is your real product definition", "src": "waitread"}
+{"id": "d0f4b98519a0", "tier": "S", "cat": "philosophy", "zh": "把温度调低，不会让模型变聪明", "en": "Lowering temperature does not make a model smarter", "src": "waitread"}
+{"id": "9a1c8ecd0486", "tier": "S", "cat": "philosophy", "zh": "上下文窗口是预算，不是仓库", "en": "Context is a budget, not a warehouse", "src": "waitread"}
+{"id": "8bebf308b852", "tier": "S", "cat": "philosophy", "zh": "最好的提示词，是删掉一半之后的那个", "en": "The best prompt is the one after you delete half of it", "src": "waitread"}
+{"id": "70b3542cd112", "tier": "L", "cat": "booklet", "zh": "在提示词第一行写「做完之后，我怎么知道它对了」。没有这句话，AI 会给你一个看起来能跑、但你无法验收的东西。验收标准可以是命令、可以是测试、可以是一张截图，但不能是「感觉对了」。", "en": "", "src": "vibe-coding", "booklet": "vibe-coding", "bookletTitle": "Vibe Coding 的六条硬规矩", "order": 1, "heading": "一、先写验收标准，再让 AI 动手"}
+{"id": "13cbb75f058d", "tier": "L", "cat": "booklet", "zh": "同时改提示词、模型、依赖和代码，出问题你无法归因。把改动切成能单独回滚的小块，每块都留一条证据（日志、测试、截图）。快不是并行改十处，而是每处都能立刻判定。", "en": "", "src": "vibe-coding", "booklet": "vibe-coding", "bookletTitle": "Vibe Coding 的六条硬规矩", "order": 2, "heading": "二、一次只改一个变量"}
+{"id": "89b420a596a2", "tier": "L", "cat": "booklet", "zh": "补丁会累积成一个没人读得懂的 diff。当你发现自己在第三轮修补同一个函数，停下来，把上下文重新讲一遍，让它整体重写。重写贵一次，补丁贵一生。", "en": "", "src": "vibe-coding", "booklet": "vibe-coding", "bookletTitle": "Vibe Coding 的六条硬规矩", "order": 3, "heading": "三、让 AI 重写，别让 AI 打补丁"}
+{"id": "f838145ec66c", "tier": "L", "cat": "booklet", "zh": "模型不缺形容词，缺事实：文件在哪、报错是什么、期望输出长什么样。把这三样贴进去，普通措辞也能得到好结果；缺这三样，再精致的 prompt 也是猜。", "en": "", "src": "vibe-coding", "booklet": "vibe-coding", "bookletTitle": "Vibe Coding 的六条硬规矩", "order": 4, "heading": "四、上下文给够，比提示词写得花更重要"}
+{"id": "1744f942b1cd", "tier": "L", "cat": "booklet", "zh": "代理能一次改二十个文件，你就更该每五个文件提交一次。提交是你唯一的重来按钮。没有小提交的强工具，等于没有刹车的快车。", "en": "", "src": "vibe-coding", "booklet": "vibe-coding", "bookletTitle": "Vibe Coding 的六条硬规矩", "order": 5, "heading": "五、工具越强，提交越小"}
+{"id": "638e2c5037d9", "tier": "L", "cat": "booklet", "zh": "合并前读一遍改动，哪怕只是扫过函数名。AI 写的代码不是免责声明，签名的是你。读 diff 的时间，永远比线上排障便宜。", "en": "", "src": "vibe-coding", "booklet": "vibe-coding", "bookletTitle": "Vibe Coding 的六条硬规矩", "order": 6, "heading": "六、你无法审查你没读过的 diff"}
+{"id": "a2cefde0bec7", "tier": "L", "cat": "booklet", "zh": "能跑只证明没有语法错误。对，是你定义的验收标准被满足。每次让 AI 交付，先问自己：我用什么判据说它对？没有判据，就别急着合并。", "en": "", "src": "ai-collaboration", "booklet": "ai-collaboration", "bookletTitle": "和 AI 协作的五种失败模式", "order": 1, "heading": "一、把「能跑」当成「对」"}
+{"id": "94bfce647b05", "tier": "L", "cat": "booklet", "zh": "模型擅长「怎么做」，不擅长「值不值得做」。方向、取舍、边界应该由你定；一旦把定位交给模型，你会得到一个四平八稳、谁都不需要的方案。", "en": "", "src": "ai-collaboration", "booklet": "ai-collaboration", "bookletTitle": "和 AI 协作的五种失败模式", "order": 2, "heading": "二、让模型替你决定「要什么」"}
+{"id": "7cc0e60d4a99", "tier": "L", "cat": "booklet", "zh": "把三十轮对话全带上，只会让模型抓着过期的约束不放。每开一个新任务，重写一次最小上下文：目标、约束、验收。历史是给人类复盘用的，不是给模型当行李的。", "en": "", "src": "ai-collaboration", "booklet": "ai-collaboration", "bookletTitle": "和 AI 协作的五种失败模式", "order": 3, "heading": "三、上下文里塞满历史"}
+{"id": "421a01955813", "tier": "L", "cat": "booklet", "zh": "多个模型都说好，不等于好；它们共享同一批训练语料，会一起错。投票只能筛掉离谱答案，不能证明正确。真正的判据是能复现的证据。", "en": "", "src": "ai-collaboration", "booklet": "ai-collaboration", "bookletTitle": "和 AI 协作的五种失败模式", "order": 4, "heading": "四、用投票代替判断"}
+{"id": "e0965071b85e", "tier": "L", "cat": "booklet", "zh": "等待不是空白，是唯一不需要你输出、只需要你输入的时间。读一句、读一段、想清楚下一步要验收什么——这段时间的回报率，比再开一个会话高。", "en": "", "src": "ai-collaboration", "booklet": "ai-collaboration", "bookletTitle": "和 AI 协作的五种失败模式", "order": 5, "heading": "五、把等待当成浪费"}

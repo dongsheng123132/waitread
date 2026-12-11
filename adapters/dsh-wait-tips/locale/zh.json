@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "等待时读一句",
+    "description": "AI 干活时，在输入框下方显示一句工程格言 / vibe coding 规矩 / AI 哲学。空闲时完全不出现。",
+    "detail": "docs/DETAIL.md"
+  }
+}

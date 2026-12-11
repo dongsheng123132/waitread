@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Wait tips",
+    "description": "While the agent works, read one useful line below the composer. Silence when idle.",
+    "detail": "docs/DETAIL.md"
+  }
+}
