@@ -40,6 +40,18 @@ for (const tip of tips) counts[tip.tier] = (counts[tip.tier] || 0) + 1
 for (const tier of Object.keys(counts)) TIER_RANK[tier] === undefined ? bad(`unknown tier ${tier}`) : null
 counts.S > 0 && counts.M > 0 ? ok(`corpus ${tips.length} (S ${counts.S} / M ${counts.M} / L ${counts.L || 0})`) : bad('corpus lacks S or M')
 const ids = new Set(tips.map((t) => t.id))
+
+// 精选集门禁：只收「不会随模型/宿主升级而失效」的判断。
+const curated = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'curated.json'), 'utf8'))
+const curatedTips = curated.ids.map((id) => tips.find((t) => t.id === id)).filter(Boolean)
+curatedTips.length === curated.ids.length ? ok(`curated ${curated.ids.length} ids resolve`) : bad('curated references missing ids')
+const VOLATILE = /\b(git|npm|pnpm|docker|curl|bash|CLI|API|SDK|MCP|JSON|YAML)\b|--[a-z]|\d+\.\d+|归档|工作树|插件|技能|会话|压缩|子代理|审批|沙箱/i
+const volatile = curatedTips.filter((t) => VOLATILE.test(t.zh))
+volatile.length ? bad(`curated holds host/tool-specific lines: ${volatile.map((t) => t.zh.slice(0, 16)).join(' / ')}`) : ok('curated is host-agnostic')
+const curatedCats = new Set(curatedTips.map((t) => t.cat))
+;[...curatedCats].every((c) => ['craft', 'philosophy', 'vibe', 'ai'].includes(c)) ? ok('curated categories are universal') : bad(`curated has non-universal cat: ${[...curatedCats].join(',')}`)
+const curatedLong = curatedTips.filter((t) => [...t.zh].length > 34)
+curatedLong.length ? bad(`${curatedLong.length} curated lines exceed 34 chars`) : ok('curated lines are short')
 ids.size === tips.length ? ok('corpus ids unique') : bad('duplicate tip ids')
 
 // 内容侧硬规则：分类白名单、字数上限、id 规则、英文干净。违反就红，防止语料漂回拼盘。
