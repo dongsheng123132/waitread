@@ -1,12 +1,12 @@
 {
   "name": "waitread",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Wait-state micro-reading: a short, useful line while your AI agent thinks.",
   "scripts": {
-    "test": "node --test core/test/*.test.mjs adapters/dsh-wait-tips/test/*.test.mjs",
-    "build": "node adapters/dsh-wait-tips/scripts/build.mjs",
+    "test": "node --test core/test/*.test.mjs adapters/dsh-waitread-tips/test/*.test.mjs",
+    "build": "node adapters/dsh-waitread-tips/scripts/build.mjs",
     "check": "node scripts/check.mjs"
   },
   "license": "MIT"

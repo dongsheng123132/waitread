@@ -50,13 +50,13 @@ waitread 把这段时间变成「读一句能用上的话」——不是名言�
 
 ## 安装
 
-**DSH 桌面版**（推荐）：设置 → 插件 → 添加插件 → 选本地目录 `adapters/dsh-wait-tips`；
+**DSH 桌面版**（推荐）：设置 → 插件 → 添加插件 → 选本地目录 `adapters/dsh-waitread-tips`；
 或填 GitHub URL（发布后）。
 
 **DSH CLI profile**：
 
 ```bash
-dsh plugin --profile web add "$PWD/adapters/dsh-wait-tips"
+dsh plugin --profile web add "$PWD/adapters/dsh-waitread-tips"
 dsh web --dump-config | grep -A3 wait-tips   # 能看到节点即挂载成功
 ```
 
@@ -82,7 +82,7 @@ node adapters/cli/waitread.mjs mute                 # 静音
 ```
 core/       纯逻辑：取条、冷却、状态（无 I/O，可单测）
 content/    语料 + 两本小册子
-adapters/   dsh-wait-tips（插件）/ claude / cli
+adapters/   dsh-waitread-tips（插件）/ claude / cli
 legacy/     四套旧实现的归档（只读，含历史仓 SHA）
 docs/       CONTENT 内容规范 / DESIGN 设计裁决 / HOSTS 宿主矩阵 / RELEASE 发布清单
 scripts/    check 闸门 / intake 收稿闸门 / import-legacy 导入
@@ -93,7 +93,7 @@ scripts/    check 闸门 / intake 收稿闸门 / import-legacy 导入
 ```bash
 npm test                                  # core + host + client 全量测试
 node scripts/check.mjs                    # 包身份 + 语料闸门（分类/字数/id/英文/level）
-node adapters/dsh-wait-tips/scripts/build.mjs   # 把 core + content 烤进插件
+node adapters/dsh-waitread-tips/scripts/build.mjs   # 把 core + content 烤进插件
 node scripts/intake.mjs content/_inbox/level-codex.jsonl   # 收稿校验（只读）
 ```
 

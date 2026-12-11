@@ -8,13 +8,13 @@ import { fileURLToPath } from 'node:url'
 import { parseTips, TIER_RANK } from '../core/engine.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const PKG = path.join(ROOT, 'adapters', 'dsh-wait-tips')
+const PKG = path.join(ROOT, 'adapters', 'dsh-waitread-tips')
 const failures = []
 const ok = (msg) => console.log(`ok   ${msg}`)
 const bad = (msg) => { failures.push(msg); console.log(`FAIL ${msg}`) }
 
 const pkg = JSON.parse(fs.readFileSync(path.join(PKG, 'package.json'), 'utf8'))
-pkg.name === 'dsh-wait-tips' ? ok('package name') : bad(`package name is ${pkg.name}`)
+pkg.name === 'dsh-waitread-tips' ? ok('package name') : bad(`package name is ${pkg.name}`)
 pkg.dsh?.engines?.dsh ? ok('dsh.engines declared') : bad('dsh.engines missing')
 // The Host compatibility gate reads the manifest's top-level `engines.dsh`
 // (dsh-app-boot: plugin-compatibility.ts); the `dsh` block alone is not enforced.

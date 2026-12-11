@@ -12,7 +12,7 @@
 | 东西 | 路径 |
 |---|---|
 | 仓库（唯一真身） | `~/code/族-plugins/waitread` |
-| DSH 插件包 | `adapters/dsh-wait-tips`（已 `link:` 装进 desktop profile） |
+| DSH 插件包 | `adapters/dsh-waitread-tips`（已 `link:` 装进 desktop profile） |
 | 内容库 | `content/tips.jsonl`（624 条，含 39 条 DSH 专属）+ `content/booklets/`（2 本） |
 | 旧版四套归档 | `legacy/`（含各自 `.git`，只读），索引 `legacy/README.md` |
 | 设计裁决 | `docs/DESIGN.md`（agy 的 8 条） |
@@ -43,7 +43,7 @@ Host 逻辑用假 ctx 端到端打过 RPC（`/tmp/waitharness.mjs`，可重写�
 | `turn/end` | 立刻收 |
 
 安装事实：`~/.dsh/profiles/desktop/package.json` 里
-`dsh-wait-tips: link:.../adapters/dsh-wait-tips`，bundles 有这一行，管理器回 `application: applied`，
+`dsh-wait-tips: link:.../adapters/dsh-waitread-tips`，bundles 有这一行，管理器回 `application: applied`，
 20 分钟内 `~/Library/Logs/DeepSeek Harness/crash-*.log` 没有 `dsh-wait-tips` / `duplicate factory`。
 
 ## 3. 没验的（你接手第一件事）
@@ -63,8 +63,8 @@ cd ~/code/族-plugins/waitread
 # 1) 加一条：直接往 content/tips.jsonl 追加一行 JSON（字段见 docs/CONTENT.md）
 # 2) 闸门
 node scripts/check.mjs
-# 3) 打包进插件（把 core 与 corpus 复制进 adapters/dsh-wait-tips/lib、/data）
-node adapters/dsh-wait-tips/scripts/build.mjs
+# 3) 打包进插件（把 core 与 corpus 复制进 adapters/dsh-waitread-tips/lib、/data）
+node adapters/dsh-waitread-tips/scripts/build.mjs
 # 4) 刷新 DSH 页面
 ```
 
@@ -87,7 +87,7 @@ node adapters/dsh-wait-tips/scripts/build.mjs
 ```bash
 # 假 ctx 端到端（不启动 DSH、不用重启）
 cat > /tmp/h.mjs <<'JS'
-import { apply } from '/Users/dosen8618607105700/code/族-plugins/waitread/adapters/dsh-wait-tips/index.js'
+import { apply } from '/Users/dosen8618607105700/code/族-plugins/waitread/adapters/dsh-waitread-tips/index.js'
 let ev=()=>{},rpc=null
 apply({on(n,f){if(n==='session/event')ev=f},inject(_n,cb){cb({connection:{rpc:{handle(_c,fn){rpc=fn}}}})}},{})
 const call=(e,a={})=>rpc(e,{args:a})
@@ -180,7 +180,7 @@ index render, so a reload always boots against the live composition"* —— 图
   「自定义插件索引」等字符串确实存在），无法证实的一律删。
 - **闸门加硬**（`scripts/check.mjs`）：`cat` 白名单、S≤40/M≤140/L≤300、`id === sha1(zh)[:12]`、
   `en` 无中文且 ≤95 字符、非 booklet 必须有 `en`。14 条 booklet 的历史 id 已按新规重算。
-- 生效方式：插件把语料烤进 `adapters/dsh-wait-tips/data/tips.jsonl`（build 已跑），**宿主需重启一次**才会读到新库。
+- 生效方式：插件把语料烤进 `adapters/dsh-waitread-tips/data/tips.jsonl`（build 已跑），**宿主需重启一次**才会读到新库。
 
 
 ## 12. 重启后仍然没字 → 真根因（2026-12-11 12:4x，隔离实例实测）
@@ -205,7 +205,7 @@ index render, so a reload always boots against the live composition"* —— 图
 > 证伪了它——玩具里 owner 恰好落在能拿 webServer 的 context 上，与真实插件 fiber 不同。**复刻玩具不能代替
 > 真机复现**；这次用 `dsh web` 起真宿主才定位到。这一条应按 agy 原判记为真。
 
-**修法**（`adapters/dsh-wait-tips/index.js`）
+**修法**（`adapters/dsh-waitread-tips/index.js`）
 
 - 不再用 `connection.rpc.handle`；改成 `ctx.inject(['webServer'], web => web.webServer.register({kind:'prefix',
   path:'/wait-tips', handler}))`，与 `client-connection` 挂 `/api` 的写法同源。

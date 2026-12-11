@@ -6,7 +6,7 @@
 
 - 位置：输入框下方 `conversation.composer.dock`（list slot，按 order 排）。
 - 原理：Host `ctx.on('session/event')` 汇总运行态 → RPC `/wait-tips/state` → Client 每 2 秒取一次。
-- 安装：桌面版 **设置 → 插件 → 添加插件**，选 `adapters/dsh-wait-tips` 目录；或 CLI profile `dsh plugin --profile web add <abs path>`。
+- 安装：桌面版 **设置 → 插件 → 添加插件**，选 `adapters/dsh-waitread-tips` 目录；或 CLI profile `dsh plugin --profile web add <abs path>`。
 - 卸载：设置里禁用即可；`~/.config/waitread/state.json` 可留着（跨宿主共享阅读进度）。
 
 ## Claude Code

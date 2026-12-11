@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-waitread-tips
+      name: dsh-waitread-tips
+      config: {}

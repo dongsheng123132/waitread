@@ -7,7 +7,7 @@
 3. **等待态 UX**：0–5s 隐藏；5–30s 出 S；30s–3m 升 M；3m+ 展 L 下一节（单次最多升两次，禁轮播）。流式输出、待审批/报错、窄屏、CI 一律静默。只读禁抢焦点，出字即收，`WAITREAD_OFF=1` 或一键关。
 4. **宿主矩阵**：DSH 真嵌入（Cordis + slot，主战场）；T3Code/Orca/Hermes 接扩展点或旁路 CLI；Codex CLI 做旁路 TUI/statusline；**放弃 WorkBuddy**（托管无 UI 权，顶多出 skill）。只攻可控边界，强蹭封闭平台必烂尾。
 5. **MVP**：只做 core + DSH 插件 + Claude 导出 + 内容库与两本小册子。不做云同步、账号、后台、广告、机翻。先在可控富 UI 验证完读率。
-6. **仓库结构**：仓名 `waitread`，`core/` 内核，`content/` 内容，`adapters/` 外壳。DSH 包名 `dsh-wait-tips`（照 DSH 规矩：包名 = 用户会搜的词，不放昵称；`cordis.patch.yml` 的 id 与 name 也等于包名）。
+6. **仓库结构**：仓名 `waitread`，`core/` 内核，`content/` 内容，`adapters/` 外壳。DSH 包名 `dsh-waitread-tips`（照 DSH 规矩：包名 = 用户会搜的词，不放昵称；`cordis.patch.yml` 的 id 与 name 也等于包名）。
 7. **赞助位**：限 S/M 档、占比 ≤5%；灰字 `[Sponsor]`，禁动效与跳转劫持；只收硬核技术；免费版可 `no_sponsor: true`。透明、低频、可关才不被骂。
 8. **风险与禁区**：①宿主改版破 slot；②内容一周看腻；③污染 stdout / 拖慢主流程。**不该做**：为无钩子宿主做 PTY 劫持注入——稳定与供给定生死，黑科技毁口碑。
 

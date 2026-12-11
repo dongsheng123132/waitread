@@ -16,7 +16,7 @@ function load() {
 
 test('client registers above the composer card under the package name', () => {
   const def = load()
-  assert.equal(def.id, 'dsh-wait-tips')
+  assert.equal(def.id, 'dsh-waitread-tips')
 
   let useStateCall = 0
   const React = {
@@ -41,10 +41,10 @@ test('client registers above the composer card under the package name', () => {
     },
   })
   assert.equal(registration.options.name, 'conversation.input.dock')
-  assert.equal(registration.options.id, 'dsh-wait-tips')
+  assert.equal(registration.options.id, 'dsh-waitread-tips')
 })
 
-test('the rendered line carries the Chinese tip even when the app locale is en', () => {
+test('the rendered line carries the Chinese tip and the waitread label', () => {
   const def = load()
   let useStateCall = 0
   const React = {
@@ -62,7 +62,7 @@ test('the rendered line carries the Chinese tip even when the app locale is en',
   const text = JSON.stringify(tree)
   // The app runs with --lang=en-US; the line must still read in Chinese.
   assert.match(text, /删代码比写代码更能提升系统质量/)
-  assert.match(text, /等待中 · 读一句/)
+  assert.match(text, /waitread/)
   assert.match(text, /dwt-root/)
 })
 
@@ -80,7 +80,7 @@ test('a tip without Chinese falls back to English', () => {
   mod.apply({ slots: { inject: (_n, run) => run(), register: (o, c) => { registration = { o, c }; return () => {} } } })
   const text = JSON.stringify(registration.c())
   assert.match(text, /Deleting code improves system quality/)
-  assert.match(text, /While you wait/)
+  assert.match(text, /waitread/)
 })
 
 test('idle renders nothing', () => {

@@ -16,7 +16,7 @@
 cd ~/code/族-plugins/waitread
 npm test                 # core + host + client
 node scripts/check.mjs   # 包身份 / 语料闸门
-node adapters/dsh-wait-tips/scripts/build.mjs   # 把 core+content 烤进插件
+node adapters/dsh-waitread-tips/scripts/build.mjs   # 把 core+content 烤进插件
 ```
 
 ## 2. 建仓并推
@@ -37,9 +37,9 @@ gh api repos/<owner>/waitread --jq '.license.spdx_id,.size'
 ## 3. 从 GitHub 装一遍（验证发布物可用）
 
 ```bash
-dsh plugin --profile web add github:<owner>/waitread/adapters/dsh-wait-tips
+dsh plugin --profile web add github:<owner>/waitread/adapters/dsh-waitread-tips
 dsh web --dump-config | grep -A3 wait-tips    # 能看到节点 = 挂载成功
-dsh plugin --profile web remove dsh-wait-tips # 验完清理
+dsh plugin --profile web remove dsh-waitread-tips # 验完清理
 ```
 
 桌面版（desktop profile）只能通过「设置 → 插件 → 添加插件 → 选本地目录 / GitHub URL」安装，

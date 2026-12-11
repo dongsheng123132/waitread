@@ -1,5 +1,5 @@
 /**
- * Host half of dsh-wait-tips.
+ * Host half of dsh-waitread-tips.
  *
  * The browser cannot see whether a Session is busy, so the Host watches the
  * Session event stream and answers one question over RPC: "is an agent running
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url'
 import { parseTips, eligibleFor, pick, tierFor } from './lib/engine.mjs'
 import { readState, writeState, markSeen } from './lib/state.mjs'
 
-export const name = 'dsh-wait-tips'
+export const name = 'dsh-waitread-tips'
 /** No host service is required: session events and the RPC face are enough. */
 export const inject = ['connection', 'webServer']
 
@@ -47,6 +47,10 @@ const DEFAULT_CONFIG = {
   cooldownDays: 30,
   excludeCats: ['legacy'],
   rotateMs: 120000,
+  /** Only one-line reads in the composer: long M paragraphs read as a wall of text. */
+  displayTier: 'S',
+  /** "auto" follows the client's DSH language; "zh" / "en" force one. */
+  lang: 'auto',
   /**
    * Which kind of line deserves the wait. Judgment and craft outrank vendor
    * facts, and tool details sit in the middle: the product is "how to get
@@ -62,6 +66,20 @@ const DEFAULT_CONFIG = {
 }
 /** A finished Turn stops the line immediately; anything else fades after idleMs. */
 const END_EVENT = /^(turn\/end|session\/(idle|closed))$/
+
+/**
+ * Which language the host thinks the reader wants, used only when the client
+ * cannot report its own DSH locale. Node inherits LANG/LC_ALL from the desktop
+ * app, which runs with --lang=en-US, so this is a last resort.
+ * @param {'auto'|'zh'|'en'} config
+ */
+function detectLang(config) {
+  if (config === 'zh' || config === 'en') return config
+  const env = String(process.env.LC_ALL || process.env.LC_MESSAGES || process.env.LANGUAGE || process.env.LANG || '')
+  if (/zh/i.test(env)) return 'zh'
+  if (/^[a-z]{2}/i.test(env)) return 'en'
+  return 'zh'
+}
 
 /**
  * @param {string} file
@@ -157,7 +175,7 @@ export function apply(ctx, config = {}) {
       return { running: false }
     }
     const elapsed = Date.now() - snap.since
-    const tier = tierFor(elapsed)
+    const tier = elapsed < 5000 ? 'hidden' : cfg.displayTier
     if (tier === 'hidden') return { running: true, elapsed, tier, tip: null }
 
     const state = readState()
@@ -233,7 +251,7 @@ export function apply(ctx, config = {}) {
           const args = (message && message.payload && message.payload.args) || {}
           try {
             let value
-            if (endpoint === 'state') value = { ok: true, value: { ...stateReply(args.hold === true), today: todayNote(), custom: customTips().length } }
+            if (endpoint === 'state') value = { ok: true, value: { ...stateReply(args.hold === true), today: todayNote(), custom: customTips().length, lang: detectLang(cfg.lang) } }
             else if (endpoint === 'progress') value = { ok: true, value: progress() }
             else if (endpoint === 'mute') {
               const state = readState()

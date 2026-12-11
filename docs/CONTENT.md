@@ -27,7 +27,7 @@
 ```bash
 # 追加一行 → 跑闸门 → 重新打包进 DSH 插件
 node scripts/check.mjs
-node adapters/dsh-wait-tips/scripts/build.mjs
+node adapters/dsh-waitread-tips/scripts/build.mjs
 ```
 
 

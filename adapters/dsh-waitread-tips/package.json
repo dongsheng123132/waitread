@@ -1,6 +1,6 @@
 {
-  "name": "dsh-wait-tips",
-  "version": "0.2.0",
+  "name": "dsh-waitread-tips",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "While the agent thinks, read one useful line: engineering craft, vibe-coding rules, AI philosophy. Nothing when idle.",
