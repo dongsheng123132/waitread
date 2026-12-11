@@ -33,6 +33,7 @@ export function mixWeights(tips, mix) {
 }
 const CORPUS = path.join(HERE, 'data', 'tips.jsonl')
 const CURATED = path.join(HERE, 'data', 'curated.json')
+const CURATED_JA = path.join(HERE, 'data', 'curated.ja.json')
 /** User-owned files: edit them with any editor; the plugin only reads. */
 const CONFIG_DIR = path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config'), 'waitread')
 const CUSTOM = path.join(CONFIG_DIR, 'tips.jsonl')
@@ -104,6 +105,19 @@ function loadCorpus(file) {
  * Ids of the curated collection, or null when absent (then the whole corpus is used).
  * @param {string} file
  */
+/**
+ * id -> Japanese line, when the curated set has a translation.
+ * @param {string} file
+ */
+function loadJa(file) {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'))
+    return parsed && typeof parsed === 'object' ? parsed : {}
+  } catch {
+    return {}
+  }
+}
+
 function loadCurated(file) {
   try {
     const parsed = JSON.parse(fs.readFileSync(file, 'utf8'))
@@ -119,6 +133,7 @@ function loadCurated(file) {
  */
 export function apply(ctx, config = {}) {
   const cfg = { ...DEFAULT_CONFIG, ...config }
+  const jaLines = loadJa(CURATED_JA)
   const allTips = loadCorpus(CORPUS)
   const curatedIds = loadCurated(CURATED)
   const picked = cfg.collection === 'curated' && curatedIds ? allTips.filter((t) => curatedIds.has(t.id)) : allTips
@@ -231,7 +246,7 @@ export function apply(ctx, config = {}) {
     }
     if (!episode.tip) return { running: true, elapsed, tier, tip: null }
     const { id, zh, en, cat, tier: tipTier, booklet } = episode.tip
-    return { running: true, elapsed, tier, tip: { id, zh, en, cat, tier: tipTier, booklet: booklet ?? null } }
+    return { running: true, elapsed, tier, tip: { id, zh, en, ja: jaLines[id] || null, cat, tier: tipTier, booklet: booklet ?? null } }
   }
 
   /**

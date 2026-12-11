@@ -42,12 +42,9 @@
    "versions": [
     {
      "version": "0.4.1",
-     "publishTimestamp": 1796983422,
+     "publishTimestamp": 1796983951,
      "source": {
-      "type": "git",
-      "url": "https://github.com/dongsheng123132/waitread.git",
-      "commit": "c32b953ff24c53ac8315fa559a3e7fc8bbb3949a",
-      "path": "adapters/dsh-waitread-tips"
+      "type": "npm"
      },
      "engines": {
       "dsh": ">=0.2.2-alpha.0 <0.3.0"

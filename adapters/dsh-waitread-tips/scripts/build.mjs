@@ -16,5 +16,7 @@ for (const file of ['engine.mjs', 'state.mjs']) {
 fs.copyFileSync(path.join(ROOT, 'content', 'tips.jsonl'), path.join(PKG, 'data', 'tips.jsonl'))
 // 精选集：插件默认只轮播它的成员。
 fs.copyFileSync(path.join(ROOT, 'content', 'curated.json'), path.join(PKG, 'data', 'curated.json'))
+const ja = path.join(ROOT, 'content', 'curated.ja.json')
+if (fs.existsSync(ja)) fs.copyFileSync(ja, path.join(PKG, 'data', 'curated.ja.json'))
 const lines = fs.readFileSync(path.join(PKG, 'data', 'tips.jsonl'), 'utf8').trim().split('\n').length
 console.log(`bundled ${lines} tips into ${path.relative(process.cwd(), path.join(PKG, 'data', 'tips.jsonl'))}`)

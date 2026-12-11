@@ -102,8 +102,12 @@ window.__ModuleLoader__.load({
       }, [open])
 
       if (!tip) return null
-      const lang = (localeRef.read() || meta.lang || 'zh') === 'en' ? 'en' : 'zh'
-      const body = lang === 'en' ? (tip.en || tip.zh || '') : (tip.zh || tip.en || '')
+      const active = String(localeRef.read() || meta.lang || 'zh').slice(0, 2)
+      const lang = active === 'ja' ? 'ja' : active === 'en' ? 'en' : 'zh'
+      // Bilingual like the source collections: "删除代码比写代码更有价值 | Deleting code is more valuable".
+      const primary = (lang === 'ja' ? (tip.ja || tip.en) : lang === 'en' ? tip.en : tip.zh) || tip.en || ''
+      const secondary = lang === 'en' ? '' : (tip.en || '')
+      const body = secondary && secondary !== primary ? primary + '  |  ' + secondary : primary
       const label = 'waitread'
       const tag = ['dsh-waitread-tips', tip.level ? 'L' + tip.level : null, tip.cat, tip.src === 'mine' ? (lang === 'en' ? 'mine' : '自己的') : null]
         .filter(Boolean).join(' · ')
