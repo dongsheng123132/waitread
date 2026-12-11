@@ -32,9 +32,13 @@ window.__ModuleLoader__.load({
       return result.value
     }
 
-    const zh = () => {
-      try { return String(navigator.language || '').toLowerCase().startsWith('zh') } catch { return false }
-    }
+    /**
+     * Corpus is Chinese-primary (docs/CONTENT.md) and the desktop app runs with a
+     * fixed `--lang=en-US`, so `navigator.language` reports "en" even for a Chinese
+     * reader — that is how the line rendered as "While you wait" and went unnoticed.
+     * Show the Chinese line whenever the tip has one; English is the fallback.
+     * (Locale wiring is still on the backlog and will make this a real switch.)
+     */
 
     function WaitTip() {
       const [tip, setTip] = React.useState(null)
@@ -63,8 +67,8 @@ window.__ModuleLoader__.load({
       }, [])
 
       if (!tip) return null
-      const body = zh() ? tip.zh : (tip.en || tip.zh)
-      const label = zh() ? '等待中 · 读一句' : 'While you wait'
+      const body = tip.zh || tip.en || ''
+      const label = tip.zh ? '等待中 · 读一句' : 'While you wait'
       return h('div', { className: 'dwt-root', 'data-wait-tips': tip.id, title: tip.cat },
         h('style', null, CSS),
         h('span', { className: 'dwt-k' }, label),

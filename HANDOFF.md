@@ -236,3 +236,22 @@ index render, so a reload always boots against the live composition"* —— 图
 - `npm test` 17/17、`scripts/check.mjs` 全绿；语料 624 条（含 39 条 `dsh`）。
 
 **这条功能至此从「纸面验收」变成「运行验收」。**
+
+
+## 13. 「看不到」的最后一段：它其实一直在显示（2026-12-11 16:31 截图定位）
+
+**结论**：功能没坏，是**位置 + 语言**让人看不见。
+
+- 截图放大底部状态栏可见：`3 turns 42 steps · 125 tok/s | 4.9M tok · Cache hit 97% |
+  While you wait  Native array grouping | 16%`。
+- 位置：`conversation.composer.dock` 在 rc.5 的 InputBar 里渲染成**输入框下面那条状态栏**，
+  和 turn/token 统计同一行，12px 灰字，在窗口最底边。
+- 语言：客户端用 `navigator.language` 判断中英，而桌面版固定 `--lang=en-US`，
+  于是中文用户也拿到 `While you wait` + 英文正文 → 完全认不出来。
+
+**修法**（`client.js`）：语料是中文正文（CONTENT.md），所以**有 `zh` 就显示中文**，
+`en` 仅作兜底；标签固定「等待中 · 读一句」。客户端改动只需**刷新页面**（bundle rev 取 mtime），
+不用重启宿主。
+
+**遗留**：真正的 locale 接线仍在 backlog（应走宿主的 locale seat，而不是 navigator）；
+另外这个 slot 天生在状态栏，若想更显眼（如输入框正上方）需要换 slot，得先在宿主里找可用的 list slot。

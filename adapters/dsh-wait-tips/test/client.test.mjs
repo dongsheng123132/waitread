@@ -42,7 +42,7 @@ test('client registers into the composer dock under the package name', () => {
   assert.equal(registration.options.id, 'dsh-wait-tips')
 })
 
-test('the rendered line carries the tip and no layout chrome', () => {
+test('the rendered line carries the Chinese tip even when the app locale is en', () => {
   const def = load()
   const React = {
     createElement: (type, props, ...children) => ({ type, props, children }),
@@ -55,8 +55,26 @@ test('the rendered line carries the tip and no layout chrome', () => {
   const tree = registration.c()
   assert.equal(tree.type, 'div')
   const text = JSON.stringify(tree)
-  assert.match(text, /Deleting code improves system quality/)
+  // The app runs with --lang=en-US; the line must still read in Chinese.
+  assert.match(text, /删代码比写代码更能提升系统质量/)
+  assert.match(text, /等待中 · 读一句/)
   assert.match(text, /dwt-root/)
+})
+
+test('a tip without Chinese falls back to English', () => {
+  const def = load()
+  const enOnly = { ...TIP, zh: '' , en: 'Deleting code improves system quality' }
+  const React = {
+    createElement: (type, props, ...children) => ({ type, props, children }),
+    useState: () => [enOnly, () => {}],
+    useEffect: () => {},
+  }
+  const mod = def.factory((name) => (name === 'react' ? React : null))
+  let registration = null
+  mod.apply({ slots: { inject: (_n, run) => run(), register: (o, c) => { registration = { o, c }; return () => {} } } })
+  const text = JSON.stringify(registration.c())
+  assert.match(text, /Deleting code improves system quality/)
+  assert.match(text, /While you wait/)
 })
 
 test('idle renders nothing', () => {

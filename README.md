@@ -17,7 +17,7 @@ waitread 是一个**等待态微阅读引擎**：AI 干活时，在你正在看�
 
 | 宿主 | 接法 | 状态 |
 |---|---|---|
-| **DSH**（DeepSeek Harness） | Cordis 插件：Host 监听 session 事件 → RPC；Client 渲染在 `conversation.composer.dock` | 已装进 desktop profile（`link:` + 插件管理器 `application: applied`，即宿主经 HMR 热挂载）；Host 逻辑假 ctx 端到端验过 + 17 条回归测试全绿；**已运行验收（2026-12-11 16:14）**：`/wait-tips/state` 路由已挂（401 与 `/api` 同档），`~/.config/waitread/state.json` 记录 19 条已读、跨 13:33–16:14 多次重启稳定出条 |
+| **DSH**（DeepSeek Harness） | Cordis 插件：Host 监听 session 事件 → RPC；Client 渲染在 `conversation.composer.dock` | 已装进 desktop profile（`link:` + 插件管理器 `application: applied`，即宿主经 HMR 热挂载）；Host 逻辑假 ctx 端到端验过 + 17 条回归测试全绿；**已运行验收（2026-12-11 16:31 截图确认）**：`/wait-tips/state` 路由已挂（401 与 `/api` 同档）、`state.json` 稳定累加；界面显示在**输入框下方状态栏**（与 turn/token 统计同一行），中文标签「等待中 · 读一句」 |
 | **Claude Code** | `spinnerTipsOverride` 配置注入（这是它唯一的钩子） | 已可用：`node adapters/claude/install.mjs` |
 | **Codex CLI / T3Code / Orca / Hermes** | 无等待态钩子 → 旁路：`waitread watch` 放侧栏终端 / `waitread next` 给 statusline | 已可用（CLI） |
 | **OpenClaw** | 已有独立插件 `openclaw-waiting-tips`，可共用本仓 corpus | 另一个仓 |
