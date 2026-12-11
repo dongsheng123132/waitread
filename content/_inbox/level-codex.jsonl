@@ -1,0 +1,40 @@
+{"tier":"S","level":1,"cat":"vibe","zh":"让 AI 写操作说明时，告诉它读者现在停在哪个页面。","en":"For a how-to, tell the AI which screen the reader is starting from.","src":"codex"}
+{"tier":"S","level":1,"cat":"vibe","zh":"请 AI 用这个任务里的具体例子解释你没听懂的术语。","en":"Ask the AI to explain unfamiliar terms with examples from your own task.","src":"codex"}
+{"tier":"S","level":1,"cat":"vibe","zh":"让 AI 起草回复时，把对方等你回答的那句话一起贴上。","en":"When drafting a reply, include the exact question the recipient is waiting on.","src":"codex"}
+{"tier":"S","level":1,"cat":"vibe","zh":"收到 AI 写的操作步骤，照第一步亲手做一次再发给别人。","en":"Try the first step of the AI's instructions yourself before sharing them.","src":"codex"}
+{"tier":"S","level":1,"cat":"vibe","zh":"让 AI 帮你改名称时，注明新名字要不要兼容旧链接。","en":"When asking the AI to rename something, say whether old links must still work.","src":"codex"}
+{"tier":"S","level":1,"cat":"vibe","zh":"让 AI 给出要你确认的选项时，附上选错后怎么撤回。","en":"Ask the AI to include how to undo each option it asks you to approve.","src":"codex"}
+{"tier":"S","level":2,"cat":"vibe","zh":"交给两位代理串行处理的表格，约定用记录编号交接，行号会变。","en":"When two agents edit a table in sequence, hand off rows by record ID.","src":"codex"}
+{"tier":"S","level":2,"cat":"vibe","zh":"让 AI 批量改文件前，先要一份原路径与目标路径的对照表。","en":"Before a batch file move, ask the AI for a table of old and new paths.","src":"codex"}
+{"tier":"S","level":2,"cat":"vibe","zh":"需求中途撤回时，点名已改的内容里哪几处也要撤回。","en":"When dropping a requirement mid-task, name the edits that should be undone.","src":"codex"}
+{"tier":"S","level":2,"cat":"vibe","zh":"请 AI 标出方案里最早需要你拍板的决定，方便先解开阻塞。","en":"Ask the AI to flag the first decision it needs from you to keep moving.","src":"codex"}
+{"tier":"S","level":2,"cat":"vibe","zh":"让 AI 重算报表前，先让它从现有报表里复算一行给你看。","en":"Before recalculating a report, have the AI reproduce one existing row.","src":"codex"}
+{"tier":"M","level":2,"cat":"vibe","zh":"让 AI 验收导出功能时，请它用收件人实际使用的软件打开刚生成的文件。再让它从文件里读回约定的几项关键内容，例如末行的金额和列标题。","en":"Open the fresh export in the recipient's app. Read back key fields to verify it.","src":"codex"}
+{"tier":"M","level":2,"cat":"vibe","zh":"把人工巡检交给 AI 时，先写下你每次会对照的两处信息。例如检查货架补货时，请它逐项核对盘点数量和补货线，交付低于补货线的货号。","en":"Handing off an inventory check? Have the AI flag item IDs below their restock thresholds.","src":"codex"}
+{"tier":"S","level":3,"cat":"vibe","zh":"两路代理的方案都靠猜同一个接口时，先实测接口再继续并行。","en":"If both agents are guessing about the same interface, test it before they proceed.","src":"codex"}
+{"tier":"S","level":3,"cat":"vibe","zh":"代理提议降低兼容范围时，请它点出第一个会断掉的现有调用方。","en":"When an agent proposes dropping compatibility, ask which existing caller breaks first.","src":"codex"}
+{"tier":"M","level":3,"cat":"vibe","zh":"让两路 AI 各做同一方案的估算时，先交给它们同一份流量和成本口径。拿到结果后，请它们各自指出哪个输入变化会推翻结论，再优先验证那个输入。","en":"Give both agents the same inputs. Verify the assumption most likely to flip the decision.","src":"codex"}
+{"tier":"M","level":3,"cat":"vibe","zh":"当代理准备为偶发失败加重试时，先让它模拟一次服务端已完成、调用方却超时的情形。用第二次调用后留下的记录数判断重试会不会把同一件事做两遍。","en":"Before adding retries, test a request that succeeds server-side but times out for the caller.","src":"codex"}
+{"tier":"M","level":3,"cat":"vibe","zh":"AI 每次改旧页都会牵动多处共享逻辑时，先让它沿一个典型请求画出调用路径。只要还说不清哪些调用方共用该逻辑，就暂停修改并补齐调用方清单。","en":"When edits keep spilling into shared code, map the callers before changing it again.","src":"codex"}
+{"tier":"S","level":1,"cat":"ai","zh":"截图里的小字认错了，就裁出目标区域并放大后再发。","en":"If the AI misreads small text in a screenshot, crop and enlarge that area.","src":"codex"}
+{"tier":"S","level":1,"cat":"ai","zh":"多笔金额求和请 AI 调计算工具，自己对照它实际相加的数字。","en":"Ask the AI to sum amounts with a calculator, then check which numbers it used.","src":"codex"}
+{"tier":"S","level":1,"cat":"ai","zh":"要 AI 比对两张相似截图，先标上改前、改后再发。","en":"Label similar screenshots Before and After so the AI can compare the right states.","src":"codex"}
+{"tier":"M","level":2,"cat":"ai","zh":"结构化输出能约束字段类型，模型仍可能给缺失的信息填一个合规的值。做资料抽取时给缺失字段留空值，再抽查原文缺一项的样本会不会被填上。","en":"Allow nulls in extraction schemas. Test that the model leaves absent values blank.","src":"codex"}
+{"tier":"S","level":2,"cat":"ai","zh":"表格拆块供模型检索时，每块都带列名和单位，免得数字失去含义。","en":"Keep column names and units in each table chunk so retrieved numbers make sense.","src":"codex"}
+{"tier":"S","level":2,"cat":"ai","zh":"流式回答入库前先查最终状态，末句完整也可能只是输出被截断。","en":"Check the final stream status before saving. A finished sentence can precede a cutoff.","src":"codex"}
+{"tier":"S","level":2,"cat":"ai","zh":"批量让模型逐条分类时，按编号核对回传记录，能发现漏项和重项。","en":"Check returned IDs against the input batch to catch missing or duplicate classifications.","src":"codex"}
+{"tier":"S","level":2,"cat":"ai","zh":"会议转写把人名听成同音字时，用参会名单逐处校对。","en":"Use the attendee list to check names that sound alike in a meeting transcript.","src":"codex"}
+{"tier":"M","level":3,"cat":"ai","zh":"让模型给两份答案定胜负时，交换提交顺序，保持内容和评分标准不变。如果两次都判同一位置获胜，把这组交给人工按评分标准重新判定。","en":"Swap the answers and rerun the judge. Send position-dependent verdicts to a human.","src":"codex"}
+{"tier":"M","level":3,"cat":"ai","zh":"要让按前缀匹配的提示缓存复用起来，把固定规则放在每次请求的开头。请求时间和用户输入放到固定前缀之后，再从用量记录核对缓存是否命中。","en":"For prefix caching, put stable rules before changing inputs and check usage for hits.","src":"codex"}
+{"tier":"M","level":3,"cat":"ai","zh":"工单编号只差一位时，语义相近的检索结果可能指向另一单。先用原编号作精确匹配，再把命中的记录交给模型解释，找不到编号就先核对输入。","en":"Match ticket IDs exactly before asking the model to explain the retrieved record.","src":"codex"}
+{"tier":"S","level":3,"cat":"ai","zh":"调提示词前先封存一批新样本，定稿后才用来检验模型能否泛化。","en":"Hold out fresh examples before tuning a prompt. Test them once the prompt is final.","src":"codex"}
+{"tier":"S","level":1,"cat":"dsh","zh":"DSH 桌面端按 Cmd 或 Ctrl 加等号，可放大正文、代码和终端字号。","en":"In DSH desktop, press Cmd or Ctrl plus = to enlarge text, code, and terminal fonts.","src":"codex"}
+{"tier":"S","level":1,"cat":"dsh","zh":"DSH 插件索引加载失败时，到「管理索引源」查看最近的错误。","en":"If a DSH plugin index fails to load, open Manage Index Sources to see its last error.","src":"codex"}
+{"tier":"S","level":1,"cat":"dsh","zh":"找已归档的 DSH 对话时，把侧栏筛选切到仅显示已归档。","en":"To find archived DSH chats, set the sidebar filter to show only archived sessions.","src":"codex"}
+{"tier":"S","level":2,"cat":"dsh","zh":"在 DSH 模型设置里拖动同一提供商的模型并保存，选择器会沿用该顺序。","en":"Reorder a provider's models in DSH settings and save to update the model picker.","src":"codex"}
+{"tier":"S","level":2,"cat":"dsh","zh":"已有执行指令时，在 DSH 自动化页选「手动创建」直接填规则。","en":"If your instructions are ready, choose manual creation in DSH Automations.","src":"codex"}
+{"tier":"S","level":2,"cat":"dsh","zh":"给 DSH 配代理时，填 HTTP 端口，SOCKS 地址会被跳过。","en":"Use your proxy app's HTTP port for DSH. DSH skips SOCKS proxy addresses.","src":"codex"}
+{"tier":"S","level":2,"cat":"dsh","zh":"同一网关提供两种 API 协议时，在 DSH 分别建两个提供商。","en":"If a gateway exposes two API protocols, create a DSH provider for each.","src":"codex"}
+{"tier":"M","level":3,"cat":"dsh","zh":"排查 DSH 定时任务漏产出时，先从「任务运行记录」找到那次投递及保存的指令。记录只说明发生了投递，再打开对应会话核对这条指令实际跑出了什么。","en":"DSH run history records delivery. Open the linked chat to verify the actual result.","src":"codex"}
+{"tier":"M","level":3,"cat":"dsh","zh":"只想恢复某个 DSH 模型继承的输入类型，可以在当前配置档的补丁中移除该模型对应字段。「恢复默认模型」会撤销整个目录的覆盖，适合整份目录都要复原时用。","en":"To restore inherited inputs for one DSH model, remove only its input override.","src":"codex"}
+{"tier":"M","level":3,"cat":"dsh","zh":"刚切换 DSH 模型时，上下文显示可能把新模型的容量和上次请求的占用配在一起。要用该显示评估切换后的占用，等新模型完成一次请求并报告用量后再看。","en":"After switching DSH models, wait for fresh usage before judging context occupancy.","src":"codex"}

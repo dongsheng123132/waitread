@@ -13,6 +13,7 @@
 | `cat` | 是 | `dsh` DSH 自身用法 / `craft` 工程哲学 / `vibe` Vibe Coding / `ai` AI 原理 / `philosophy` 模型观 / `booklet` 小册子（`legacy` 为历史导入残留，不再新增） |
 | `zh` / `en` | 是 / 是（booklet 可缺） | 中文为正文；英文给非中文宿主与 locale 用，≤95 字符、不许中文残留 |
 | `src` | 否 | 出处；转述他人观点写清楚 |
+| `level` | 否 | `1` 入门 / `2` 进阶 / `3` 高级；按读者熟练度分层用 |
 | `booklet` / `order` / `heading` | 否 | 仅 L 档小册子用 |
 
 ## 三条写作硬规矩

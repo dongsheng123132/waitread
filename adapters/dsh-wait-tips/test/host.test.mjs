@@ -89,6 +89,15 @@ test('a streaming turn still reaches tier S after 5s of busy time', async () => 
   }
 })
 
+test('legacy cheatsheet entries do not rotate in the DSH line', async () => {
+  const host = mount() // default config: excludeCats ['legacy']
+  host.emit({ id: 's9' }, { type: 'turn/start' })
+  await wait(5200)
+  const tip = (await host.call('state')).body.result.value.tip
+  assert.ok(tip, 'a line is shown')
+  assert.notEqual(tip.cat, 'legacy')
+})
+
 test('turn/end retracts the line immediately', async () => {
   const host = mount()
   host.emit({ id: 's2' }, { type: 'turn/start' })

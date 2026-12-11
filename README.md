@@ -3,78 +3,93 @@
 > AI 在思考，你在读一句。
 > While the agent thinks, read one useful line.
 
-等待不是空白。它是唯一不需要你输出、只需要你输入的时间。
+**给 AI 用户的一行字**：从入门到进阶的 AI 用法、模型的能力边界、以及 DeepSeek Harness 这类 harness 的具体用法。
+AI 出字时出现在输入框上方，回合结束即隐；空闲时完全不出现。
 
-waitread 是一个**等待态微阅读引擎**：AI 干活时，在你正在看的地方出现一句工程格言 / 一条 vibe coding 规矩 / 一句 AI 哲学；出字即隐，空闲时完全不出现。内容分三档，从一句话到小册子一节，按时长升级。
+![DSH 里的样子：输入框上方一行灰字](docs/evidence/2026-12-11-dock-placement.png)
 
-## 它是什么 / 不是什么
+> 截图摄于 2026-12-11，内容还是一条旧版速查（新版已把旧速查移出 DSH 轮播），位置即最终形态：输入卡正上方、与卡片左对齐。
 
-- **是**：一个内容内核（`core/` + `content/`）+ 多个平台的薄外壳（`adapters/`）。
-- **不是**：语录数组、阅读器 App、弹窗广告位。
-- **不做**：为没有钩子的宿主做 PTY 劫持注入。宁可旁路，不碰别人的进程。
+## 它解决什么
 
-## 现状（2026-12-11）
+等 AI 的时候，人其实只有三件事可做：发呆、刷手机、或者想清楚下一步怎么验收。
+waitread 把这段时间变成「读一句能用上的话」——不是名言，是能立刻改进行为的判断。例如：
 
-| 宿主 | 接法 | 状态 |
-|---|---|---|
-| **DSH**（DeepSeek Harness） | Cordis 插件：Host 监听 session 事件 → RPC；Client 渲染在 `conversation.composer.dock` | 已装进 desktop profile（`link:` + 插件管理器 `application: applied`，即宿主经 HMR 热挂载）；Host 逻辑假 ctx 端到端验过 + 17 条回归测试全绿；**已运行验收（2026-12-11 16:31 截图确认）**：`/wait-tips/state` 路由已挂（401 与 `/api` 同档）、`state.json` 稳定累加；界面显示在**输入框下方状态栏**（与 turn/token 统计同一行），中文标签「等待中 · 读一句」 |
-| **Claude Code** | `spinnerTipsOverride` 配置注入（这是它唯一的钩子） | 已可用：`node adapters/claude/install.mjs` |
-| **Codex CLI / T3Code / Orca / Hermes** | 无等待态钩子 → 旁路：`waitread watch` 放侧栏终端 / `waitread next` 给 statusline | 已可用（CLI） |
-| **OpenClaw** | 已有独立插件 `openclaw-waiting-tips`，可共用本仓 corpus | 另一个仓 |
-| **豆包 WorkBuddy** | 托管平台，装不了本地插件、等待态 UI 不归用户管 | **放弃真嵌入**（最多出技能包） |
+- （入门）算总账、数行数、对日期别直接问模型，让它写一段脚本去跑结果。
+- （进阶）结构化输出能约束字段类型，模型仍可能给缺失的信息填一个合规的值——给缺失字段留空值再抽查。
+- （高级）别让模型替你担保「没漏边界」，它擅长找出已有错误，却无法证明不存在缺陷。
+- （工具）DSH 只查插件索引格式不验作者，装前务必核对确认框里的包名或 Git 提交。
 
-## 快速开始
+## 语料
+
+`content/tips.jsonl`，**703 条**，一行一条，中英双语：
+
+| 维度 | 分布 |
+|---|---|
+| 长度档 | `S` 一句话 587 · `M` 2–3 句 105 · `L` 小册子一节 11 |
+| 主题 | `ai` 325 · `legacy` 214（历史导入）· `dsh` 62 · `vibe` 50 · `craft` 27 · `philosophy` 14 · `booklet` 11 |
+| 熟练度 | `level 1` 入门 24 · `level 2` 进阶 32 · `level 3` 高级 23（其余为早期条目，未分层） |
+
+来源与许可见 [NOTICE.md](NOTICE.md)：代码 MIT；语料含社区合集与本仓原创，逐条有 `src`。
+
+## 安装
+
+**DSH 桌面版**（推荐）：设置 → 插件 → 添加插件 → 选本地目录 `adapters/dsh-wait-tips`；
+或填 GitHub URL（发布后）。
+
+**DSH CLI profile**：
 
 ```bash
-# 1) DSH 插件：在本仓装（桌面版：设置 → 插件 → 添加插件 → 选 adapters/dsh-wait-tips）
 dsh plugin --profile web add "$PWD/adapters/dsh-wait-tips"
+dsh web --dump-config | grep -A3 wait-tips   # 能看到节点即挂载成功
+```
 
-# 2) Claude Code：把 S 档合进 ~/.claude/settings.json（保留原有 tips）
-node adapters/claude/install.mjs --dry-run   # 先看数字
+**Claude Code**（配置注入，另一个壳）：
+
+```bash
+node adapters/claude/install.mjs --dry-run   # 先看会改什么
 node adapters/claude/install.mjs
-
-# 3) 任意终端：侧栏里跑
-node adapters/cli/waitread.mjs watch --after 5
-node adapters/cli/waitread.mjs progress
 ```
 
-## 等待态 UX 规则（写死的）
+**终端旁路**：
 
-| 等待时长 | 显示 |
-|---|---|
-| 0–5 秒 | 什么都不显示（闪一下会被当成故障） |
-| 5–30 秒 | 一句话（S） |
-| 30 秒–3 分 | 三行读法（M） |
-| 3 分以上 | 小册子一节（L，CLI/长文宿主） |
-
-- 一轮只给一条；同一轮内不轮播、不换台。
-- 出字即隐；报错、等待审批、窗口太窄时静默。
-- 只读，不抢焦点、不弹窗、不动光标。
-- 一键关：`~/.config/waitread/state.json` 的 `muted`，或 `waitread mute`。
-
-## 目录
-
-```
-core/                 纯逻辑：分档、选条、冷却（零依赖、可单测）
-content/tips.jsonl    624 条（S 529 / M 84 / L 11），中英双语，含 39 条 DSH 专属
-content/booklets/     两本小册子：vibe coding 六条规矩 / AI 协作五种失败
-legacy/               2026 之前在 Windows 做的四套旧版（归档，只读），见 legacy/README.md
-adapters/dsh-wait-tips/   DSH 插件（Host RPC + Client 渲染）
-adapters/claude/      Claude Code 配置注入
-adapters/cli/         waitread CLI（旁路宿主用）
-docs/                 设计裁决、宿主矩阵、内容规范、赞助位规则
+```bash
+node adapters/cli/waitread.mjs next --elapsed 6000   # 按等待时长取一条
+node adapters/cli/waitread.mjs progress             # 读了多少
+node adapters/cli/waitread.mjs mute                 # 静音
 ```
 
-## 内容
+分享进度存 `~/.config/waitread/state.json`，DSH 与 CLI 共用一份，不重复推同一条。
 
-`content/tips.jsonl` 是唯一真相源；旧版四套档案的内容已用 `scripts/import-legacy.mjs` 合并进来（幂等）。
+## 结构
 
-一条内容 = `id`（文本哈希）+ `tier`（S/M/L）+ `cat` + `zh` + `en` + 可选 `booklet/order`。规范见 [docs/CONTENT.md](docs/CONTENT.md)。
+```
+core/       纯逻辑：取条、冷却、状态（无 I/O，可单测）
+content/    语料 + 两本小册子
+adapters/   dsh-wait-tips（插件）/ claude / cli
+legacy/     四套旧实现的归档（只读，含历史仓 SHA）
+docs/       CONTENT 内容规范 / DESIGN 设计裁决 / HOSTS 宿主矩阵 / RELEASE 发布清单
+scripts/    check 闸门 / intake 收稿闸门 / import-legacy 导入
+```
 
-## 设计裁决
+## 开发
 
-八条产品裁决（定位、内容模型、UX 门槛、宿主矩阵、MVP、命名、赞助位、禁区）见 [docs/DESIGN.md](docs/DESIGN.md)。
+```bash
+npm test                                  # core + host + client 全量测试
+node scripts/check.mjs                    # 包身份 + 语料闸门（分类/字数/id/英文/level）
+node adapters/dsh-wait-tips/scripts/build.mjs   # 把 core + content 烤进插件
+node scripts/intake.mjs content/_inbox/level-codex.jsonl   # 收稿校验（只读）
+```
+
+改完 `core/` 或 `content/` **必须重新 build**，插件是自包含的（`lib/`、`data/` 是拷贝不是软链）。
+
+## 状态与限制
+
+- 在 macOS + DSH 0.2.2-rc.5 上实测；Claude Code / OpenClaw 适配未做端到端回归。
+- 插件显示在输入框上方（`conversation.input.dock`），回合结束即消失；L 档（小册子）在 DSH 里不渲染，只有 CLI 取得到。
+- locale 尚未接宿主 locale seat：桌面版 `--lang=en-US` 下强制显示中文。
+- 不做广告位、不卖展示位置（[docs/SPONSOR.md](docs/SPONSOR.md) 写明边界）。
 
 ## 许可
 
-MIT。内容库同样 MIT，欢迎 PR 加条目——一条一句，别写成文章。
+代码 MIT（[LICENSE](LICENSE)）；语料来源与使用边界见 [NOTICE.md](NOTICE.md)。

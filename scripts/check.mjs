@@ -54,6 +54,8 @@ const idDrift = tips.filter((t) => crypto.createHash('sha1').update(t.zh).digest
 idDrift.length ? bad(`${idDrift.length} tip ids != sha1(zh)[:12]`) : ok('corpus ids follow sha1(zh)')
 const dirtyEn = tips.filter((t) => t.en && (CJK.test(t.en) || [...t.en].length > 95))
 dirtyEn.length ? bad(`${dirtyEn.length} tips have chinese/overlong en`) : ok('corpus english clean')
+const badLevel = tips.filter((t) => t.level !== undefined && ![1, 2, 3].includes(t.level))
+badLevel.length ? bad(`${badLevel.length} tips have an invalid level`) : ok('corpus levels valid')
 const noEn = tips.filter((t) => !t.en && t.cat !== 'booklet')
 noEn.length ? bad(`${noEn.length} non-booklet tips missing en`) : ok('every non-booklet tip has en')
 

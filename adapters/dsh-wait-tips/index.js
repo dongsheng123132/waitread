@@ -17,7 +17,13 @@ export const inject = ['connection', 'webServer']
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const CORPUS = path.join(HERE, 'data', 'tips.jsonl')
-const DEFAULT_CONFIG = { idleMs: 120000, cooldownDays: 30 }
+/**
+ * `legacy` holds the old CLI cheatsheet dump imported from earlier builds. The
+ * product is an "AI usage" line, so those stay in the corpus (CLI / other hosts
+ * still read them) but do not rotate in the DSH line. Pass excludeCats: [] in the
+ * patch config to bring them back.
+ */
+const DEFAULT_CONFIG = { idleMs: 120000, cooldownDays: 30, excludeCats: ['legacy'] }
 /** A finished Turn stops the line immediately; anything else fades after idleMs. */
 const END_EVENT = /^(turn\/end|session\/(idle|closed))$/
 
@@ -102,7 +108,8 @@ export function apply(ctx, config = {}) {
       episode.tip = null
     }
     if (!episode.tip || episode.tier !== tier) {
-      const tip = pick(eligibleFor(tips, tier), { seen: state.seen, cooldownDays: cfg.cooldownDays })
+      const pool = cfg.excludeCats.length ? tips.filter((t) => !cfg.excludeCats.includes(t.cat)) : tips
+      const tip = pick(eligibleFor(pool, tier), { seen: state.seen, cooldownDays: cfg.cooldownDays })
       episode.tier = tier
       episode.tip = tip
       if (tip) {

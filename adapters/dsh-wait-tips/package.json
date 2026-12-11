@@ -1,10 +1,15 @@
 {
   "name": "dsh-wait-tips",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "While the agent thinks, read one useful line: engineering craft, vibe-coding rules, AI philosophy. Nothing when idle.",
-  "keywords": ["dsh-plugin", "waiting", "tips", "learning"],
+  "keywords": [
+    "dsh-plugin",
+    "waiting",
+    "tips",
+    "learning"
+  ],
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -12,17 +17,36 @@
     "./icon": "./icon.svg",
     "./package.json": "./package.json"
   },
-  "files": ["index.js", "client.js", "cordis.patch.yml", "lib", "data", "locale", "docs", "icon.svg"],
-  "engines": { "dsh": ">=0.2.2-alpha.0 <0.3.0" },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "lib",
+    "data",
+    "locale",
+    "docs",
+    "icon.svg"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-alpha.0 <0.3.0"
+  },
   "dsh": {
-    "engines": { "dsh": ">=0.2.2-alpha.0 <0.3.0" },
-    "bundle": { "patch": "./cordis.patch.yml" },
+    "engines": {
+      "dsh": ">=0.2.2-alpha.0 <0.3.0"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "platform": "web",
       "immediately": true,
-      "inject": ["@deepseek-ai/dsh-client-ui-conversation"]
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
     }
   },
-  "scripts": { "prepack": "node --check index.js && node --check client.js" },
+  "scripts": {
+    "prepack": "node --check index.js && node --check client.js"
+  },
   "license": "MIT"
 }
