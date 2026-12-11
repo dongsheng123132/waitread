@@ -14,7 +14,7 @@ function load() {
   return def
 }
 
-test('client registers into the composer dock under the package name', () => {
+test('client registers above the composer card under the package name', () => {
   const def = load()
   assert.equal(def.id, 'dsh-wait-tips')
 
@@ -34,11 +34,11 @@ test('client registers into the composer dock under the package name', () => {
   let registration = null
   mod.apply({
     slots: {
-      inject(name, run) { assert.equal(name, 'conversation.composer.dock'); run() },
+      inject(name, run) { assert.equal(name, 'conversation.input.dock'); run() },
       register(options, component) { registration = { options, component }; return () => {} },
     },
   })
-  assert.equal(registration.options.name, 'conversation.composer.dock')
+  assert.equal(registration.options.name, 'conversation.input.dock')
   assert.equal(registration.options.id, 'dsh-wait-tips')
 })
 

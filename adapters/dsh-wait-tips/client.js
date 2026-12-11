@@ -80,10 +80,18 @@ window.__ModuleLoader__.load({
     return {
       inject: ['slots'],
       apply(ctx) {
-        ctx.slots.inject('conversation.composer.dock', () => ctx.slots.register({
-          name: 'conversation.composer.dock',
+        // Render above the composer card (next to the "Deep diving for 1m 34s" activity
+        // line), not in the bottom status bar: `conversation.composer.dock` lands in the
+        // footer strip where nobody looks. `conversation.input.dock` is a list/session
+        // slot rendered by ConversationContent right before the InputBar.
+        ctx.slots.inject('conversation.input.dock', () => ctx.slots.register({
+          name: 'conversation.input.dock',
           id: 'dsh-wait-tips',
-          order: 20,
+          // Between the todo dock (0) and the queued-message dock (20). Not after
+          // queue: QueueDock.module.css:21 gives queued messages a negative bottom
+          // margin that pulls them onto the card, so a later row would sit in that
+          // overlap.
+          order: 10,
         }, WaitTip))
       },
     }

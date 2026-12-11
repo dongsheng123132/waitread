@@ -255,3 +255,18 @@ index render, so a reload always boots against the live composition"* —— 图
 
 **遗留**：真正的 locale 接线仍在 backlog（应走宿主的 locale seat，而不是 navigator）；
 另外这个 slot 天生在状态栏，若想更显眼（如输入框正上方）需要换 slot，得先在宿主里找可用的 list slot。
+
+
+## 14. 换落点：从底部状态栏搬到输入框上方（codex + agy 会审）
+
+用户原话：想要它在「Analyzing the request / Deep diving for 1m 34s」那一带。两路独立结论一致：
+
+| 审查 | 选槽 | order | 理由 |
+|---|---|---|---|
+| codex | `conversation.input.dock` | 30 | 在 todo(0)、queue(20) 之后，最贴近输入卡 |
+| agy | `conversation.input.dock` | -10 | 避开 queue 的负底边距与顶部渐隐 |
+| lead（定稿） | `conversation.input.dock` | **10** | 排在 todo 之后、queue 之前：既避开 `QueueDock.module.css:21` 的负底边距重叠，又贴近输入卡 |
+
+- 渲染点已核实：`ConversationContent.tsx:169` 在 InputBar 之前渲染该槽；`zone`（session+input）就绪才渲染。
+- 备选均被否：`conversation.input.activity` 是 single 槽（内置活动行占用）；`conversation.input.overlay` 脱流不计高，会压住队列/输入。
+- 客户端改动只需**刷新页面**生效（bundle rev 取 mtime），不用重启宿主。
