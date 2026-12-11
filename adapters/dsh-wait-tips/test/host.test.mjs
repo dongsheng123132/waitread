@@ -19,7 +19,7 @@ import path from 'node:path'
 const stateFile = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'waitread-')), 'state.json')
 process.env.WAITREAD_STATE = stateFile
 
-const { apply } = await import('../index.js')
+const { apply, mixWeights } = await import('../index.js')
 
 /** Mount the host half on a fake Cordis context and drive its HTTP route. */
 function mount(config) {
@@ -62,6 +62,20 @@ function mount(config) {
 }
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
+test('category mix is a share of output, not a share of entries', () => {
+  // 300 ai facts vs 14 philosophy lines: per-entry weighting would drown philosophy.
+  const tips = [
+    ...Array.from({ length: 300 }, () => ({ cat: 'ai' })),
+    ...Array.from({ length: 14 }, () => ({ cat: 'philosophy' })),
+    ...Array.from({ length: 62 }, () => ({ cat: 'dsh' })),
+  ]
+  const weights = mixWeights(tips, { ai: 0.15, philosophy: 0.22, dsh: 0.25 })
+  const share = (cat) => tips.filter((t) => t.cat === cat).reduce((s, t) => s + weights[t.cat], 0)
+  const total = share('ai') + share('philosophy') + share('dsh')
+  assert.ok(Math.abs(share('philosophy') / total - 0.22 / 0.62) < 0.01, 'philosophy keeps its target share')
+  assert.ok(Math.abs(share('ai') / total - 0.15 / 0.62) < 0.01, 'the 300-entry category does not dominate')
+})
 
 test('route is reachable and reports idle', async () => {
   const host = mount()

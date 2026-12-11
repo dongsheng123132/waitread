@@ -22,7 +22,7 @@
 {"id":"cd11008358cc","tier":"S","cat":"ai","zh":"量化（Quantization）压缩模型大小，牺牲少量精度","en":"Quantization compresses model size, trading minimal accuracy loss","src":"claude-spinner-tips"}
 {"id":"33688df30f6f","tier":"S","cat":"ai","zh":"Hallucination 幻觉：AI 自信地说出错误信息","en":"Hallucination: AI confidently states incorrect information","src":"claude-spinner-tips"}
 {"id":"b2b77b361c87","tier":"M","cat":"ai","zh":"Attention is All You Need (2017) 是 Transformer 的开创论文","en":"\"Attention is All You Need\" (2017) is the foundational Transformer paper","src":"claude-spinner-tips"}
-{"id":"df95de54a1da","tier":"M","cat":"ai","zh":"Claude API 的 tool_use 让你构建强大的 AI Agent","en":"Claude API's tool_use lets you build powerful AI Agents","src":"claude-spinner-tips"}
+{"id":"df95de54a1da","tier":"M","cat":"legacy","zh":"Claude API 的 tool_use 让你构建强大的 AI Agent","en":"Claude API's tool_use lets you build powerful AI Agents","src":"claude-spinner-tips"}
 {"id":"f84635b2ce2d","tier":"S","cat":"ai","zh":"Few-shot prompting：给几个示例比长篇说明更有效","en":"Few-shot prompting: examples beat lengthy instructions","src":"claude-spinner-tips"}
 {"id":"d01c2587f251","tier":"S","cat":"ai","zh":"RAG 检索增强生成：先搜索再生成，减少幻觉","en":"RAG: retrieve first then generate, reduces hallucinations","src":"claude-spinner-tips"}
 {"id":"b89ffd981a80","tier":"S","cat":"ai","zh":"二分查找的时间复杂度是 O(log n)，每次排除一半","en":"Binary search is O(log n) — eliminates half the candidates each step","src":"claude-spinner-tips"}
@@ -54,30 +54,30 @@
 {"id":"b442f92543bd","tier":"M","cat":"ai","zh":"Hook 返回 {\"decision\":\"approve\"} 可自动批准工具","en":"Hook returning {\"decision\":\"approve\"} auto-approves tools","src":"claude-spinner-tips"}
 {"id":"6fcc509047fd","tier":"S","cat":"ai","zh":"PostToolUse hook 可修改工具输出，注入额外上下文","en":"PostToolUse hooks can modify tool output and inject context","src":"claude-spinner-tips"}
 {"id":"e1157e2252c7","tier":"S","cat":"ai","zh":"Notification hook 在任务完成时触发，适合发通知","en":"Notification hooks fire on task completion — great for alerts","src":"claude-spinner-tips"}
-{"id":"1c294ce70f52","tier":"S","cat":"ai","zh":"Stop hook 在 Claude 停止前触发，可强制继续","en":"Stop hooks fire before Claude stops — can force continuation","src":"claude-spinner-tips"}
-{"id":"7375c5770b53","tier":"S","cat":"ai","zh":"MCP 服务器扩展 Claude 能力：数据库、API、文件系统","en":"MCP servers extend Claude: databases, APIs, filesystems","src":"claude-spinner-tips"}
-{"id":"31ddf184a7c5","tier":"M","cat":"ai","zh":"claude mcp add --scope project 项目级 MCP 配置","en":"claude mcp add --scope project for project-level MCP config","src":"claude-spinner-tips"}
+{"id":"1c294ce70f52","tier":"S","cat":"legacy","zh":"Stop hook 在 Claude 停止前触发，可强制继续","en":"Stop hooks fire before Claude stops — can force continuation","src":"claude-spinner-tips"}
+{"id":"7375c5770b53","tier":"S","cat":"legacy","zh":"MCP 服务器扩展 Claude 能力：数据库、API、文件系统","en":"MCP servers extend Claude: databases, APIs, filesystems","src":"claude-spinner-tips"}
+{"id":"31ddf184a7c5","tier":"M","cat":"legacy","zh":"claude mcp add --scope project 项目级 MCP 配置","en":"claude mcp add --scope project for project-level MCP config","src":"claude-spinner-tips"}
 {"id":"5fef6b7587ac","tier":"M","cat":"ai","zh":"MCP stdio 和 sse 两种传输：本地用 stdio，远程用 sse","en":"MCP transport: stdio for local, sse for remote servers","src":"claude-spinner-tips"}
 {"id":"25161eae2374","tier":"S","cat":"ai","zh":"Agent 子任务并行执行可大幅加速复杂工作","en":"Parallel subagent execution dramatically speeds complex work","src":"claude-spinner-tips"}
 {"id":"3adda8efb5e1","tier":"S","cat":"ai","zh":"subagent_type=Explore 专用于代码库快速搜索","en":"subagent_type=Explore is optimized for fast codebase search","src":"claude-spinner-tips"}
 {"id":"69f1b5dca383","tier":"M","cat":"ai","zh":"Agent 的 isolation:\"worktree\" 在隔离分支中工作","en":"Agent isolation:\"worktree\" works in an isolated git branch","src":"claude-spinner-tips"}
 {"id":"88a626f8e984","tier":"S","cat":"ai","zh":"/compact 带参数可指定保留什么：\"保留 API 设计决策\"","en":"/compact with args: \"/compact keep API design decisions\"","src":"claude-spinner-tips"}
-{"id":"5adb02835a77","tier":"S","cat":"ai","zh":"claude --resume 可恢复任意历史会话继续工作","en":"claude --resume restores any past session to continue work","src":"claude-spinner-tips"}
-{"id":"6e24a5c3e8e6","tier":"S","cat":"ai","zh":"CLAUDE.md 支持 4 层优先级覆盖","en":"CLAUDE.md supports 4-level priority override","src":"claude-spinner-tips"}
-{"id":"a33693ecc335","tier":"M","cat":"ai","zh":".claude/settings.local.json 存本地个人配置，不进 git","en":".claude/settings.local.json for local-only config, not in git","src":"claude-spinner-tips"}
-{"id":"70bda6151e24","tier":"S","cat":"ai","zh":"claude config set 修改全局或项目配置","en":"claude config set to modify global or project config","src":"claude-spinner-tips"}
+{"id":"5adb02835a77","tier":"S","cat":"legacy","zh":"claude --resume 可恢复任意历史会话继续工作","en":"claude --resume restores any past session to continue work","src":"claude-spinner-tips"}
+{"id":"6e24a5c3e8e6","tier":"S","cat":"legacy","zh":"CLAUDE.md 支持 4 层优先级覆盖","en":"CLAUDE.md supports 4-level priority override","src":"claude-spinner-tips"}
+{"id":"a33693ecc335","tier":"M","cat":"legacy","zh":".claude/settings.local.json 存本地个人配置，不进 git","en":".claude/settings.local.json for local-only config, not in git","src":"claude-spinner-tips"}
+{"id":"70bda6151e24","tier":"S","cat":"legacy","zh":"claude config set 修改全局或项目配置","en":"claude config set to modify global or project config","src":"claude-spinner-tips"}
 {"id":"fd84fd4c8957","tier":"S","cat":"ai","zh":"--permission-mode 控制工具权限级别","en":"--permission-mode controls tool permission levels","src":"claude-spinner-tips"}
-{"id":"3d68efd713c3","tier":"S","cat":"ai","zh":"claude --print 只输出最终结果，不显示中间过程","en":"claude --print outputs only final result, no intermediate steps","src":"claude-spinner-tips"}
-{"id":"30e73b728e68","tier":"M","cat":"ai","zh":"SDK 模式：import { Claude } from '@anthropic-ai/claude-code'","en":"SDK mode: import { Claude } from '@anthropic-ai/claude-code'","src":"claude-spinner-tips"}
+{"id":"3d68efd713c3","tier":"S","cat":"legacy","zh":"claude --print 只输出最终结果，不显示中间过程","en":"claude --print outputs only final result, no intermediate steps","src":"claude-spinner-tips"}
+{"id":"30e73b728e68","tier":"M","cat":"legacy","zh":"SDK 模式：import { Claude } from '@anthropic-ai/claude-code'","en":"SDK mode: import { Claude } from '@anthropic-ai/claude-code'","src":"claude-spinner-tips"}
 {"id":"9b4918c785e1","tier":"S","cat":"ai","zh":"SDK 的 abortController 可编程控制会话终止","en":"SDK's abortController programmatically terminates sessions","src":"claude-spinner-tips"}
-{"id":"24e313658015","tier":"S","cat":"ai","zh":"claude update 自动更新到最新版本","en":"claude update to auto-update to latest version","src":"claude-spinner-tips"}
+{"id":"24e313658015","tier":"S","cat":"legacy","zh":"claude update 自动更新到最新版本","en":"claude update to auto-update to latest version","src":"claude-spinner-tips"}
 {"id":"ed4cc91d6e19","tier":"S","cat":"ai","zh":"Ctrl+L 清屏但保留对话历史","en":"Ctrl+L clears screen but preserves conversation history","src":"claude-spinner-tips"}
 {"id":"c15ec275b8ec","tier":"S","cat":"ai","zh":"多个 --add-dir 可同时引入多个项目目录","en":"Multiple --add-dir flags add several project directories","src":"claude-spinner-tips"}
 {"id":"c75091c78542","tier":"S","cat":"ai","zh":"前台 Agent 阻塞等结果，后台 Agent 继续干活","en":"Foreground agents block; background agents let you keep working","src":"claude-spinner-tips"}
 {"id":"ecb7d1ca6664","tier":"S","cat":"ai","zh":"statusline 可自定义显示 git 分支、模型等信息","en":"Status line can show git branch, model, and custom info","src":"claude-spinner-tips"}
-{"id":"daed985de041","tier":"M","cat":"ai","zh":"claude --dangerously-skip-permissions 全自动模式，只能在 CI 里用","en":"--dangerously-skip-permissions for CI-only automation","src":"claude-spinner-tips"}
+{"id":"daed985de041","tier":"M","cat":"legacy","zh":"claude --dangerously-skip-permissions 全自动模式，只能在 CI 里用","en":"--dangerously-skip-permissions for CI-only automation","src":"claude-spinner-tips"}
 {"id":"1f3fbfd53bcc","tier":"M","cat":"ai","zh":"Skill 和 Command 的区别：Skill 自动触发，Command 手动 /调用","en":"Skills auto-trigger; Commands need manual / invocation","src":"claude-spinner-tips"}
-{"id":"ba5752312ab1","tier":"S","cat":"ai","zh":"多会话并行：开多个终端窗口各跑一个 Claude","en":"Parallel sessions: run separate Claude in multiple terminals","src":"claude-spinner-tips"}
+{"id":"ba5752312ab1","tier":"S","cat":"legacy","zh":"多会话并行：开多个终端窗口各跑一个 Claude","en":"Parallel sessions: run separate Claude in multiple terminals","src":"claude-spinner-tips"}
 {"id":"ffdfc2c3db16","tier":"S","cat":"ai","zh":"Hook 脚本收到 JSON stdin，包含工具名和参数","en":"Hook scripts receive JSON on stdin with tool name and params","src":"claude-spinner-tips"}
 {"id":"c7c07bb05518","tier":"S","cat":"ai","zh":"YAGNI：不需要的功能就别写，未来的你会感谢现在的你","en":"YAGNI: Don't build what you don't need — future you will thank present you","src":"claude-spinner-tips"}
 {"id":"7734ded758b3","tier":"S","cat":"ai","zh":"先让它跑起来，再让它跑得对，最后让它跑得快","en":"Make it work, make it right, make it fast — in that order","src":"claude-spinner-tips"}

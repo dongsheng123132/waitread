@@ -17,6 +17,20 @@ export const name = 'dsh-wait-tips'
 export const inject = ['connection', 'webServer']
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
+
+/**
+ * Turn a per-category target share into per-entry weights.
+ * A category holding 14 entries and one holding 300 get the same total share.
+ * @param {Array<{cat?: string}>} tips
+ * @param {Record<string, number>} mix
+ */
+export function mixWeights(tips, mix) {
+  const counts = {}
+  for (const t of tips) counts[t.cat] = (counts[t.cat] || 0) + 1
+  const weights = {}
+  for (const [cat, n] of Object.entries(counts)) weights[cat] = ((mix[cat] ?? 0.1) / n) * 1000
+  return weights
+}
 const CORPUS = path.join(HERE, 'data', 'tips.jsonl')
 /** User-owned files: edit them with any editor; the plugin only reads. */
 const CONFIG_DIR = path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config'), 'waitread')
@@ -28,7 +42,24 @@ const TODAY = path.join(CONFIG_DIR, 'today.md')
  * still read them) but do not rotate in the DSH line. Pass excludeCats: [] in the
  * patch config to bring them back.
  */
-const DEFAULT_CONFIG = { idleMs: 120000, cooldownDays: 30, excludeCats: ['legacy'], rotateMs: 120000 }
+const DEFAULT_CONFIG = {
+  idleMs: 120000,
+  cooldownDays: 30,
+  excludeCats: ['legacy'],
+  rotateMs: 120000,
+  /**
+   * Which kind of line deserves the wait. Judgment and craft outrank vendor
+   * facts, and tool details sit in the middle: the product is "how to get
+   * results out of AI", not a manual. Set {} for uniform rotation.
+   */
+  /**
+   * Target share per category, not per entry: `ai` has 300+ facts, so a plain
+   * count-weight would drown the judgment lines. These are converted into
+   * per-category weights below, so a category with 14 entries gets the same
+   * share as one with 300.
+   */
+  catMix: { philosophy: 0.22, craft: 0.18, vibe: 0.2, dsh: 0.25, ai: 0.15 },
+}
 /** A finished Turn stops the line immediately; anything else fades after idleMs. */
 const END_EVENT = /^(turn\/end|session\/(idle|closed))$/
 
@@ -144,7 +175,12 @@ export function apply(ctx, config = {}) {
     if (!episode.tip || episode.tier !== tier || due) {
       const base = cfg.excludeCats.length ? tips.filter((t) => !cfg.excludeCats.includes(t.cat)) : tips
       const pool = [...customTips(), ...base]
-      const tip = pick(eligibleFor(pool, tier), { seen: state.seen, cooldownDays: cfg.cooldownDays })
+      const eligible = eligibleFor(pool, tier)
+      const tip = pick(eligible, {
+        seen: state.seen,
+        cooldownDays: cfg.cooldownDays,
+        weights: mixWeights(eligible, cfg.catMix),
+      })
       episode.tier = tier
       episode.tip = tip
       episode.at = Date.now()

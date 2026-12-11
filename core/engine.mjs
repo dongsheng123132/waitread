@@ -62,11 +62,21 @@ export function eligibleFor(tips, tier) {
  */
 export function pick(tips, opts = {}) {
   if (!tips.length) return null
-  const { seen = {}, now = Date.now(), cooldownDays = 30, rand = Math.random } = opts
+  const { seen = {}, now = Date.now(), cooldownDays = 30, rand = Math.random, weights } = opts
   const cooldown = cooldownDays * 86400000
   const fresh = tips.filter((t) => !(seen[t.id] && now - seen[t.id] < cooldown))
   const pool = fresh.length ? fresh : tips
-  return pool[Math.min(pool.length - 1, Math.floor(rand() * pool.length))]
+  if (!weights) return pool[Math.min(pool.length - 1, Math.floor(rand() * pool.length))]
+  // Category weights let a deployment say which kind of line matters more:
+  // judgment/philosophy above vendor facts. Equal-weight entries fall back to
+  // the old uniform behaviour.
+  const total = pool.reduce((sum, t) => sum + (weights[t.cat] ?? 1), 0)
+  let cursor = rand() * total
+  for (const tip of pool) {
+    cursor -= weights[tip.cat] ?? 1
+    if (cursor <= 0) return tip
+  }
+  return pool[pool.length - 1]
 }
 
 /** One line of text for a terminal, prefixed so it never looks like agent output. */
