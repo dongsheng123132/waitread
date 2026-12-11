@@ -6,6 +6,7 @@
  * right now, and if so which line should be on screen?" The Client renders it.
  */
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseTips, eligibleFor, pick, tierFor } from './lib/engine.mjs'
@@ -17,13 +18,17 @@ export const inject = ['connection', 'webServer']
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const CORPUS = path.join(HERE, 'data', 'tips.jsonl')
+/** User-owned files: edit them with any editor; the plugin only reads. */
+const CONFIG_DIR = path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config'), 'waitread')
+const CUSTOM = path.join(CONFIG_DIR, 'tips.jsonl')
+const TODAY = path.join(CONFIG_DIR, 'today.md')
 /**
  * `legacy` holds the old CLI cheatsheet dump imported from earlier builds. The
  * product is an "AI usage" line, so those stay in the corpus (CLI / other hosts
  * still read them) but do not rotate in the DSH line. Pass excludeCats: [] in the
  * patch config to bring them back.
  */
-const DEFAULT_CONFIG = { idleMs: 120000, cooldownDays: 30, excludeCats: ['legacy'] }
+const DEFAULT_CONFIG = { idleMs: 120000, cooldownDays: 30, excludeCats: ['legacy'], rotateMs: 120000 }
 /** A finished Turn stops the line immediately; anything else fades after idleMs. */
 const END_EVENT = /^(turn\/end|session\/(idle|closed))$/
 
@@ -55,7 +60,7 @@ export function apply(ctx, config = {}) {
    */
   const activity = new Map()
   /** One read per wait episode: do not burn the corpus on a 4-minute poll. */
-  const episode = { since: 0, tier: '', tip: null }
+  const episode = { since: 0, tier: '', tip: null, at: 0 }
 
   ctx.on('session/event', (session, event) => {
     try {
@@ -74,6 +79,31 @@ export function apply(ctx, config = {}) {
     }
   })
 
+  /** User-authored lines from ~/.config/waitread/tips.jsonl (hot-reloaded on mtime). */
+  let customCache = { mtime: 0, tips: [] }
+  function customTips() {
+    try {
+      const st = fs.statSync(CUSTOM)
+      if (st.mtimeMs !== customCache.mtime) {
+        const parsed = parseTips(fs.readFileSync(CUSTOM, 'utf8'))
+        customCache = { mtime: st.mtimeMs, tips: parsed.map((t) => ({ ...t, src: 'mine' })) }
+      }
+    } catch {
+      customCache = { mtime: 0, tips: [] }
+    }
+    return customCache.tips
+  }
+
+  /** Today's note, if the user keeps one. */
+  function todayNote() {
+    try {
+      const text = fs.readFileSync(TODAY, 'utf8').trim()
+      return { path: TODAY, text: text.slice(0, 600) }
+    } catch {
+      return { path: TODAY, text: '' }
+    }
+  }
+
   function snapshot() {
     const now = Date.now()
     for (const [key, entry] of activity) if (now - entry.last > cfg.idleMs) activity.delete(key)
@@ -87,7 +117,7 @@ export function apply(ctx, config = {}) {
     return { total: tips.length, seen: Object.keys(state.seen).length, muted: !!state.muted, cooldownDays: cfg.cooldownDays }
   }
 
-  function stateReply() {
+  function stateReply(hold = false) {
     const snap = snapshot()
     if (!snap.running) {
       episode.since = 0
@@ -106,12 +136,18 @@ export function apply(ctx, config = {}) {
       episode.since = snap.since
       episode.tier = ''
       episode.tip = null
+      episode.at = 0
     }
-    if (!episode.tip || episode.tier !== tier) {
-      const pool = cfg.excludeCats.length ? tips.filter((t) => !cfg.excludeCats.includes(t.cat)) : tips
+    // A long turn should not keep one line on screen for eight minutes: re-pick on
+    // the tier change, or every cfg.rotateMs inside the same tier.
+    const due = !hold && episode.tip && Date.now() - episode.at >= cfg.rotateMs
+    if (!episode.tip || episode.tier !== tier || due) {
+      const base = cfg.excludeCats.length ? tips.filter((t) => !cfg.excludeCats.includes(t.cat)) : tips
+      const pool = [...customTips(), ...base]
       const tip = pick(eligibleFor(pool, tier), { seen: state.seen, cooldownDays: cfg.cooldownDays })
       episode.tier = tier
       episode.tip = tip
+      episode.at = Date.now()
       if (tip) {
         markSeen(state, tip.id)
         writeState(state)
@@ -161,7 +197,7 @@ export function apply(ctx, config = {}) {
           const args = (message && message.payload && message.payload.args) || {}
           try {
             let value
-            if (endpoint === 'state') value = { ok: true, value: stateReply() }
+            if (endpoint === 'state') value = { ok: true, value: { ...stateReply(args.hold === true), today: todayNote(), custom: customTips().length } }
             else if (endpoint === 'progress') value = { ok: true, value: progress() }
             else if (endpoint === 'mute') {
               const state = readState()

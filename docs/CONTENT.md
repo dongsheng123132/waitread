@@ -29,3 +29,15 @@
 node scripts/check.mjs
 node adapters/dsh-wait-tips/scripts/build.mjs
 ```
+
+
+## 用户自己的内容（v0.3 起）
+
+插件会额外读两个**用户自己的**文件（不存在就跳过，不影响运行）：
+
+| 文件 | 作用 |
+|---|---|
+| `~/.config/waitread/tips.jsonl` | 自己的 tips，格式同本规范（`id` 可省，插件按 `sha1(zh)` 生成）。会并入轮播池，来源标记为 `mine` |
+| `~/.config/waitread/today.md` | 今日便签。点开那行字的 ⌄ 面板会显示它；建议只写「今天要推进的两三件事 + 一句复盘」 |
+
+这两个文件由用户自己用任何编辑器维护；插件只读、不写。

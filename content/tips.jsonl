@@ -75,7 +75,7 @@
 {"id":"c15ec275b8ec","tier":"S","cat":"ai","zh":"多个 --add-dir 可同时引入多个项目目录","en":"Multiple --add-dir flags add several project directories","src":"claude-spinner-tips"}
 {"id":"c75091c78542","tier":"S","cat":"ai","zh":"前台 Agent 阻塞等结果，后台 Agent 继续干活","en":"Foreground agents block; background agents let you keep working","src":"claude-spinner-tips"}
 {"id":"ecb7d1ca6664","tier":"S","cat":"ai","zh":"statusline 可自定义显示 git 分支、模型等信息","en":"Status line can show git branch, model, and custom info","src":"claude-spinner-tips"}
-{"id":"f427eff26be5","tier":"M","cat":"ai","zh":"claude --dangerously-skip-permissions 全自动模式，只能在 CI 里用","en":"--dangerously-skip-permissions for CI-only automation","src":"claude-spinner-tips"}
+{"id":"daed985de041","tier":"M","cat":"ai","zh":"claude --dangerously-skip-permissions 全自动模式，只能在 CI 里用","en":"--dangerously-skip-permissions for CI-only automation","src":"claude-spinner-tips"}
 {"id":"1f3fbfd53bcc","tier":"M","cat":"ai","zh":"Skill 和 Command 的区别：Skill 自动触发，Command 手动 /调用","en":"Skills auto-trigger; Commands need manual / invocation","src":"claude-spinner-tips"}
 {"id":"ba5752312ab1","tier":"S","cat":"ai","zh":"多会话并行：开多个终端窗口各跑一个 Claude","en":"Parallel sessions: run separate Claude in multiple terminals","src":"claude-spinner-tips"}
 {"id":"ffdfc2c3db16","tier":"S","cat":"ai","zh":"Hook 脚本收到 JSON stdin，包含工具名和参数","en":"Hook scripts receive JSON on stdin with tool name and params","src":"claude-spinner-tips"}

@@ -67,7 +67,8 @@ test('route is reachable and reports idle', async () => {
   const host = mount()
   const { status, body } = await host.call('state')
   assert.equal(status, 200)
-  assert.deepEqual(body.result, { ok: true, value: { running: false } })
+  assert.equal(body.result.ok, true)
+  assert.equal(body.result.value.running, false)
 })
 
 test('a streaming turn still reaches tier S after 5s of busy time', async () => {
@@ -103,7 +104,9 @@ test('turn/end retracts the line immediately', async () => {
   host.emit({ id: 's2' }, { type: 'turn/start' })
   await wait(20)
   host.emit({ id: 's2' }, { type: 'turn/end' })
-  assert.deepEqual((await host.call('state')).body.result, { ok: true, value: { running: false } })
+  const ended = (await host.call('state')).body.result
+  assert.equal(ended.ok, true)
+  assert.equal(ended.value.running, false)
 })
 
 test('silence longer than idleMs ends the episode', async () => {
@@ -135,6 +138,17 @@ test('one line per episode: polling does not burn the corpus', async () => {
   assert.equal(first.id, second.id)
   const progress = (await host.call('progress')).body.result.value
   assert.ok(progress.total > 0)
+})
+
+test('a long turn rotates the line inside the same tier', async () => {
+  const host = mount({ rotateMs: 300 })
+  host.emit({ id: 's7' }, { type: 'turn/start' })
+  await wait(5200)
+  const first = (await host.call('state')).body.result.value.tip
+  await wait(400)
+  const second = (await host.call('state')).body.result.value.tip
+  assert.ok(first && second)
+  assert.notEqual(first.id, second.id, 'the line rotates instead of staying for the whole turn')
 })
 
 test('unknown endpoints and non-POST requests are refused', async () => {

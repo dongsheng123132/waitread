@@ -18,9 +18,11 @@ test('client registers above the composer card under the package name', () => {
   const def = load()
   assert.equal(def.id, 'dsh-wait-tips')
 
+  let useStateCall = 0
   const React = {
     createElement: (type, props, ...children) => ({ type, props, children }),
-    useState: () => [TIP, () => {}],
+    // first hook = the tip, the rest = open / meta
+    useState: (init) => (useStateCall++ === 0 ? [TIP, () => {}] : [typeof init === 'function' ? init() : init, () => {}]),
     useEffect: () => {},
   }
   const mod = def.factory((name) => {
@@ -44,16 +46,19 @@ test('client registers above the composer card under the package name', () => {
 
 test('the rendered line carries the Chinese tip even when the app locale is en', () => {
   const def = load()
+  let useStateCall = 0
   const React = {
     createElement: (type, props, ...children) => ({ type, props, children }),
-    useState: () => [TIP, () => {}],
+    // first hook = the tip, the rest = open / meta
+    useState: (init) => (useStateCall++ === 0 ? [TIP, () => {}] : [typeof init === 'function' ? init() : init, () => {}]),
     useEffect: () => {},
   }
   const mod = def.factory((name) => (name === 'react' ? React : null))
   let registration = null
   mod.apply({ slots: { inject: (_n, run) => run(), register: (o, c) => { registration = { o, c }; return () => {} } } })
   const tree = registration.c()
-  assert.equal(tree.type, 'div')
+  const row = Array.isArray(tree) ? tree[0] : tree
+  assert.equal(row.type, 'div')
   const text = JSON.stringify(tree)
   // The app runs with --lang=en-US; the line must still read in Chinese.
   assert.match(text, /删代码比写代码更能提升系统质量/)
@@ -64,9 +69,10 @@ test('the rendered line carries the Chinese tip even when the app locale is en',
 test('a tip without Chinese falls back to English', () => {
   const def = load()
   const enOnly = { ...TIP, zh: '' , en: 'Deleting code improves system quality' }
+  let useStateCall = 0
   const React = {
     createElement: (type, props, ...children) => ({ type, props, children }),
-    useState: () => [enOnly, () => {}],
+    useState: (init) => (useStateCall++ === 0 ? [enOnly, () => {}] : [typeof init === 'function' ? init() : init, () => {}]),
     useEffect: () => {},
   }
   const mod = def.factory((name) => (name === 'react' ? React : null))

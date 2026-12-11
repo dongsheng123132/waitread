@@ -18,6 +18,18 @@ window.__ModuleLoader__.load({
 .dwt-k{flex:none;letter-spacing:.02em;opacity:.75}
 .dwt-b{color:var(--dsw-alias-label-secondary)}
 .dwt-src{flex:none;opacity:.55;font-size:11px}
+.dwt-spacer{flex:1}
+.dwt-tog{flex:none;border:0;background:none;padding:0 2px;font:inherit;color:inherit;opacity:.5;cursor:pointer;line-height:1}
+.dwt-tog:hover{opacity:.9}
+.dwt-panel{box-sizing:border-box;margin:4px auto 0;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-specific-menu);border-radius:10px;
+  width:calc(100% - var(--dsh-composer-side-clearance,16px)*2 - var(--dsh-composer-dock-inset,8px)*4);
+  max-width:calc(var(--dsh-composer-card-max-width,952px) - var(--dsh-composer-dock-inset,8px)*4);
+  padding:8px 12px 10px;font-size:12px;line-height:18px;color:var(--dsw-alias-label-secondary)}
+.dwt-tag{display:block;font-size:11px;opacity:.6;margin-bottom:2px}
+.dwt-en{display:block;opacity:.8;margin-bottom:6px}
+.dwt-h{font-size:11px;opacity:.6;margin:6px 0 2px}
+.dwt-pre{margin:0;white-space:pre-wrap;font:inherit;color:var(--dsw-alias-label-secondary)}
+.dwt-hint{display:block;font-size:11px;opacity:.5;margin-top:6px}
 `
 
     function rid() {
@@ -47,13 +59,17 @@ window.__ModuleLoader__.load({
 
     function WaitTip() {
       const [tip, setTip] = React.useState(null)
+      const [open, setOpen] = React.useState(false)
+      const [meta, setMeta] = React.useState({ today: null, custom: 0 })
       React.useEffect(() => {
         let alive = true
         let busy = false
         const tick = async () => {
           try {
-            const value = await rpc('state')
+            // `hold` freezes rotation while the reader has the panel open.
+            const value = await rpc('state', { hold: open })
             if (!alive) return
+            setMeta({ today: value && value.today, custom: (value && value.custom) || 0 })
             if (value && value.running && value.tip) {
               busy = true
               setTip(value.tip)
@@ -69,17 +85,43 @@ window.__ModuleLoader__.load({
         tick()
         const timer = setInterval(tick, POLL_MS)
         return () => { alive = false; clearInterval(timer) }
-      }, [])
+      }, [open])
 
       if (!tip) return null
       const body = tip.zh || tip.en || ''
       const label = tip.zh ? '等待中 · 读一句' : 'While you wait'
-      return h('div', { className: 'dwt-root', 'data-wait-tips': tip.id, title: tip.cat },
-        h('style', null, CSS),
-        h('span', { className: 'dwt-k' }, label),
-        h('span', { className: 'dwt-b' }, body),
-        tip.booklet ? h('span', { className: 'dwt-src' }, '小册子') : null,
-      )
+      const tag = [tip.level ? 'L' + tip.level : null, tip.cat, tip.src === 'mine' ? '自己的' : null]
+        .filter(Boolean).join(' · ')
+      const today = meta.today
+      const rows = [
+        h('div', { className: 'dwt-root', 'data-wait-tips': tip.id, title: tip.cat },
+          h('style', null, CSS),
+          h('span', { className: 'dwt-k' }, label),
+          h('span', { className: 'dwt-b' }, body),
+          tip.booklet ? h('span', { className: 'dwt-src' }, '小册子') : null,
+          h('span', { className: 'dwt-spacer' }),
+          h('button', {
+            className: 'dwt-tog',
+            'aria-label': open ? '收起' : '展开',
+            'aria-expanded': open ? 'true' : 'false',
+            onClick: () => setOpen(!open),
+          }, open ? '⌃' : '⌄'),
+        ),
+      ]
+      if (open) {
+        rows.push(h('div', { className: 'dwt-panel' },
+          h('span', { className: 'dwt-tag' }, tag),
+          tip.en ? h('span', { className: 'dwt-en' }, tip.en) : null,
+          h('span', { className: 'dwt-h' }, '今日便签'),
+          today && today.text
+            ? h('pre', { className: 'dwt-pre' }, today.text)
+            : h('pre', { className: 'dwt-pre' }, '（还没有内容。写今天要推进的三件事，AI 跑完后补一句复盘。）'),
+          h('span', { className: 'dwt-hint' },
+            '编辑 ' + ((today && today.path) || '~/.config/waitread/today.md') +
+            ' · 自己的 tips：~/.config/waitread/tips.jsonl（当前 ' + meta.custom + ' 条）'),
+        ))
+      }
+      return rows
     }
 
     return {
