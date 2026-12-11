@@ -1,0 +1,13 @@
+## Programming Wisdom
+过早优化是万恶之源 - Knuth | Premature optimization is the root of all evil
+先让代码工作，再正确，最后快速 | Make it work, make it right, make it fast
+好的命名胜过好的注释 | Good naming beats good comments
+删除代码比写代码更有价值 | Deleting code is more valuable than writing it
+YAGNI: 不要提前实现用不到的功能 | You Aren't Gonna Need It
+Bug 不会凭空消失，找到根因 | Bugs don't vanish - find the root cause
+代码被阅读的次数远多于编写的次数 | Code is read far more often than written
+最好的工具是你投入时间定制的工具 | The best tool is one you invest time customizing
+个人化软件的时代已经到来 | The era of personalized software is here
+在未知领域要更勇敢，迭代式解决问题 | Be braver in the unknown; iterate to solve problems
+花时间做计划，但也要快速验证原型 | Plan carefully, but also prototype quickly
+分享知识，回馈社区，教学相长 | Share knowledge, give back, learn by teaching

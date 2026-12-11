@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>i18n-spinner-tips — Social Media Launch Package</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #0f0f13; color: #e2e8f0;
+  max-width: 780px; margin: 0 auto; padding: 32px 20px 80px;
+}
+h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+.subtitle { color: #64748b; margin-bottom: 32px; font-size: 15px; }
+
+/* Section headers */
+.section { margin-top: 40px; margin-bottom: 20px; }
+.section h2 { font-size: 20px; font-weight: 600; color: #a5b4fc; margin-bottom: 4px; }
+.section p { color: #64748b; font-size: 14px; }
+
+/* Image previews */
+.image-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;
+  margin-bottom: 16px;
+}
+.image-item {
+  background: #1a1a2e; border-radius: 10px; padding: 16px;
+  text-align: center; border: 1px solid rgba(255,255,255,0.06);
+}
+.image-item .label { font-size: 13px; color: #94a3b8; margin-bottom: 8px; }
+.image-item a {
+  display: inline-block; background: #6366f1; color: #fff;
+  border-radius: 8px; padding: 8px 16px; font-size: 13px;
+  text-decoration: none; transition: background 0.2s;
+}
+.image-item a:hover { background: #4f46e5; }
+.image-item .emoji { font-size: 36px; margin-bottom: 8px; }
+
+/* Cards */
+.card {
+  background: #1a1a2e; border-radius: 12px;
+  padding: 24px; margin-bottom: 16px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px;
+}
+.platform-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: 6px; font-size: 13px; font-weight: 600;
+}
+.tag-twitter { background: rgba(29,155,240,0.15); color: #1d9bf0; }
+.tag-reddit { background: rgba(255,69,0,0.15); color: #ff6b35; }
+.tag-hn { background: rgba(255,102,0,0.15); color: #ff6600; }
+.tag-ph { background: rgba(218,85,47,0.15); color: #da552f; }
+.tag-devto { background: rgba(47,47,47,0.3); color: #ccc; }
+.tag-linkedin { background: rgba(10,102,194,0.15); color: #0a66c2; }
+.tag-xhs { background: rgba(255,44,85,0.15); color: #ff2c55; }
+.tag-jike { background: rgba(255,230,0,0.15); color: #ffe600; }
+.tag-wechat { background: rgba(7,193,96,0.15); color: #07c160; }
+.tag-zhihu { background: rgba(0,102,204,0.15); color: #0066cc; }
+.tag-v2ex { background: rgba(48,48,48,0.3); color: #bbb; }
+.tag-juejin { background: rgba(30,128,255,0.15); color: #1e80ff; }
+
+.copy-area {
+  background: #0f0f1a; border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 8px; padding: 16px;
+  white-space: pre-wrap; font-size: 14px; line-height: 1.7;
+  color: #cbd5e1; user-select: all; max-height: 300px; overflow-y: auto;
+}
+.card-actions {
+  display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap;
+}
+.btn {
+  border: none; border-radius: 8px; padding: 8px 16px;
+  font-size: 13px; cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: opacity 0.2s;
+}
+.btn:hover { opacity: 0.85; }
+.btn-copy { background: #6366f1; color: #fff; }
+.btn-publish { background: rgba(34,197,94,0.15); color: #4ade80; border: 1px solid rgba(34,197,94,0.2); }
+
+/* Toast */
+.toast {
+  position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+  background: #22c55e; color: #fff; padding: 10px 28px;
+  border-radius: 8px; font-size: 14px; display: none; z-index: 999;
+  box-shadow: 0 4px 12px rgba(34,197,94,0.3);
+}
+
+/* Checklist */
+.checklist { list-style: none; }
+.checklist li {
+  padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+  display: flex; align-items: center; gap: 10px; font-size: 14px;
+}
+.checklist input[type="checkbox"] {
+  width: 18px; height: 18px; accent-color: #6366f1;
+}
+</style>
+</head>
+<body>
+
+<h1>🚀 i18n-spinner-tips Launch Package</h1>
+<p class="subtitle">PR #32278 · anthropics/claude-code · 240 bilingual tips × 8 languages</p>
+
+<div id="toast" class="toast">✅ Copied!</div>
+
+<!-- ===== IMAGES ===== -->
+<div class="section">
+  <h2>📸 Promotional Images</h2>
+  <p>Open in browser → screenshot or right-click save (1200×630)</p>
+</div>
+<div class="image-grid">
+  <div class="image-item">
+    <div class="emoji">🎯</div>
+    <div class="label">Hero Card</div>
+    <a href="hero-card.html" target="_blank">Open</a>
+  </div>
+  <div class="image-item">
+    <div class="emoji">⚡</div>
+    <div class="label">Feature Card</div>
+    <a href="feature-card.html" target="_blank">Open</a>
+  </div>
+  <div class="image-item">
+    <div class="emoji">🖥️</div>
+    <div class="label">Demo Card</div>
+    <a href="demo-card.html" target="_blank">Open</a>
+  </div>
+</div>
+
+<!-- ===== ENGLISH PLATFORMS ===== -->
+<div class="section">
+  <h2>🌍 English Platforms</h2>
+</div>
+
+<!-- Twitter -->
+<div class="card">
+  <div class="card-header">
+    <span class="platform-tag tag-twitter">𝕏 Twitter</span>
+  </div>
+  <div class="copy-area" id="twitter">Tired of staring at "Thinking..." in Claude Code? 🤔
+
+I built i18n-spinner-tips — 240 bilingual tips in 8 languages that teach you shortcuts while Claude thinks.
+
+🇺🇸🇨🇳🇯🇵🇰🇷🇫🇷🇩🇪🇪🇸🇧🇷 Zero deps, one command install.
+
+PR open at anthropics/claude-code #32278
+
+#ClaudeCode #DevTools #OpenSource</div>
+  <div class="card-actions">
+    <button class="btn btn-copy" onclick="copyText('twitter')">📋 Copy</button>
+    <a class="btn btn-publish" href="https://twitter.com/intent/tweet?text=Tired%20of%20staring%20at%20%22Thinking...%22%20in%20Claude%20Code%3F%20%F0%9F%A4%94%0A%0AI%20built%20i18n-spinner-tips%20%E2%80%94%20240%20bilingual%20tips%20in%208%20languages%20that%20teach%20you%20shortcuts%20while%20Claude%20thinks.%0A%0A%F0%9F%87%BA%F0%9F%87%B8%F0%9F%87%A8%F0%9F%87%B3%F0%9F%87%AF%F0%9F%87%B5%F0%9F%87%B0%F0%9F%87%B7%F0%9F%87%AB%F0%9F%87%B7%F0%9F%87%A9%F0%9F%87%AA%F0%9F%87%AA%F0%9F%87%B8%F0%9F%87%A7%F0%9F%87%B7%20Zero%20deps.%0A%0Ahttps%3A%2F%2Fgithub.com%2Fanthropic%2Fclaude-code%2Fpull%2F32278%0A%0A%23ClaudeCode%20%23DevTools" target="_blank">🔗 Post on Twitter</a>
+  </div>
+</div>
+
+<!-- Reddit -->
+<div class="card">
+  <div class="card-header">
+    <span class="platform-tag tag-reddit">🤖 Reddit</span>
+  </div>
+  <div class="copy-area" id="reddit-title">I made a spinner tips plugin for Claude Code — 240 bilingual tips in 8 languages</div>
+  <div style="height:8px"></div>
+  <div class="copy-area" id="reddit">While working with Claude Code, I noticed the "Thinking..." spinner is a missed learning opportunity. So I built i18n-spinner-tips — a plugin that shows useful tips (shortcuts, CLI flags, slash commands) while Claude is processing.
+
+**What it does:**
+- 30 curated tips covering shortcuts, MCP, Git, Python, JS/TS, Shell
+- Each tip is translated into 8 languages (EN, ZH, JA, KO, FR, DE, ES, PT)
+- Bilingual format: native language + English subtitle
+- Zero dependencies — just a JSON config via `spinnerTipsOverride`
+- One command install: `npx i18n-spinner-tips`
+
+**How it works:**
+Claude Code has a `spinnerTipsOverride` setting that lets you inject custom text below the thinking spinner. This plugin generates a language-specific tip set based on your locale.
+
+PR is open at anthropics/claude-code #32278. Would love feedback on the tip selection and translations.
+
+GitHub: https://github.com/anthropics/claude-code/pull/32278</div>
+  <div class="card-actions">
+    <button class="btn btn-copy" onclick="copyText('reddit')">📋 Copy Body</button>
+    <button class="btn btn-copy" onclick="copyText('reddit-title')">📋 Copy Title</button>
+    <a class="btn btn-publish" href="https://www.reddit.com/r/ClaudeAI/submit?selftext=true&title=I%20made%20a%20spinner%20tips%20plugin%20for%20Claude%20Code%20%E2%80%94%20240%20bilingual%20tips%20in%208%20languages" target="_blank">🔗 Post to r/ClaudeAI</a>
+  </div>
+</div>
+
+<!-- Hacker News -->
+<div class="card">
+  <div class="card-header">
+    <span class="platform-tag tag-hn">🔶 Hacker News</span>
+  </div>
+  <div class="copy-area" id="hn-title">Show HN: i18n-spinner-tips – 240 bilingual tips for Claude Code's thinking spinner</div>
+  <div style="height:8px"></div>
+  <div class="copy-area" id="hn">Claude Code shows a "Thinking..." spinner while processing. I built a plugin that replaces it with useful tips — keyboard shortcuts, CLI flags, slash commands — translated into 8 languages in bilingual format (native + English).
+
+It works via Claude Code's spinnerTipsOverride config. Zero dependencies, just a JSON array. One command install: npx i18n-spinner-tips.
+
+30 tips × 8 languages = 240 tip variants. Each tip auto-selects based on user locale.
+
+PR: https://github.com/anthropics/claude-code/pull/32278</div>
+  <div class="card-actions">
+    <button class="btn btn-copy" onclick="copyText('hn-title')">📋 Copy Title</button>
+    <button class="btn btn-copy" onclick="copyText('hn')">📋 Copy Body</button>
+    <a class="btn btn-publish" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fgithub.com%2Fanthropic%2Fclaude-code%2Fpull%2F32278&t=Show%20HN%3A%20i18n-spinner-tips%20%E2%80%93%20240%20bilingual%20tips%20for%20Claude%20Code%27s%20thinking%20spinner" target="_blank">🔗 Submit to HN</a>
+  </div>
+</div>
+
+<!-- Product Hunt -->
+<div class="card">
+  <div class="card-header">
+    <span class="platform-tag tag-ph">🐱 Product Hunt</span>
+  </div>
+  <div class="copy-area" id="ph-tagline">Learn shortcuts while Claude thinks — 240 tips in 8 languages</div>
+  <div style="height:8px"></div>
+  <div class="copy-area" id="ph">i18n-spinner-tips turns Claude Code's idle "Thinking..." spinner into a learning moment. It shows bilingual tips about keyboard shortcuts, CLI commands, and best practices in your language while you wait.
+
+30 curated tips × 8 languages (EN, ZH, JA, KO, FR, DE, ES, PT). Zero dependencies. One-command install.</div>
+  <div style="height:8px"></div>
+  <div class="copy-area" id="ph-comment">Hey PH! 👋
+
+I built i18n-spinner-tips because I spent hours staring at Claude Code's "Thinking..." spinner and realized that idle time could be a learning opportunity.
+
+The plugin replaces the spinner text with useful tips — keyboard shortcuts, slash commands, CLI flags — translated into 8 languages with bilingual format (your language + English).
+
+Technical details: It uses Claude Code's built-in spinnerTipsOverride config. No runtime dependencies, no background processes. Just a JSON array injected into settings.
+
+What's next: more tips, community contributions, and potentially more languages.
+
+Would love your feedback!</div>
+  <div class="card-actions">
+    <button class="btn btn-copy" onclick="copyText('ph-tagline')">📋 Copy Tagline</button>
+    <button class="btn btn-copy" onclick="copyText('ph')">📋 Copy Description</button>
+    <button class="btn btn-copy" onclick="copyText('ph-comment')">📋 Copy First Comment</button>
+  </div>
+</div>
+
+<!-- Dev.to -->
+<div class="card">
+  <div class="card-header">
+    <span class="platform-tag tag-devto">📝 Dev.to</span>
+  </div>
+  <div class="copy-area" id="devto-title">How I turned Claude Code's "Thinking..." spinner into a learning tool</div>
+  <div style="height:8px"></div>
+  <div class="copy-area" id="devto">I built i18n-spinner-tips, a plugin that shows bilingual tips while Claude Code processes your requests. Instead of an empty "Thinking..." message, you see useful shortcuts, CLI flags, and best practices — in your language.
+
+30 tips × 8 languages = 240 bilingual tips. Zero dependencies. One command: `npx i18n-spinner-tips`.
+
+Tags: #claudecode #opensource #productivity #cli</div>
+  <div class="card-actions">
+    <button class="btn btn-copy" onclick="copyText('devto-title')">📋 Copy Title</button>
+    <button class="btn btn-copy" onclick="copyText('devto')">📋 Copy Summary</button>
+  </div>
+</div>
+
+<!-- LinkedIn -->
+<div class="card">
+  <div class="card-header">
+    <span class="platform-tag tag-linkedin">💼 LinkedIn</span>
+  </div>
+  <div class="copy-area" id="linkedin">Excited to share my latest open source contribution! 🚀
+
+I submitted a PR (#32278) to Anthropic's Claude Code — a plugin called i18n-spinner-tips that transforms the "Thinking..." spinner into a multilingual learning experience.
+
+What it does:
+• 240 bilingual tips covering keyboard shortcuts, CLI commands, and best practices
+• 8 languages: English, Chinese, Japanese, Korean, French, German, Spanish, Portuguese
+• Zero dependencies — just a JSON config
+• One-command install via npx
+
+The idea: every moment Claude is thinking is a chance to learn something useful about the tool. Each tip shows in your native language with an English subtitle.
+
+Open source at: https://github.com/anthropics/claude-code/pull/32278
+
+#ClaudeCode #OpenSource #DeveloperTools #AI #Multilingual</div>
+  <div class="card-actions">
+    <button class="btn btn-copy" onclick="copyText('linkedin')">📋 Copy</button>
+    <a class="btn btn-publish" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2Fanthropic%2Fclaude-code%2Fpull%2F32278" target="_blank">🔗 Share on LinkedIn</a>
+  </div>
+</div>
+
+<!-- ===== CHINESE PLATFORMS ===== -->
+<div class="section">
+  <h2>🇨🇳 中文平台</h2>
+</div>
+
+<!-- 小红书 -->
+<div class="card">
+  <div class="card-header">
+    <span class="platform-tag tag-xhs">📕 小红书</span>
+  </div>
+  <div class="copy-area" id="xhs">用 Claude Code 的时候，盯着 "Thinking..." 发呆？🤔
+
+我做了个插件 i18n-spinner-tips，让 Claude 思考时显示有用的小贴士！
+
+📊 数据说话：
+✅ 240 条双语提示
+✅ 8 种语言（中英日韩法德西葡）
+✅ 30 个分类（快捷键、命令、技巧）
+✅ 零依赖，一行命令安装
+
+💡 效果对比：
+❌ 之前：Thinking... （干等）
+✅ 之后：💡 使用 /diff 查看待处理的更改 — Use /diff to see pending changes
+
+🔧 安装超简单：
+npx i18n-spinner-tips
+
+已提交 PR 到 Anthropic 官方仓库！#32278
+
+#ClaudeCode #开发工具 #效率提升 #程序员 #AI工具</div>
+  <div class="card-actions">
+    <button class="btn btn-copy" onclick="copyText('xhs')">📋 Copy</button>
+  </div>
+</div>
+
+<!-- 即刻 -->
+<div class="card">
+  <div class="card-header">
+    <span class="platform-tag tag-jike">⚡ 即刻</span>
+  </div>
+  <div class="copy-area" id="jike">给 Claude Code 做了个 spinner tips 插件，已提 PR 到官方仓库
+
+• 思考时显示快捷键/命令/最佳实践提示
+• 30 条 tips × 8 种语言 = 240 条双语提示
+• 自动识别系统语言，显示对应版本
+• 零依赖，纯 JSON 配置
+• 一行安装：npx i18n-spinner-tips
+
+PR #32278: github.com/anthropics/claude-code/pull/32278
+
+适合每天用 Claude Code 的开发者</div>
+  <div class="card-actions">
+    <button class="btn btn-copy" onclick="copyText('jike')">📋 Copy</button>
+  </div>
+</div>
+
+<!-- 微信朋友圈 -->
+<div class="card">
+  <div class="card-header">
+    <span class="platform-tag tag-wechat">💬 微信朋友圈</span>
+  </div>
+  <div class="copy-area" id="wechat">给 Claude Code 提了个 PR，做了个多语言 spinner tips 插件。
+
+起因是每天用 Claude Code，思考的时候只显示 "Thinking..." 太浪费了，就做了个插件，让它显示有用的快捷键和命令提示。
+
+支持 8 种语言，每种语言 30 条 tips，双语显示（母语 + 英文）。零依赖，一行命令装好。
+
+已经提交到 Anthropic 官方仓库了，PR #32278，希望能被合并 🤞
+
+github.com/anthropics/claude-code/pull/32278</div>
+  <div class="card-actions">
+    <button class="btn btn-copy" onclick="copyText('wechat')">📋 Copy</button>
+  </div>
+</div>
+
+<!-- 知乎 -->
+<div class="card">
+  <div class="card-header">
+    <span class="platform-tag tag-zhihu">🔵 知乎</span>
+  </div>
+  <div class="copy-area" id="zhihu">如何让 Claude Code 的等待时间变得有价值？
+
+分享一个我做的开源项目：i18n-spinner-tips
+
+Claude Code 在处理请求时会显示 "Thinking..." 旋转动画。我利用它的 spinnerTipsOverride 配置，在等待时显示有用的快捷键和命令提示。
+
+技术实现：
+- 利用 Claude Code 内置的 spinnerTipsOverride 设置
+- 纯 JSON 配置，零运行时依赖
+- 根据系统 locale 自动选择语言版本
+- 30 条精选 tips，涵盖快捷键、CLI 参数、slash 命令、MCP、Git 等
+
+支持语言：英/中/日/韩/法/德/西/葡 8 种语言，每条 tip 都是双语格式（母语 + English）
+
+安装：npx i18n-spinner-tips
+
+已提交 PR 到 anthropics/claude-code 官方仓库 #32278</div>
+  <div class="card-actions">
+    <button class="btn btn-copy" onclick="copyText('zhihu')">📋 Copy</button>
+  </div>
+</div>
+
+<!-- V2EX -->
+<div class="card">
+  <div class="card-header">
+    <span class="platform-tag tag-v2ex">🔲 V2EX</span>
+  </div>
+  <div class="copy-area" id="v2ex-title">分享一个 Claude Code spinner tips 多语言插件，已提 PR 到官方仓库</div>
+  <div style="height:8px"></div>
+  <div class="copy-area" id="v2ex">做了个 Claude Code 插件，在 "Thinking..." 时显示有用的提示。
+
+原理是利用 Claude Code 的 spinnerTipsOverride 配置注入自定义提示文本。
+
+功能：
+- 30 条 tips，涵盖快捷键、CLI flags、slash commands、MCP、Git 等
+- 8 种语言版本（EN/ZH/JA/KO/FR/DE/ES/PT）
+- 双语格式：母语 + 英文副标题
+- 零依赖，纯 JSON 配置
+- npx i18n-spinner-tips 一行安装
+
+已提交 PR #32278 到 anthropics/claude-code
+
+GitHub: https://github.com/anthropics/claude-code/pull/32278
+
+欢迎试用和反馈。</div>
+  <div class="card-actions">
+    <button class="btn btn-copy" onclick="copyText('v2ex-title')">📋 Copy Title</button>
+    <button class="btn btn-copy" onclick="copyText('v2ex')">📋 Copy Body</button>
+  </div>
+</div>
+
+<!-- 掘金 -->
+<div class="card">
+  <div class="card-header">
+    <span class="platform-tag tag-juejin">📘 掘金</span>
+  </div>
+  <div class="copy-area" id="juejin-title">Claude Code 插件开发实战：用 spinnerTipsOverride 实现多语言学习提示</div>
+  <div style="height:8px"></div>
+  <div class="copy-area" id="juejin">介绍如何利用 Claude Code 的 spinnerTipsOverride 配置，在 AI 思考等待期间显示实用的双语提示。支持 8 种语言，240 条精选 tips，零依赖实现。
+
+项目已提交 PR 到 Anthropic 官方仓库 #32278。
+
+Tags: Claude Code, 开发工具, 效率提升, 开源</div>
+  <div class="card-actions">
+    <button class="btn btn-copy" onclick="copyText('juejin-title')">📋 Copy Title</button>
+    <button class="btn btn-copy" onclick="copyText('juejin')">📋 Copy Summary</button>
+  </div>
+</div>
+
+<!-- ===== CHECKLIST ===== -->
+<div class="section">
+  <h2>✅ Launch Checklist</h2>
+  <p>Track your publishing progress</p>
+</div>
+<div class="card">
+  <ul class="checklist">
+    <li><input type="checkbox"> <strong>Twitter/X</strong> — Post tweet with hero image</li>
+    <li><input type="checkbox"> <strong>Reddit</strong> — Post to r/ClaudeAI, r/programming</li>
+    <li><input type="checkbox"> <strong>Hacker News</strong> — Submit Show HN</li>
+    <li><input type="checkbox"> <strong>Product Hunt</strong> — Schedule launch</li>
+    <li><input type="checkbox"> <strong>Dev.to</strong> — Publish article</li>
+    <li><input type="checkbox"> <strong>LinkedIn</strong> — Share post</li>
+    <li><input type="checkbox"> <strong>小红书</strong> — 发布笔记 + 图片</li>
+    <li><input type="checkbox"> <strong>即刻</strong> — 发布动态</li>
+    <li><input type="checkbox"> <strong>微信朋友圈</strong> — 发布 + 截图</li>
+    <li><input type="checkbox"> <strong>知乎</strong> — 发布回答/文章</li>
+    <li><input type="checkbox"> <strong>V2EX</strong> — 发布到 /t/programmer</li>
+    <li><input type="checkbox"> <strong>掘金</strong> — 发布文章</li>
+  </ul>
+</div>
+
+<script>
+function copyText(id) {
+  const el = document.getElementById(id);
+  navigator.clipboard.writeText(el.innerText).then(() => {
+    const t = document.getElementById('toast');
+    t.style.display = 'block';
+    setTimeout(() => t.style.display = 'none', 1500);
+  });
+}
+</script>
+
+</body>
+</html>

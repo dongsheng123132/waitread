@@ -1,0 +1,13 @@
+## Python Tips
+f'{variable=}' 自动打印变量名和值 (3.8+) | Debug with f-string = syntax
+collections.Counter 一行统计频率 | One-line frequency counting in Python
+pathlib.Path 代替 os.path，更优雅 | pathlib for modern path handling
+@dataclass 自动生成 __init__ __repr__ __eq__ | Dataclasses reduce boilerplate
+@lru_cache 一行实现记忆化缓存 | Instant memoization with lru_cache
+breakpoint() 替代 import pdb; pdb.set_trace() | Modern Python debugging
+python -m json.tool 格式化 JSON | python -m json.tool to pretty-print JSON
+isinstance(x, (int, float)) 检查多种类型 | isinstance with tuple for multi-type checks
+dict | dict2 合并字典 (3.9+) | Merge dicts with | operator (Python 3.9+)
+match/case 结构化模式匹配 (3.10+) | Structural pattern matching (Python 3.10+)
+python -m http.server 8000 一行文件服务器 | Instant file server in one command
+list[::2] 切片步长取偶数位元素 | Slice with step for every nth element

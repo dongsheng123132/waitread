@@ -1,0 +1,69 @@
+## Claude Code Shortcuts
+Esc 中断回复，修改提示后重新发送 | Press Esc to interrupt and revise your prompt
+Esc 按两次打开 /rewind 菜单，撤销代码或对话 | Press Esc twice to open /rewind menu
+Shift+Tab 循环切换: 普通 → 自动接受 → 计划模式 | Shift+Tab cycles Normal → Auto-Accept → Plan
+Tab 切换扩展思考开关 | Tab toggles extended thinking on/off
+Ctrl+G 打开外部编辑器写多行输入 | Ctrl+G opens external editor for multi-line input
+Ctrl+V 粘贴剪贴板图片给 Claude 分析 (非 Cmd+V) | Ctrl+V to paste images (not Cmd+V on Mac)
+Ctrl+T 显示/隐藏任务列表 | Ctrl+T toggles task list visibility
+Shift+拖拽文件到终端添加引用 | Shift+Drag files into terminal to reference them
+fn+fn 触发系统语音输入 (macOS) | fn+fn for voice input on macOS
+
+## File References & Input
+@filename 引用文件，Claude 自动读取 | @filename to reference files directly
+@./src/**/*.ts 用 glob 模式引用多个文件 | @glob patterns to reference multiple files
+! 前缀直接执行 shell 命令，省 token | ! prefix runs shell commands directly, saves tokens
+& 前缀在后台运行任务 | & prefix runs tasks in background
+# 前缀将内容保存到项目记忆 | # prefix saves content to project memory
+
+## Slash Commands
+/compact 压缩对话历史，释放上下文空间 | /compact to free up context window
+/compact [指令] 可指定保留哪些信息 | /compact [instructions] to specify what to preserve
+/clear 新任务前清空对话，避免浪费 token | /clear before new tasks to save tokens
+/context 可视化上下文窗口使用量 | /context to visualize context window usage
+/cost 查看当前会话 token 用量和费用 | /cost to check session token usage and cost
+/usage 查看套餐用量和速率限制 | /usage to check plan usage and rate limits
+/model 切换模型 | /model to switch between models
+/fast 切换快速模式，同模型 2.5x 速度 | /fast toggles Fast Mode (same model, 2.5x speed)
+/plan 进入计划模式，只读分析不改代码 | /plan for read-only planning mode
+/rewind 选择性回滚对话或代码修改 | /rewind for selective rollback of conversation or code
+/init 自动生成 CLAUDE.md 项目规则文件 | /init to auto-generate CLAUDE.md
+/doctor 运行环境诊断，排查问题 | /doctor to run environment diagnostics
+/install-github-app 启用自动 PR 审查 | /install-github-app for automatic PR reviews
+/terminal-setup 配置 Shift+Enter 多行输入 | /terminal-setup enables Shift+Enter for newlines
+/hooks 配置自动化钩子 | /hooks to configure automation hooks
+/insights 生成使用分析报告，每月跑一次 | /insights for usage analysis; run monthly
+/copy 复制上一条回复为 Markdown | /copy to copy last response as markdown
+/memory 编辑 CLAUDE.md 项目记忆 | /memory to edit CLAUDE.md project memory
+/sandbox 启用隔离的 bash 环境 | /sandbox for isolated bash environment
+
+## CLI Flags
+claude -p 'prompt' 非交互式运行，适合脚本和 CI/CD | claude -p for scripting and CI/CD
+claude -c 继续最近一次会话 | claude -c to resume most recent session
+claude -r 恢复指定历史会话 | claude -r to resume a specific session
+claude --model opus 指定模型启动 | claude --model to specify model on launch
+claude --max-turns 3 限制对话轮数 | claude --max-turns to limit conversation turns
+claude --add-dir ../lib 添加额外工作目录 | claude --add-dir to add working directories
+claude --allowedTools 预批准特定工具 | claude --allowedTools to pre-approve tools
+claude --output-format json 输出 JSON 格式 | claude --output-format json for structured output
+claude --mcp-debug 调试 MCP 连接问题 | claude --mcp-debug to troubleshoot MCP connections
+cat file | claude -p '分析' 管道输入处理 | Pipe input: cat file | claude -p 'analyze'
+
+## Configuration
+CLAUDE.md 设置项目规则，每次自动加载 | CLAUDE.md for persistent project instructions
+CLAUDE.md 支持层级: 全局 → 项目根 → 子目录 | CLAUDE.md works hierarchically: global → project → subdirs
+.claude/commands/ 创建自定义斜杠命令 | .claude/commands/ for custom slash commands
+.claude/skills/ 存放技能定义，Claude 自动调用 | .claude/skills/ for auto-invoked skill definitions
+上下文 95% 时自动压缩，也可手动 /compact | Auto-compact at 95%; use /compact manually
+配置优先级: 企业 → CLI参数 → 本地 → 项目 → 全局 | Config priority: managed → CLI → local → project → global
+claude mcp add 添加 MCP 服务器扩展能力 | claude mcp add to extend with MCP servers
+
+## Best Practices
+AI 上下文像牛奶，越新鲜越好，常 /clear | AI context is like milk — keep it fresh with /clear
+大问题拆成小任务，Claude 表现更好 | Break large problems into smaller tasks
+多写测试，用 TDD 让 Claude 自主完成任务 | Write tests + TDD for autonomous Claude tasks
+重构前先进 /plan 模式分析 | Enter /plan mode before major refactoring
+HANDOFF.md 记录进展，方便下次会话续接 | Write HANDOFF.md to continue across sessions
+开多个终端标签页并行跑 Claude 任务 | Use multiple terminal tabs for parallel Claude tasks
+用 git worktree 隔离不同功能分支的开发 | Use git worktree to isolate feature branch work
+定期审查已批准的命令权限 | Audit your approved command permissions regularly

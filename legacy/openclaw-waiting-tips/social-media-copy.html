@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>openclaw-waiting-tips - Social Media Copy</title>
+<style>
+body { font-family: -apple-system, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; background: #f5f5f5; }
+h1 { text-align: center; margin-bottom: 8px; }
+.subtitle { text-align: center; color: #666; margin-bottom: 32px; }
+.card { background: #fff; border-radius: 12px; padding: 24px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+.card h2 { margin-top: 0; }
+.tag { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 12px; color: #fff; }
+.tag-twitter { background: #1DA1F2; }
+.tag-jike { background: #FFE411; color: #000; }
+.tag-xhs { background: #FE2C55; }
+.tag-wechat { background: #07C160; }
+.tag-discord { background: #5865F2; }
+.tag-linkedin { background: #0A66C2; }
+.tag-telegram { background: #0088CC; }
+.copy-area { background: #fafafa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px; white-space: pre-wrap; font-size: 15px; line-height: 1.6; user-select: all; }
+button { background: #000; color: #fff; border: none; border-radius: 8px; padding: 10px 20px; font-size: 14px; cursor: pointer; margin-top: 12px; }
+button:hover { background: #333; }
+.toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 10px 24px; border-radius: 8px; display: none; z-index: 99; }
+</style>
+</head>
+<body>
+<h1>openclaw-waiting-tips 发布素材</h1>
+<p class="subtitle">一键复制各平台推广文案 | 75 条双语 tips，等待变学习</p>
+<div style="background:#fff3cd;border:1px solid #ffc107;border-radius:8px;padding:12px 16px;margin-bottom:24px;font-size:13px;line-height:1.5;">
+<strong>各平台字数限制 Character Limits:</strong><br>
+Twitter/X: 280 chars | 即刻: 5000 chars | 小红书: 1000 chars | 朋友圈: 140 chars (展开后无限制)<br>
+Telegram: 4096 chars | Discord: 2000 chars | LinkedIn: 3000 chars | Reddit Title: 300 chars<br>
+V2EX Title: 120 chars | Product Hunt Tagline: 60 chars
+</div>
+<div id="toast" class="toast">Copied!</div>
+
+<!-- Twitter/X English -->
+<div class="card">
+<span class="tag tag-twitter">Twitter/X Thread (EN)</span>
+<h2>Twitter/X English Thread (3 条)</h2>
+
+<p style="color:#666;font-size:13px;margin-bottom:8px;">1/3 — Hook</p>
+<div class="copy-area" id="tw-en-1">Every time you chat with AI on Telegram, you wait 5-10s staring at "typing..."
+
+What if that dead time taught you something?
+
+I built "Waiting Tips" for @OpenClaw — 75 bilingual tips that show while the AI thinks.
+
+clawhub install waiting-tips
+
+🧵👇</div>
+<button onclick="copyText('tw-en-1')">Copy</button>
+
+<p style="color:#666;font-size:13px;margin-bottom:8px;margin-top:20px;">2/3 — How it works</p>
+<div class="copy-area" id="tw-en-2">How it works:
+
+You send a message → instant tip appears (< 100ms) → AI processes (3-10s) → full response arrives
+
+Works on ALL platforms: Telegram, Feishu/Lark, WhatsApp, Discord, Slack, Signal.
+
+No client-side setup. Tips come from the server.</div>
+<button onclick="copyText('tw-en-2')">Copy</button>
+
+<p style="color:#666;font-size:13px;margin-bottom:8px;margin-top:20px;">3/3 — Examples + CTA</p>
+<div class="copy-area" id="tw-en-3">Tips you'll learn while waiting:
+
+💡 Chain of Thought: make AI think step by step
+💡 AI output quality = your input quality
+💡 Few-shot examples beat zero-shot prompts
+
+75 tips, 5 categories, bilingual zh/en.
+
+github.com/dongsheng123132/openclaw-waiting-tips #OpenClaw #AI</div>
+<button onclick="copyText('tw-en-3')">Copy</button>
+</div>
+
+<!-- Twitter/X 中文 -->
+<div class="card">
+<span class="tag tag-twitter">Twitter/X Thread (中文)</span>
+<h2>Twitter/X 中文 Thread (3 条)</h2>
+
+<p style="color:#666;font-size:13px;margin-bottom:8px;">1/3 — Hook</p>
+<div class="copy-area" id="tw-zh-1">和 AI 聊天等回复的 5-10 秒，你在干嘛？发呆？
+
+我做了个 OpenClaw 技能：Waiting Tips
+
+AI 思考的时候自动显示一条学习小贴士 💡
+
+安装：clawhub install waiting-tips
+
+Telegram、飞书、WhatsApp 全平台通用 🧵👇</div>
+<button onclick="copyText('tw-zh-1')">Copy</button>
+
+<p style="color:#666;font-size:13px;margin-bottom:8px;margin-top:20px;">2/3 — 原理</p>
+<div class="copy-area" id="tw-zh-2">原理很简单：
+
+你发消息 → 秒回一条 tip → AI 慢慢想 → 正式回复到达
+
+等待时间 → 学习时间
+
+75 条中英双语 tips，5 大分类：
+💡 AI 交互技巧
+💡 提示词工程
+💡 OpenClaw 使用
+💡 效率提升
+💡 AI 哲学</div>
+<button onclick="copyText('tw-zh-2')">Copy</button>
+
+<p style="color:#666;font-size:13px;margin-bottom:8px;margin-top:20px;">3/3 — CTA</p>
+<div class="copy-area" id="tw-zh-3">随便感受几条：
+
+💡 给 AI 足够的上下文，回答质量翻倍
+💡 AI 的输出质量 = 你的输入质量
+💡 用 AI 写正则表达式比自己写快10倍
+💡 先写一个糟糕的 prompt，再迭代优化
+
+开源项目，加一行文本就能贡献新 tip。
+
+GitHub: github.com/dongsheng123132/openclaw-waiting-tips
+
+#OpenClaw #AI #开源</div>
+<button onclick="copyText('tw-zh-3')">Copy</button>
+</div>
+
+<!-- Telegram -->
+<div class="card">
+<span class="tag tag-telegram">Telegram</span>
+<h2>Telegram 群/频道</h2>
+<div class="copy-area" id="telegram">🆕 新技能上线：Waiting Tips
+
+和 OpenClaw 聊天时，等 AI 回复的 5-10 秒不再浪费！
+
+安装后，每次 AI 思考时自动显示一条学习小贴士：
+
+💡 Chain of Thought: 让 AI 一步步思考
+💡 给 AI 足够的上下文，回答质量翻倍
+💡 好的提问是一种超能力
+
+📦 安装：clawhub install waiting-tips
+📖 开源：github.com/dongsheng123132/openclaw-waiting-tips
+
+75 条中英双语 tips | Telegram/飞书/WhatsApp 全平台通用</div>
+<button onclick="copyText('telegram')">Copy</button>
+</div>
+
+<!-- 即刻 -->
+<div class="card">
+<span class="tag tag-jike">即刻 Jike</span>
+<h2>即刻</h2>
+<div class="copy-area" id="jike">和 AI 聊天等回复的时候，你在干嘛？
+
+做了个 OpenClaw 技能 —— Waiting Tips
+
+效果：AI 思考时，自动显示一条学习 tip 👇
+💡 给 AI 足够的上下文，回答质量翻倍 | Give AI enough context — quality doubles
+
+安装（一行命令）：
+clawhub install waiting-tips
+
+75 条中英双语 tips，覆盖：
+• AI 交互技巧（15 条）— 怎么问问题效果更好
+• 提示词工程（15 条）— CoT、ReAct、few-shot
+• OpenClaw 使用（15 条）— 命令和最佳实践
+• 效率提升（15 条）— 让 AI 帮你写正则、审代码
+• AI 哲学（15 条）— 保持好奇心
+
+Telegram、飞书、WhatsApp、Discord 全平台通用。
+不需要客户端配置，服务端自动处理。
+
+开源项目，往 tips/*.txt 文件加一行就能贡献：
+github.com/dongsheng123132/openclaw-waiting-tips</div>
+<button onclick="copyText('jike')">Copy</button>
+</div>
+
+<!-- 小红书 -->
+<div class="card">
+<span class="tag tag-xhs">小红书</span>
+<h2>小红书</h2>
+<div class="copy-area" id="xhs">AI 等你 5 秒，你等 AI 5 秒 —— 这 5 秒能学点啥？✨
+
+我给 OpenClaw 做了一个小技能，效果是这样的 👇
+
+你在 Telegram/飞书/WhatsApp 上发消息给 AI
+⬇️
+AI 开始思考（要 5-10 秒）
+⬇️
+💡 自动弹出一条学习小贴士！
+⬇️
+AI 回复到达
+
+📦 一行命令安装：
+clawhub install waiting-tips
+
+📊 75 条中英双语 tips：
+✅ AI 交互 — 怎么问问题 AI 才听得懂
+✅ 提示词工程 — CoT、ReAct 这些你该会
+✅ OpenClaw — /help、/clear、/model 命令
+✅ 效率工具 — 让 AI 帮你写正则、做周报
+✅ AI 哲学 — 好的提问是一种超能力
+
+💡 全平台通用！Telegram、飞书、WhatsApp、Discord 都行
+
+🔗 开源项目，加一行文字就能贡献：
+github.com/dongsheng123132/openclaw-waiting-tips
+
+#OpenClaw #AI助手 #效率工具 #Telegram #提示词工程 #开源项目</div>
+<button onclick="copyText('xhs')">Copy</button>
+</div>
+
+<!-- 朋友圈 -->
+<div class="card">
+<span class="tag tag-wechat">朋友圈</span>
+<h2>微信朋友圈</h2>
+<div class="copy-area" id="wechat">用 OpenClaw 聊天的朋友，推荐装一个小技能。
+
+每次 AI 在思考的时候，自动显示一条学习 tip：
+
+💡 给 AI 足够的上下文，回答质量翻倍
+💡 Chain of Thought: 让 AI 一步步思考
+💡 好的提问是一种超能力
+
+75 条中英双语 tips，Telegram/飞书/WhatsApp 全平台通用。
+
+安装：clawhub install waiting-tips
+
+等待时间变学习时间，碎片化学习 AI 技巧。
+
+github.com/dongsheng123132/openclaw-waiting-tips</div>
+<button onclick="copyText('wechat')">Copy</button>
+</div>
+
+<!-- Discord -->
+<div class="card">
+<span class="tag tag-discord">Discord</span>
+<h2>Discord Community</h2>
+<div class="copy-area" id="discord">🆕 **New Skill: Waiting Tips**
+
+Tired of staring at "typing..." for 5-10 seconds? This skill fills the wait with useful knowledge.
+
+**What it does:** Shows a random bilingual tip while OpenClaw processes your request.
+
+**75 tips in 5 categories:**
+• AI Interaction — better prompting, multi-turn tricks
+• Prompt Engineering — CoT, ReAct, few-shot
+• OpenClaw — commands & best practices
+• Productivity — regex, code review, templates
+• Wisdom — AI philosophy & learning mindset
+
+**Install:**
+```
+clawhub install waiting-tips
+```
+
+**Works on:** Telegram, Feishu, WhatsApp, Discord, Slack, and all platforms.
+
+**Contribute:** Add one line to `tips/*.txt`, open a PR
+👉 github.com/dongsheng123132/openclaw-waiting-tips</div>
+<button onclick="copyText('discord')">Copy</button>
+</div>
+
+<!-- LinkedIn -->
+<div class="card">
+<span class="tag tag-linkedin">LinkedIn</span>
+<h2>LinkedIn</h2>
+<div class="copy-area" id="linkedin">Turning AI wait time into learning time.
+
+When chatting with AI assistants on Telegram, WhatsApp, or Feishu, the 3-10 second response wait is dead time. I built an open-source skill for OpenClaw that fills this gap with 75 bilingual learning tips.
+
+Each time the AI thinks, users see a random tip:
+💡 "Chain of Thought: make AI think step by step"
+💡 "AI output quality = your input quality"
+
+The skill works across all messaging platforms — no client-side setup needed.
+
+Install: clawhub install waiting-tips && openclaw plugins enable waiting-tips
+
+5 categories: AI interaction, prompt engineering, OpenClaw features, productivity, and AI wisdom.
+
+Open source, community-contributed:
+github.com/dongsheng123132/openclaw-waiting-tips
+
+#AI #OpenSource #Productivity #OpenClaw #PromptEngineering</div>
+<button onclick="copyText('linkedin')">Copy</button>
+</div>
+
+<!-- Reddit -->
+<div class="card">
+<span class="tag" style="background:#FF4500">Reddit</span>
+<h2>Reddit</h2>
+<p style="color:#666;font-size:13px;margin-bottom:8px;">Title:</p>
+<div class="copy-area" id="reddit-title">I made a skill that shows learning tips while OpenClaw thinks on Telegram/WhatsApp</div>
+<button onclick="copyText('reddit-title')">Copy Title</button>
+<p style="color:#666;font-size:13px;margin-bottom:8px;margin-top:16px;">Body:</p>
+<div class="copy-area" id="reddit-body">I noticed I spend a lot of time waiting for AI responses on Telegram. 5-10 seconds of dead time, every single message.
+
+So I built "Waiting Tips" — an OpenClaw skill that sends a random learning tip the moment you send a message, filling the wait with something useful.
+
+Example tips:
+- 💡 Chain of Thought: make AI think step by step
+- 💡 Few-shot examples beat zero-shot prompts
+- 💡 AI output quality = your input quality
+
+75 bilingual (Chinese/English) tips in 5 categories: AI interaction, prompt engineering, OpenClaw features, productivity, and wisdom.
+
+Install:
+
+    clawhub install waiting-tips
+
+Works on Telegram, Feishu/Lark, WhatsApp, Discord, Slack — any platform OpenClaw supports. No client-side config needed.
+
+Contributing is easy: add one line to a text file in `tips/`, open a PR.
+
+GitHub: github.com/dongsheng123132/openclaw-waiting-tips
+
+Feedback welcome!</div>
+<button onclick="copyText('reddit-body')">Copy Body</button>
+</div>
+
+<!-- V2EX -->
+<div class="card">
+<span class="tag" style="background:#333">V2EX</span>
+<h2>V2EX</h2>
+<p style="color:#666;font-size:13px;margin-bottom:8px;">Title:</p>
+<div class="copy-area" id="v2ex-title">给 OpenClaw 做了个等待 tips 技能，Telegram/飞书聊天等 AI 时自动学东西</div>
+<button onclick="copyText('v2ex-title')">Copy Title</button>
+<p style="color:#666;font-size:13px;margin-bottom:8px;margin-top:16px;">Body:</p>
+<div class="copy-area" id="v2ex-body">在 Telegram 上用 OpenClaw，每次等 AI 回复要 5-10 秒，这段时间纯浪费。
+
+做了个 skill：Waiting Tips，AI 思考时自动发一条双语学习 tip。
+
+效果：
+💡 给 AI 足够的上下文，回答质量翻倍 | Give AI enough context — quality doubles
+
+75 条 tips，5 大分类：
+- AI 交互（15 条）— 怎么问问题效果更好
+- 提示词工程（15 条）— CoT、ReAct、few-shot
+- OpenClaw 功能（15 条）— 命令和最佳实践
+- 效率提升（15 条）— AI 帮你写正则、审代码
+- AI 哲学（15 条）— 好的提问是一种超能力
+
+安装：
+clawhub install waiting-tips
+
+全平台通用：Telegram、飞书、WhatsApp、Discord、Slack。
+服务端处理，客户端零配置。
+
+开源，欢迎 PR 贡献 tips（往 txt 加一行就行）：
+GitHub: https://github.com/dongsheng123132/openclaw-waiting-tips</div>
+<button onclick="copyText('v2ex-body')">Copy Body</button>
+</div>
+
+<!-- Product Hunt -->
+<div class="card">
+<span class="tag" style="background:#DA552F">Product Hunt</span>
+<h2>Product Hunt</h2>
+<p style="color:#666;font-size:13px;margin-bottom:8px;">Tagline (< 60 chars):</p>
+<div class="copy-area" id="ph-tagline">Learn while your AI thinks — 75 tips for the wait</div>
+<button onclick="copyText('ph-tagline')">Copy Tagline</button>
+<p style="color:#666;font-size:13px;margin-bottom:8px;margin-top:16px;">Description:</p>
+<div class="copy-area" id="ph-desc">Turn AI wait time into micro-learning moments. When you chat with OpenClaw on Telegram, Feishu, WhatsApp, or any messaging platform, a random bilingual tip appears while the AI processes your request. 75 tips covering prompt engineering, AI interaction, productivity, and wisdom. One-line install, works everywhere, open source.</div>
+<button onclick="copyText('ph-desc')">Copy Description</button>
+</div>
+
+<script>
+function copyText(id) {
+  navigator.clipboard.writeText(document.getElementById(id).innerText);
+  const t = document.getElementById('toast');
+  t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 1500);
+}
+
+// Character count badges for Twitter posts
+const limits = {
+  'tw-en-1': 280, 'tw-en-2': 280, 'tw-en-3': 280,
+  'tw-zh-1': 280, 'tw-zh-2': 280, 'tw-zh-3': 280,
+  'ph-tagline': 60, 'v2ex-title': 120, 'reddit-title': 300,
+};
+document.querySelectorAll('.copy-area').forEach(el => {
+  const limit = limits[el.id];
+  if (!limit) return;
+  const count = el.innerText.length;
+  const badge = document.createElement('span');
+  badge.style.cssText = 'float:right;font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;';
+  badge.style.color = count > limit ? '#dc3545' : '#28a745';
+  badge.style.background = count > limit ? '#ffeef0' : '#e6f4ea';
+  badge.textContent = `${count}/${limit}`;
+  el.parentNode.insertBefore(badge, el);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+## Shell & Terminal Tips
+Ctrl+A 行首 Ctrl+E 行尾 Ctrl+W 删词 | Essential terminal navigation shortcuts
+Ctrl+R 搜索历史命令 | Search command history interactively
+!! 重复上一条命令，sudo !! 提权重跑 | Repeat last command with sudo
+cd - 回到上一个目录 | Quick directory toggle
+command | tee file.txt 同时输出和保存 | Output to screen and file simultaneously
+Ctrl+Z 暂停，fg 恢复，bg 后台运行 | Process control: suspend, foreground, background
+pbcopy/pbpaste 终端和剪贴板互通 (macOS) | Terminal clipboard integration
+realpath file 获取文件的绝对路径 | realpath to get absolute file path
+alias c=claude 设置常用命令别名 | Set aliases for frequent commands in .zshrc
+diff <(cmd1) <(cmd2) 比较两个命令的输出 | Process substitution for comparing outputs
+jq '.key' file.json 命令行 JSON 查询利器 | jq for command-line JSON processing
+watch -n 2 command 每 2 秒刷新命令输出 | watch to repeat commands at intervals

@@ -1,0 +1,13 @@
+## JavaScript / TypeScript Tips
+structuredClone(obj) 深拷贝 (ES2022) | Native deep clone in JavaScript
+Array.at(-1) 优雅获取最后一个元素 | Negative indexing for arrays
+Promise.allSettled() 等所有 Promise 完成 | Wait for all promises regardless of outcome
+?. 可选链 + ?? 空值合并 | Optional chaining with nullish coalescing
+console.table(data) 表格形式打印 | Pretty-print arrays as tables
+Object.groupBy(array, fn) 一行分组 (ES2024) | Native array grouping
+satisfies 检查类型但保留推断 (TS) | Type checking without widening
+as const 创建窄类型常量 | Narrow literal types from constants
+Array.from({length:5}, (_,i) => i) 快速生成序列 | Generate sequences with Array.from
+Map 比 Object 做字典更快，键可以是任意类型 | Map is faster than Object for dictionaries
+using 关键字自动资源管理 (TC39 Stage 3) | using keyword for auto resource disposal
+Promise.withResolvers() 更灵活的 Promise 创建 | Promise.withResolvers() for flexible promise creation

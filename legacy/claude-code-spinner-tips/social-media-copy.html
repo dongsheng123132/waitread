@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>claude-code-spinner-tips - Social Media Copy</title>
+<style>
+body { font-family: -apple-system, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; background: #f5f5f5; }
+h1 { text-align: center; margin-bottom: 8px; }
+.subtitle { text-align: center; color: #666; margin-bottom: 32px; }
+.card { background: #fff; border-radius: 12px; padding: 24px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+.card h2 { margin-top: 0; }
+.tag { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 12px; color: #fff; }
+.tag-twitter { background: #1DA1F2; }
+.tag-jike { background: #FFE411; color: #000; }
+.tag-xhs { background: #FE2C55; }
+.tag-wechat { background: #07C160; }
+.tag-video { background: #FA5151; }
+.tag-linkedin { background: #0A66C2; }
+.copy-area { background: #fafafa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px; white-space: pre-wrap; font-size: 15px; line-height: 1.6; user-select: all; }
+button { background: #000; color: #fff; border: none; border-radius: 8px; padding: 10px 20px; font-size: 14px; cursor: pointer; margin-top: 12px; }
+button:hover { background: #333; }
+.toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 10px 24px; border-radius: 8px; display: none; z-index: 99; }
+</style>
+</head>
+<body>
+<h1>claude-code-spinner-tips 发布素材</h1>
+<p class="subtitle">一键复制各平台推广文案</p>
+<div id="toast" class="toast">Copied!</div>
+
+<!-- Twitter/X -->
+<div class="card">
+<span class="tag tag-twitter">Twitter/X Thread</span>
+<h2>Twitter/X Thread (4 条)</h2>
+
+<p style="color:#666;font-size:13px;margin-bottom:8px;">1/4 — 首条 (hook + 效果展示)</p>
+<div class="copy-area" id="tw1">Don't stare at Claude Code's spinner — learn from it.
+
+⠋ Thinking...
+  💡 /fast toggles Fast Mode (same model, 2.5x speed)
+
+118 bilingual tips that show while Claude thinks. 30s install, no restart needed.
+
+🧵👇</div>
+<button onclick="copyText('tw1')">Copy</button>
+
+<p style="color:#666;font-size:13px;margin-bottom:8px;margin-top:20px;">2/4 — 安装 (核心卖点)</p>
+<div class="copy-area" id="tw2">Install in 30 seconds:
+
+git clone https://github.com/dongsheng123132/claude-code-spinner-tips.git
+cd claude-code-spinner-tips
+bash install.sh
+
+That's it. Next time Claude thinks, tips appear. No plugins, no restart, no config.</div>
+<button onclick="copyText('tw2')">Copy</button>
+
+<p style="color:#666;font-size:13px;margin-bottom:8px;margin-top:20px;">3/4 — 内容 (展示深度)</p>
+<div class="copy-area" id="tw3">118 tips, 6 categories:
+
+🔧 Claude Code (63) — shortcuts, commands, CLI, MCP
+📦 Git (12) — reflog, bisect, cherry-pick
+🐍 Python (12) — f-string=, match/case
+⚡ JS/TS (12) — structuredClone, groupBy
+💻 Shell (12) — Ctrl+R, jq, watch
+🧠 Wisdom (12) — YAGNI, iterate fast</div>
+<button onclick="copyText('tw3')">Copy</button>
+
+<p style="color:#666;font-size:13px;margin-bottom:8px;margin-top:20px;">4/4 — CTA (号召参与)</p>
+<div class="copy-area" id="tw4">Contribute: add one line to a txt file, open a PR. Zero barrier.
+
+Preserves all official Claude Code tips — purely additive.
+
+github.com/dongsheng123132/claude-code-spinner-tips
+
+#ClaudeCode #OpenSource #DeveloperTools</div>
+<button onclick="copyText('tw4')">Copy</button>
+</div>
+
+<!-- 即刻 -->
+<div class="card">
+<span class="tag tag-jike">即刻 Jike</span>
+<h2>即刻</h2>
+<div class="copy-area" id="jike">Claude Code 思考时别干等 — 30 秒装个 spinner tips
+
+做了个开源小工具：Claude Code thinking 时在 spinner 下面随机显示编程 tips。
+
+效果：
+⠋ Thinking...
+  💡 Esc×2 打开 /rewind 菜单，撤销代码或对话
+
+安装方法（真的只要 30 秒）：
+git clone https://github.com/dongsheng123132/claude-code-spinner-tips.git
+cd claude-code-spinner-tips && bash install.sh
+搞定。不用重启，下次 thinking 直接生效。
+
+118 条中英双语 tips，覆盖：
+• Claude Code 快捷键 + 斜杠命令 + CLI 参数（63 条）
+• Git / Python / JS / Shell 实用技巧（各 12 条）
+• 编程哲学金句（12 条）
+
+核心设计：
+• 不覆盖官方 tips，纯增量混入随机显示
+• 贡献 tips 零门槛：往 txt 文件加一行就能 PR
+
+适合所有 Claude Code 用户
+
+GitHub: github.com/dongsheng123132/claude-code-spinner-tips</div>
+<button onclick="copyText('jike')">Copy</button>
+</div>
+
+<!-- 小红书 -->
+<div class="card">
+<span class="tag tag-xhs">小红书</span>
+<h2>小红书</h2>
+<div class="copy-area" id="xhs">Claude Code 等它思考的时候你在干嘛？刷手机？
+
+我装了个东西，现在等 AI 的时候也能学技巧 ✨
+
+效果就是这样 👇
+⠋ Thinking...
+  💡 /fast 切换快速模式，同模型 2.5x 速度
+
+📦 30 秒安装：
+git clone + bash install.sh
+不用重启，下次 thinking 直接生效！
+
+📊 118 条中英双语 tips 随机显示：
+✅ Claude Code 63 条 — Esc按两次能撤销你知道吗？
+✅ Git 12 条 — reflog 找回删掉的 commit
+✅ Python 12 条 — f'{x=}' 自动打印变量名
+✅ JS/TS 12 条 — structuredClone 深拷贝
+✅ Shell 12 条 — Ctrl+R 搜历史命令太香了
+✅ 编程哲学 12 条 — 先让它工作，再让它优雅
+
+💡 重点是完全不干扰官方 tips！
+原来的 tips 还在，新的混进去随机显示
+
+🔗 开源项目，想贡献 tips？
+往文件里加一行就能 PR，零门槛！
+
+#ClaudeCode #AI编程 #开发者工具 #效率提升 #开源项目 #程序员日常</div>
+<button onclick="copyText('xhs')">Copy</button>
+</div>
+
+<!-- 朋友圈 -->
+<div class="card">
+<span class="tag tag-wechat">朋友圈</span>
+<h2>微信朋友圈</h2>
+<div class="copy-area" id="wechat">用 Claude Code 的朋友，推荐装一个小东西。
+
+每次 Claude 在 thinking 的时候，spinner 下面会随机显示一条编程 tip：
+
+⠋ Thinking...
+  💡 HANDOFF.md 记录进展，方便下次会话续接
+
+118 条中英双语，Claude Code 快捷键、Git、Python、JS 技巧都有。30 秒安装：git clone + bash install.sh，不用重启直接生效。
+
+不干扰官方 tips，纯增量。开源的，欢迎加你自己的 tips。
+
+github.com/dongsheng123132/claude-code-spinner-tips</div>
+<button onclick="copyText('wechat')">Copy</button>
+</div>
+
+<!-- 视频号 -->
+<div class="card">
+<span class="tag tag-video">视频号</span>
+<h2>视频号</h2>
+<div class="copy-area" id="video">标题：30 秒让 Claude Code 的等待时间变成学习时间
+
+1. git clone 下载项目
+2. bash install.sh 一键安装
+3. 不用重启，下次 Claude 思考时直接生效
+4. 118 条中英双语 tips 随机显示
+5. 快捷键、Git、Python、JS 技巧全覆盖
+6. 开源项目，加一行文字就能贡献
+
+#ClaudeCode #AI编程 #程序员 #效率工具 #开源</div>
+<button onclick="copyText('video')">Copy</button>
+</div>
+
+<!-- LinkedIn -->
+<div class="card">
+<span class="tag tag-linkedin">LinkedIn</span>
+<h2>LinkedIn</h2>
+<div class="copy-area" id="linkedin">Every time Claude Code thinks, you stare at a spinner. What if that spinner taught you something?
+
+I built claude-code-spinner-tips — 118 bilingual tips that display randomly during Claude Code's "Thinking..." phase.
+
+⠋ Thinking...
+  💡 HANDOFF.md 记录进展，方便下次会话续接 | Write HANDOFF.md to continue across sessions
+
+30-second install: git clone + bash install.sh. No restart needed.
+
+What makes it different from other Claude Code tip repos:
+• It's not a doc — it's integrated into the tool itself
+• Tips show up passively while you wait, zero effort to consume
+• Preserves all official Claude Code tips (additive only)
+• Contribute by adding one line to a text file
+
+6 categories, 118 tips: Claude Code (63), Git (12), Python (12), JS/TS (12), Shell (12), Programming Wisdom (12).
+
+Looking for contributors — add tips in any language!
+
+#ClaudeCode #OpenSource #DeveloperProductivity #AI #DeveloperExperience</div>
+<button onclick="copyText('linkedin')">Copy</button>
+</div>
+
+<!-- Reddit -->
+<div class="card">
+<span class="tag" style="background:#FF4500">Reddit</span>
+<h2>Reddit (r/ClaudeAI)</h2>
+<p style="color:#666;font-size:13px;margin-bottom:8px;">Title:</p>
+<div class="copy-area" id="reddit-title">I made a tool that shows tips in Claude Code's thinking spinner</div>
+<button onclick="copyText('reddit-title')">Copy Title</button>
+<p style="color:#666;font-size:13px;margin-bottom:8px;margin-top:16px;">Body:</p>
+<div class="copy-area" id="reddit-body">I noticed I spend a lot of time staring at the "Thinking..." spinner, so I built a small open-source tool that displays random programming tips during that wait.
+
+It uses Claude Code's built-in `spinnerTipsOverride` setting — no plugins, no hacks. 118 bilingual (Chinese/English) tips covering Claude Code shortcuts, Git, Python, JS/TS, Shell, and programming wisdom.
+
+Install:
+
+    git clone https://github.com/dongsheng123132/claude-code-spinner-tips.git
+    cd claude-code-spinner-tips
+    bash install.sh
+
+It preserves all official tips (`excludeDefault: false`) and just mixes in community tips randomly. No restart needed.
+
+Contributing is low-barrier: add one line to a text file in `tips/`, open a PR.
+
+Limitations: tips are single-line only (multi-line would cause terminal jumping), and it's currently all in zh/en bilingual format.
+
+Feedback welcome — especially if you have tips worth adding.</div>
+<button onclick="copyText('reddit-body')">Copy Body</button>
+</div>
+
+<!-- Hacker News -->
+<div class="card">
+<span class="tag" style="background:#FF6600">Hacker News</span>
+<h2>Hacker News (Show HN)</h2>
+<p style="color:#666;font-size:13px;margin-bottom:8px;">Title:</p>
+<div class="copy-area" id="hn-title">Show HN: 118 tips that display in Claude Code's thinking spinner</div>
+<button onclick="copyText('hn-title')">Copy Title</button>
+<p style="color:#666;font-size:13px;margin-bottom:8px;margin-top:16px;">Comment:</p>
+<div class="copy-area" id="hn-comment">Claude Code has a `spinnerTipsOverride` setting that lets you inject custom tips into the "Thinking..." spinner. I collected 118 bilingual tips (shortcuts, slash commands, Git/Python/JS tricks) and packaged them with a one-line installer.
+
+The interesting bit: `excludeDefault: false` means it's purely additive — official tips stay, yours get mixed in. Tips are plain text files organized by category, so contributing is just appending a line.
+
+Install: git clone + bash install.sh. No restart needed.
+
+https://github.com/dongsheng123132/claude-code-spinner-tips</div>
+<button onclick="copyText('hn-comment')">Copy Comment</button>
+</div>
+
+<!-- Product Hunt -->
+<div class="card">
+<span class="tag" style="background:#DA552F">Product Hunt</span>
+<h2>Product Hunt</h2>
+<p style="color:#666;font-size:13px;margin-bottom:8px;">Tagline (< 60 chars):</p>
+<div class="copy-area" id="ph-tagline">Learn while Claude Code thinks — 118 spinner tips</div>
+<button onclick="copyText('ph-tagline')">Copy Tagline</button>
+<p style="color:#666;font-size:13px;margin-bottom:8px;margin-top:16px;">Description:</p>
+<div class="copy-area" id="ph-desc">Turn Claude Code's "Thinking..." spinner into micro-learning moments. 118 bilingual tips covering Claude Code shortcuts, Git, Python, JS/TS, Shell tricks, and programming wisdom — displayed randomly while you wait. 30-second install, no restart needed, preserves all official tips. Community-driven: add one line to contribute.</div>
+<button onclick="copyText('ph-desc')">Copy Description</button>
+<p style="color:#666;font-size:13px;margin-bottom:8px;margin-top:16px;">First Comment (founder story):</p>
+<div class="copy-area" id="ph-comment">I kept catching myself zoning out during Claude Code's thinking phases. So I dug into the settings and found `spinnerTipsOverride` — a hidden gem that lets you inject custom tips into the spinner.
+
+I collected 118 tips from across the community, organized them into 6 categories, and made it installable in 30 seconds with a bash script.
+
+What's next: growing the tip collection through community PRs. The barrier to contribute is as low as it gets — add one line to a text file.
+
+Would love your feedback and favorite tips!</div>
+<button onclick="copyText('ph-comment')">Copy Comment</button>
+</div>
+
+<!-- V2EX -->
+<div class="card">
+<span class="tag" style="background:#333">V2EX</span>
+<h2>V2EX</h2>
+<p style="color:#666;font-size:13px;margin-bottom:8px;">Title:</p>
+<div class="copy-area" id="v2ex-title">给 Claude Code 的 thinking spinner 加了 118 条编程 tips，等 AI 时也能学东西</div>
+<button onclick="copyText('v2ex-title')">Copy Title</button>
+<p style="color:#666;font-size:13px;margin-bottom:8px;margin-top:16px;">Body:</p>
+<div class="copy-area" id="v2ex-body">用 Claude Code 写代码，经常要等它 thinking。发现 Claude Code 有个 spinnerTipsOverride 配置，可以往 spinner 下面注入自定义 tips。
+
+做了个开源项目，收集了 118 条中英双语 tips，覆盖：
+- Claude Code 快捷键、斜杠命令、CLI 参数（63 条）
+- Git / Python / JS / Shell 实用技巧（各 12 条）
+- 编程哲学（12 条）
+
+效果：
+⠋ Thinking...
+  💡 /fast 切换快速模式，同模型 2.5x 速度 | /fast toggles Fast Mode
+
+安装：
+git clone https://github.com/dongsheng123132/claude-code-spinner-tips.git
+cd claude-code-spinner-tips && bash install.sh
+
+原理是往 ~/.claude/settings.json 写入 spinnerTipsOverride，excludeDefault: false 保留官方 tips，社区 tips 混合随机显示。不用重启。
+
+欢迎 PR 贡献 tips，往 tips/*.txt 加一行就行。
+
+GitHub: https://github.com/dongsheng123132/claude-code-spinner-tips</div>
+<button onclick="copyText('v2ex-body')">Copy Body</button>
+</div>
+
+<!-- 掘金 -->
+<div class="card">
+<span class="tag" style="background:#1E80FF">掘金 Juejin</span>
+<h2>掘金</h2>
+<p style="color:#666;font-size:13px;margin-bottom:8px;">Title:</p>
+<div class="copy-area" id="juejin-title">30 秒给 Claude Code 加 118 条 spinner tips，等 AI 思考时也能学编程技巧</div>
+<button onclick="copyText('juejin-title')">Copy Title</button>
+<p style="color:#666;font-size:13px;margin-bottom:8px;margin-top:16px;">Summary (文章开头):</p>
+<div class="copy-area" id="juejin-summary">你有没有算过每天盯着 Claude Code 的 "Thinking..." 转圈圈看了多久？这段时间完全可以用来学点东西。本文介绍一个开源项目 claude-code-spinner-tips，利用 Claude Code 内置的 spinnerTipsOverride 配置，在 thinking 阶段随机显示 118 条中英双语编程 tips。30 秒安装，不用重启，不干扰官方 tips。涵盖 Claude Code 快捷键、Git、Python、JS/TS、Shell 技巧和编程哲学。</div>
+<button onclick="copyText('juejin-summary')">Copy Summary</button>
+</div>
+
+<!-- Dev.to -->
+<div class="card">
+<span class="tag" style="background:#0A0A0A">Dev.to</span>
+<h2>Dev.to</h2>
+<p style="color:#666;font-size:13px;margin-bottom:8px;">Title:</p>
+<div class="copy-area" id="devto-title">I turned Claude Code's "Thinking..." spinner into a learning tool</div>
+<button onclick="copyText('devto-title')">Copy Title</button>
+<p style="color:#666;font-size:13px;margin-bottom:8px;margin-top:16px;">Summary + intro:</p>
+<div class="copy-area" id="devto-summary">Claude Code has a hidden setting called `spinnerTipsOverride` that lets you inject custom tips into the thinking spinner. I collected 118 bilingual tips from across the community — covering Claude Code shortcuts, Git, Python, JS/TS, Shell, and programming wisdom — and packaged them into a 30-second installer.
+
+Unlike other Claude Code tip repos that are just docs to read, this one integrates directly into the tool. Tips appear passively while you wait. Zero effort to consume, zero disruption to your workflow.
+
+Install: `git clone` + `bash install.sh`. No restart needed. Official tips preserved.
+
+Tags: #claudecode #opensource #productivity #cli</div>
+<button onclick="copyText('devto-summary')">Copy Summary</button>
+</div>
+
+<script>
+function copyText(id) {
+  navigator.clipboard.writeText(document.getElementById(id).innerText);
+  const t = document.getElementById('toast');
+  t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 1500);
+}
+</script>
+</body>
+</html>

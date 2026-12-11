@@ -21,6 +21,18 @@ corpus 从 339 → **553 条**（S 470 / M 72 / L 11）。源文件一行没动�
 - `~/code/族-tools/claude-code智能提示tips`（23MB）：那是 **claude-code 官方仓的 fork**，只为了装 `i18n-spinner-tips` 这个插件。fork 本体留在原处，插件目录已复制进来。
 - `~/code/social-media-launcher/examples/i18n-spinner-tips`：只有几张宣传卡片 HTML，无代码。
 
+## 历史在哪（重要）
+
+两个从独立仓搬进来的目录，`.git` 已剥离（内容变成普通文件，根仓克隆即完整）。
+历史没丢，在 GitHub，SHA 与本机搬迁前一致：
+
+| 目录 | 远端 | 搬迁时 HEAD |
+|---|---|---|
+| `claude-code-spinner-tips/` | https://github.com/dongsheng123132/claude-code-spinner-tips | `8b73528` |
+| `openclaw-waiting-tips/` | https://github.com/dongsheng123132/openclaw-waiting-tips | `7fa8bc2` |
+
+要恢复成独立仓：`git clone <上面的 url>`，再把工作树覆盖回去即可。
+
 ## 归档纪律
 
 这四个目录**冻结**：不再改动，只读。新功能一律进 `core/` + `adapters/`；要加内容就改 `content/tips.jsonl` 并跑 `scripts/import-legacy.mjs --dry-run` 确认没重复。

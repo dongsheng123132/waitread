@@ -111,7 +111,7 @@ cat ~/.config/waitread/state.json
 3. **locale 未接线**：目前 UI 文案（「等待中 · 读一句」）走 `navigator.language` 判断，没用 Client locale 服务。
    DSH 的 UI 规范要求走 locale；要过审/上架插件市场前必须补。
 4. **L 档（小册子）在 DSH 里没渲染**：现在只出 S/M；L 只用 CLI 能取到。
-5. **`legacy/` 里有 4 个嵌套 `.git`**：别在根仓 `git add legacy/*` 之外做递归子模块操作，当前已加进根仓，历史各自独立。
+5. **`legacy/` 里已经没有嵌套 `.git`**：两个独立仓的 `.git` 已剥离，内容作为普通文件进根仓（克隆即完整）。历史在 GitHub，SHA 见 `legacy/README.md`。
 6. **`src` 字段混了三种来源**（claude / openclaw / i18n / waitread）：写文案时按 `cat` 筛，不要按 `src`。
 
 ## 8. 下一步 backlog（按价值排）

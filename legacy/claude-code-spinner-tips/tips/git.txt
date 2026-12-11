@@ -1,0 +1,13 @@
+## Git Tips
+git stash -p 选择性暂存部分修改 | git stash -p for selective stashing
+git reflog 找回任何删除的 commit | git reflog recovers deleted commits
+git bisect 二分法定位引入 bug 的 commit | git bisect to binary-search for bugs
+git worktree add 同时在多个分支工作 | git worktree for parallel branch work
+git log --oneline --graph --all 查看分支图 | Pretty branch visualization
+git diff --word-diff 按单词显示差异 | Word-level diff for precise changes
+git cherry-pick 把别的分支的 commit 拿过来 | git cherry-pick to grab commits from other branches
+git rebase -i 交互式整理 commit 历史 | git rebase -i to clean up commit history
+git blame -L 10,20 file 查看指定行的修改者 | git blame -L to see who changed specific lines
+git log -S 'keyword' 搜索引入某段代码的 commit | git log -S to find commits adding specific code
+git diff --stat 只看修改了哪些文件和行数 | git diff --stat for file-level change summary
+git stash list && git stash pop 管理多个 stash | Manage multiple stashes with list and pop
