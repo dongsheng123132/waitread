@@ -7,7 +7,12 @@ window.__ModuleLoader__.load({
     const POLL_MS = 2000
 
     const CSS = `
-.dwt-root{display:flex;align-items:baseline;gap:8px;padding:2px 4px 2px;font-size:12px;line-height:18px;color:var(--dsw-alias-label-tertiary);animation:dwt-in .4s ease-out both;user-select:text}
+.dwt-root{box-sizing:border-box;display:flex;align-items:baseline;gap:8px;margin:0 auto;font-size:12px;line-height:18px;color:var(--dsw-alias-label-tertiary);animation:dwt-in .4s ease-out both;user-select:text;
+  /* Same alignment recipe as the built-in dock panels (TodoPanel.module.css):
+     the dock row is full-bleed, the composer card is narrower and centered. */
+  width:calc(100% - var(--dsh-composer-side-clearance,16px)*2 - var(--dsh-composer-dock-inset,8px)*4);
+  max-width:calc(var(--dsh-composer-card-max-width,952px) - var(--dsh-composer-dock-inset,8px)*4);
+  padding:2px 12px 4px}
 @media (prefers-reduced-motion:reduce){.dwt-root{animation:none}}
 @keyframes dwt-in{from{opacity:0;transform:translateY(2px)}to{opacity:1;transform:none}}
 .dwt-k{flex:none;letter-spacing:.02em;opacity:.75}

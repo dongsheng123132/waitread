@@ -270,3 +270,24 @@ index render, so a reload always boots against the live composition"* —— 图
 - 渲染点已核实：`ConversationContent.tsx:169` 在 InputBar 之前渲染该槽；`zone`（session+input）就绪才渲染。
 - 备选均被否：`conversation.input.activity` 是 single 槽（内置活动行占用）；`conversation.input.overlay` 脱流不计高，会压住队列/输入。
 - 客户端改动只需**刷新页面**生效（bundle rev 取 mtime），不用重启宿主。
+
+
+## 15. 对齐修复 + 「用户自定义内容」会审（2026-12-11 16:5x）
+
+**对齐**：dock 行是全宽容器，输入卡是窄的居中卡，所以看起来"歪"。
+按 `TodoPanel.module.css:1-24` 的同一套变量对齐：
+`width: calc(100% - 2*var(--dsh-composer-side-clearance) - 4*var(--dsh-composer-dock-inset))`、
+`max-width: calc(var(--dsh-composer-card-max-width) - 4*var(--dsh-composer-dock-inset))`、`margin:0 auto` + `padding:0 12px`。
+
+**产品会审（codex / agy 独立结论）**
+
+| | codex | agy |
+|---|---|---|
+| 形态 | 默认关闭的**第二行** | 不加第二行，**单行内混排/切换** |
+| 首批 | ①每日外语一句 ②下一步提醒 ③读书摘抄 | ①本地摘抄池（"已记住"降频）②外语短句卡（原地翻释义）③单条置顶 TODO |
+| 坑 | 广告伤信任、每次换易噪音、勿用倒计时语气 | 双行挤压输入区、固定句横幅盲视、多语种字体截断、TODO 催促感与等待态冲突 |
+| 商业化 | 跨设备加密同步付费 | 精选/创作者语料包 + 跨端记忆同步 |
+
+**我的裁定（待用户点头）**：先不做双行（agy 的"挤压输入区"成立），也别做成随机混排（用户分不清这行是谁说的话）。
+折中：**单行 + 明示来源**（`等待中 · 读一句` / `我的`），设置里三选一：只用平台 / 只用我的 / 交替；
+首批只做**本地文本池（用户粘贴句单，按天轮换）**——零网络、零隐私、零成本；外语释义、TODO 提醒、跨端同步都往后排。
