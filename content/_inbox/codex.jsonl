@@ -1,0 +1,40 @@
+{"tier":"S","cat":"dsh","zh":"DSH 未发送的草稿，可从同一工作区的「新会话」找回。","en":"To recover an unsent DSH draft, choose New Session in the same workspace.","src":"codex"}
+{"tier":"S","cat":"dsh","zh":"DSH 普通会话分叉沿用原工作目录，两个会话会操作同一份文件。","en":"A regular DSH session fork keeps the original working directory and shares its files.","src":"codex"}
+{"tier":"S","cat":"dsh","zh":"DSH 压缩后聊天里仍能看到原文，模型只看被摘要替换后的上下文。","en":"DSH keeps the original text in chat and sends the summarized context to the model.","src":"codex"}
+{"tier":"S","cat":"dsh","zh":"DSH 筛选会话引用时会查标题和工作目录，不查聊天正文。","en":"DSH's session reference picker searches titles and working directories, skipping chat text.","src":"codex"}
+{"tier":"S","cat":"dsh","zh":"DSH 切换会话后，原会话的下载弹窗仍留在屏幕上。","en":"In DSH, a session's download dialog stays open when you switch sessions.","src":"codex"}
+{"tier":"S","cat":"dsh","zh":"DSH 插件页没有「发现」时，检查「自定义插件索引」开关。","en":"If Discover is missing from DSH's Plugins page, check the custom plugin index toggle.","src":"codex"}
+{"tier":"S","cat":"dsh","zh":"给 DSH 换了配置档后，要在新配置档里另加插件索引源。","en":"When switching DSH profiles, add your plugin index sources to the new profile as needed.","src":"codex"}
+{"tier":"S","cat":"dsh","zh":"要从 DSH 插件索引装兼容的旧版，打开插件页的「版本」列表。","en":"To install an older compatible release from a DSH plugin index, open its Versions list.","src":"codex"}
+{"tier":"S","cat":"dsh","zh":"DSH 插件索引里的作者由索引填写，安装前看确认框中的来源。","en":"The DSH index supplies the author name; check the source in the install dialog.","src":"codex"}
+{"tier":"S","cat":"dsh","zh":"DSH 发现重名技能时，项目的 .dsh/skills 优先于用户目录。","en":"On a skill name collision, DSH prefers the project's .dsh/skills over user skill folders.","src":"codex"}
+{"tier":"S","cat":"dsh","zh":"要让 DSH 模型选中技能，把适用情形写进描述，目录只给模型名称和描述。","en":"Write skill triggers in the description; DSH gives the model only names and descriptions.","src":"codex"}
+{"tier":"S","cat":"dsh","zh":"DSH 技能可只让用户调用，模型看到的目录会略过它。","en":"DSH can make a skill user-only, which keeps it out of the model's skill catalog.","src":"codex"}
+{"tier":"S","cat":"dsh","zh":"DSH 的一次性批准只放行当前操作，重复操作得重新走审批。","en":"A one-time DSH approval covers one operation; a repeat needs its own approval.","src":"codex"}
+{"tier":"S","cat":"dsh","zh":"DSH 审批策略设为 never 时，凡需要审批的操作都会被拒绝。","en":"With DSH's approval policy set to never, every operation that asks for approval is denied.","src":"codex"}
+{"tier":"S","cat":"dsh","zh":"DSH 权限显示 custom，表示当前沙箱和审批组合没匹配到预设。","en":"In DSH, custom means the current sandbox and approval settings match no preset.","src":"codex"}
+{"tier":"S","cat":"dsh","zh":"需要追加指令时选本地可继续子代理，DSH 外部子代理拒收后续输入。","en":"Choose a continuable local DSH subagent for follow-ups; external runs reject later input.","src":"codex"}
+{"tier":"S","cat":"dsh","zh":"DSH 子代理还在跑时，发给它的消息会作为引导进入当前轮次。","en":"Messages sent to a running DSH subagent steer its current turn.","src":"codex"}
+{"tier":"S","cat":"dsh","zh":"DSH 归档会话时会取消置顶，恢复会话后得重新置顶。","en":"Archiving a DSH session unpins it; pin it again after unarchiving.","src":"codex"}
+{"tier":"S","cat":"dsh","zh":"归档清理了检出目录时，取消归档后可用「恢复工作树」重新检出。","en":"If DSH removed the checkout on archive, unarchive and choose Restore Worktree.","src":"codex"}
+{"tier":"S","cat":"dsh","zh":"DSH 选模型会改新会话默认值，已发过请求的其他会话仍用各自的模型。","en":"Picking a DSH model sets the default for new sessions; sessions already in use keep theirs.","src":"codex"}
+{"tier":"S","cat":"dsh","zh":"删掉 DSH 默认模型的提供商后，要重选模型才能继续在新会话输入。","en":"If you delete the default model's provider, pick another model to type in a new session.","src":"codex"}
+{"tier":"S","cat":"dsh","zh":"DSH「获取可用模型」探测不到时，可手填模型 ID 得到同样的配置。","en":"If DSH's model discovery finds nothing, enter the model ID by hand for the same setup.","src":"codex"}
+{"tier":"S","cat":"dsh","zh":"任务板更新叫不醒 wait_agent，要让等待的 DSH 代理行动就发消息。","en":"Send the waiting DSH agent a message; task board changes do not end wait_agent.","src":"codex"}
+{"tier":"S","cat":"dsh","zh":"DSH 计时提问超时后代理会继续工作，你仍能提交答案。","en":"When DSH stops waiting for an answer to a timed question, work resumes and you can reply.","src":"codex"}
+{"tier":"S","cat":"craft","zh":"按时间翻页的验收要让同一时间戳跨页，才能看出游标会不会漏记录。","en":"Test time-based pagination with a timestamp split across pages to catch skipped rows.","src":"codex"}
+{"tier":"S","cat":"craft","zh":"备份还原后，能写入并读回一条典型业务记录才算通过。","en":"A backup earns trust when the restored system can read and write a realistic record.","src":"codex"}
+{"tier":"S","cat":"craft","zh":"业务量没变而队列突然变短，先对提交数和完成数，别急着庆祝提速。","en":"If the queue shrinks at steady load, reconcile submissions with completions first.","src":"codex"}
+{"tier":"S","cat":"craft","zh":"迟到的缓存回填能覆盖新值时，再快的失效通知也挡不住陈旧读。","en":"Fast invalidation cannot prevent stale reads if a late cache fill can overwrite fresh data.","src":"codex"}
+{"tier":"S","cat":"craft","zh":"从入队时量尾延迟，才能看见吞吐不变时排队变长的代价。","en":"Measure tail latency from queue entry to catch longer waits even at steady throughput.","src":"codex"}
+{"tier":"S","cat":"craft","zh":"搜索结果应能挡住迟到的旧响应，验收时故意让第一条请求最后返回。","en":"Make the first search request finish last and check that its results stay offscreen.","src":"codex"}
+{"tier":"S","cat":"craft","zh":"支持省略字段的更新接口，要用显式空值测试能不能清掉旧值。","en":"If an update field can be omitted, test whether explicit null can clear the old value.","src":"codex"}
+{"tier":"S","cat":"craft","zh":"跨租户查询的测试要让两边都有记录，空表会让错查也通过。","en":"Seed both tenants in isolation tests; an empty table can hide a misrouted query.","src":"codex"}
+{"tier":"S","cat":"craft","zh":"字段默认值改了，拿一条缺该字段的旧记录读一遍，才能看出升级影响。","en":"After changing a field default, read a legacy record that predates the field.","src":"codex"}
+{"tier":"S","cat":"craft","zh":"每天按本地时间触发的任务，验收时让时钟跨一次夏令时切换。","en":"Test jobs scheduled by local time across a daylight saving transition.","src":"codex"}
+{"tier":"S","cat":"craft","zh":"快照差异如果每次都能整批接受，先故意改错关键文案试试能否拦住。","en":"If snapshot diffs get rubber-stamped, see whether a wrong label would block approval.","src":"codex"}
+{"tier":"S","cat":"craft","zh":"数据库提交后才发通知时，提交与发送之间崩溃是最该测的断点。","en":"When notifications follow a commit, test a crash in the gap between commit and send.","src":"codex"}
+{"tier":"S","cat":"craft","zh":"批次内单条记录失败时，报出记录标识才能直接定位漏项。","en":"For batch failures, report the failed record; a batch ID leaves you searching the batch.","src":"codex"}
+{"tier":"S","cat":"craft","zh":"进度按已接收的分片报，客户端重发同一分片时百分比应保持不变。","en":"Upload progress should stay put when the client resends a chunk already received.","src":"codex"}
+{"tier":"S","cat":"craft","zh":"配置热更新的验收要投一次坏配置，看在途请求是否还能用旧配置完成。","en":"Test a failed config reload and check that in-flight requests finish with the old config.","src":"codex"}
+{"tier":"S","cat":"craft","zh":"两笔各为 0.004 元的金额，能测出报表在汇总前还是汇总后舍入。","en":"Two amounts of 0.004 each reveal whether a report rounds before or after summing.","src":"codex"}

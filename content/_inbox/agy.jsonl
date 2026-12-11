@@ -1,0 +1,40 @@
+{"tier":"S","cat":"dsh","zh":"DSH 运行中纠偏走 steer 会在下一步边界生效，换新任务才排进下一轮。","en":"In DSH, steering takes effect at the next step boundary; queue new work for the next turn.","src":"agy"}
+{"tier":"S","cat":"dsh","zh":"DSH 的斜杠命令直接由宿主执行，不发给模型，也不用等推理轮次。","en":"DSH slash commands run directly on the host without hitting the model or starting a turn.","src":"agy"}
+{"tier":"S","cat":"dsh","zh":"轮次结束不代表后台任务已停，DSH 会拦截带活动任务的会话归档。","en":"A finished turn doesn't stop background jobs; DSH blocks archiving sessions with live work.","src":"agy"}
+{"tier":"M","cat":"dsh","zh":"等 AI 干活时发现需求变模糊，发 /plan 加说明会走 steer 在下一步切入计划模式，不必干等整轮跑完。常规取消会顺带清空收件箱里排队的后续消息，中断前先确认队列里没压着还没跑的指令。","en":"Use /plan mid-run to steer into planning next step; normal cancel wipes queued inbox items.","src":"agy"}
+{"tier":"S","cat":"dsh","zh":"DSH 触发压缩前先免模型剪枝超大工具输出，往往不必摘要就能腾出窗口。","en":"Before summarizing, DSH prunes oversized tool outputs without an LLM call to free context.","src":"agy"}
+{"tier":"S","cat":"dsh","zh":"超长工具输出会被 DSH 落盘只留首尾预览，需要细节时再让它按路径读。","en":"DSH spills huge tool outputs to disk with head/tail previews so models read details on demand.","src":"agy"}
+{"tier":"M","cat":"dsh","zh":"DSH 的压缩绝不删改原始会话日志，只是追加摘要节点把旧表层遮蔽掉，方便事后回放与审计。边界只要求工具调用与结果成对平衡，不必等整轮结束，超大长轮次里早先完成的步骤也能先被压掉。","en":"DSH compaction appends a summary over the old surface without deleting logs, even mid-turn.","src":"agy"}
+{"tier":"M","cat":"dsh","zh":"DSH 加载项目指令文件有单文件与整链字节上限，超限会被直接忽略，因此里面只该留长期硬约束。单次任务的背景别往里塞，开新会话时用跨会话引用带走上一次的压缩快照更干净。","en":"DSH ignores oversized instruction files; keep durable rules there and reference past sessions.","src":"agy"}
+{"tier":"S","cat":"dsh","zh":"子任务不靠前情就用 subagent 开干净上下文，缺背景时再 fork。","en":"Spawn a fresh subagent when prior chat isn't needed; reserve forking for shared context.","src":"agy"}
+{"tier":"S","cat":"dsh","zh":"本地子代理支持发消息续聊，外部子代理只跑单次任务，一次性把要求说清。","en":"Local subagents take follow-ups; external ones run once, so give full specs upfront.","src":"agy"}
+{"tier":"S","cat":"dsh","zh":"改任务板不会唤醒 wait_agent，让并行子代理接棒必须显式发消息。","en":"Task-board edits don't wake wait_agent; send an explicit message to hand off parallel work.","src":"agy"}
+{"tier":"M","cat":"dsh","zh":"同根子代理树里可跨分支发消息，给离线子代理发信会自动冷恢复而不必叫醒其上级。若下游要机读结果，委派时给 outputSchema 拿结构化数据，但必须先查终止原因，别把失败输出当有效结果。","en":"Subagents message across branches and cold-resume; use outputSchema, yet still check status.","src":"agy"}
+{"tier":"S","cat":"dsh","zh":"DSH 计划模式只是软指引，真要锁死写入必须靠沙箱模式和审批策略。","en":"DSH plan mode is soft guidance only; rely on sandbox and approval policy to block writes.","src":"agy"}
+{"tier":"S","cat":"dsh","zh":"DSH 的审批一次一授权且失败即拒绝，无人应答或异常绝不会静默放行。","en":"DSH approvals are one-shot and fail-closed: missing or broken answerers always deny.","src":"agy"}
+{"tier":"S","cat":"dsh","zh":"DSH 进程沙箱只管文件系统写入边界，不拦网络请求，外发数据仍靠审批看紧。","en":"DSH process sandboxes confine filesystem writes, not network calls; guard outbound steps.","src":"agy"}
+{"tier":"M","cat":"dsh","zh":"DSH 的 workspace-write 预设限工作区写并越界询问，danger-full-access 则直接绕过沙箱且不问。跑无人值守任务要硬止损，设审批策略为 never 会在询问前直接拒绝，受限沙箱也绝不静默降级。","en":"workspace-write confines and asks; danger-full-access bypasses both. Use never for hard stops.","src":"agy"}
+{"tier":"S","cat":"dsh","zh":"DSH 技能默认只把名称和简介放进上下文，正文按需加载，简介写差就不会被触发。","en":"DSH loads only skill names and descriptions upfront; poor descriptions mean missed triggers.","src":"agy"}
+{"tier":"S","cat":"dsh","zh":"项目 .dsh/skills 优先覆盖同名全局技能，仓库规则放项目里才稳。","en":"Project .dsh/skills overrides same-named user skills; keep repo rules inside the repo.","src":"agy"}
+{"tier":"M","cat":"dsh","zh":"DSH 用 cordis.patch.yml 覆盖配置会整块替换 config，改一项别漏掉原字段。用 plugin_manager 装卸或启停插件会影响整个 profile 的全部会话，别当成单会话开关。","en":"cordis.patch.yml replaces a full config block; plugin_manager edits affect the whole profile.","src":"agy"}
+{"tier":"S","cat":"dsh","zh":"会话里切工作目录不会扩大 DSH 沙箱写入根，边界仍锁死在建会话时的目录。","en":"Changing a session's working directory never widens DSH's sandbox root beyond initial cwd.","src":"agy"}
+{"tier":"M","cat":"dsh","zh":"同一仓库并行试方案，让 DSH 用 create_worktree 拉独立分支和检出目录，归档时干净工作树可自动清理且保留分支。在界面移除工作区记录也只清分组账本，绝不删硬盘代码和会话日志。","en":"Use create_worktree for parallel branches; removing a workspace never deletes repo files.","src":"agy"}
+{"tier":"S","cat":"dsh","zh":"DSH 改模型配置下次请求即生效不必重启，但旧会话仍沿用自己日志里的模型。","en":"DSH model changes apply on the next request without restart, while existing chats keep theirs.","src":"agy"}
+{"tier":"S","cat":"dsh","zh":"DSH 的 API 密钥保存后只写不可明文回看，别把它当密钥管理器。","en":"Saved API keys in DSH are write-only and never readable in plain text; back them up elsewhere.","src":"agy"}
+{"tier":"M","cat":"dsh","zh":"自定义网关密钥和地址都对却请求全败，多半是它不认 developer 角色或 max_completion_tokens，改 compat 即可。若误开图片能力并已发图被拒，关掉开关后还得开新会话，因为旧图留在日志里会反复重发。","en":"If a gateway rejects valid keys, tune compat flags; after a failed image send, start fresh.","src":"agy"}
+{"tier":"S","cat":"vibe","zh":"跟 AI 争论超过两轮说明约束没写死，改规范文件比继续解释更有效。","en":"Debating AI past two turns means your constraints are vague; edit the spec, not the chat.","src":"agy"}
+{"tier":"S","cat":"vibe","zh":"让 AI 顺手写一条会让它自己实现失败的用例，比让它自查代码靠谱得多。","en":"Ask AI for a case that breaks its own code; it catches far more than a generic self-review.","src":"agy"}
+{"tier":"S","cat":"vibe","zh":"先让代理只读定位根因并贴出证据，再授权改代码，盲修十次不如一次确诊。","en":"Have the agent diagnose with read-only evidence before editing; ten blind fixes lose to one.","src":"agy"}
+{"tier":"S","cat":"vibe","zh":"验收先查测试 diff，AI 最擅长悄悄放宽断言来把红灯凑成绿灯。","en":"Check test diffs first during review; AI loves quietly loosening assertions to turn red green.","src":"agy"}
+{"tier":"S","cat":"vibe","zh":"贴原始报错和复现命令给 AI，别贴你的猜测，你猜错一步它就顺着演十步。","en":"Paste raw errors, not your hunch; one wrong theory sends AI ten steps down the wrong path.","src":"agy"}
+{"tier":"S","cat":"vibe","zh":"动大范围重构前先限定允许改的文件清单，不划边界的代理总会顺手改偏。","en":"Pin the allowed file list before big refactors; without scope fences, agents wander.","src":"agy"}
+{"tier":"M","cat":"vibe","zh":"让第二个 AI 复审时，绝不能把第一个 AI 的总结原样喂过去，否则它只会顺着前者的叙事点头。把原始 diff、命令输出和验收标准直接交给它，脱离原话术才能挑出真盲区。","en":"Never feed one AI's summary to a reviewer AI; hand over the raw diff and outputs instead.","src":"agy"}
+{"tier":"M","cat":"vibe","zh":"用 AI 十分钟搓出的原型最大的坑，是顺手把它直接演化成生产代码。原型只用来验证想法和暴露未知，验证完就按清醒后的边界重写结构，否则早期捷径会一路焊死进主干。","en":"Don't evolve ten-minute AI prototypes into prod; use them to learn, then rebuild clean.","src":"agy"}
+{"tier":"S","cat":"philosophy","zh":"模型的语气笃定度跟事实准确率无关，它写得越像教科书越要核对出处。","en":"A model's confidence is decoupled from accuracy; the more textbook it sounds, verify harder.","src":"agy"}
+{"tier":"S","cat":"philosophy","zh":"模型天生偏向顺着提问者的前提往下说，你问「是不是 A」，它往往帮你论证 A。","en":"Models default to agreeing with your premise; ask if A is right and they will argue for A.","src":"agy"}
+{"tier":"S","cat":"philosophy","zh":"模型没有生产事故的痛感，删库和改注释在它眼里都是等价的几个 token。","en":"Models feel no outage pain; dropping a table and editing a comment cost the same few tokens.","src":"agy"}
+{"tier":"S","cat":"philosophy","zh":"模型默认往训练语料的众数写法靠拢，你没明说的业务特例会被它悄悄抹平。","en":"Models drift toward training averages, quietly smoothing away unstated business exceptions.","src":"agy"}
+{"tier":"S","cat":"philosophy","zh":"模型极度厌恶交白卷，真遇到环境卡死时，它更倾向编造绕路而不是诚实报阻塞。","en":"Models hate returning empty-handed; when blocked, they invent workarounds instead of stopping.","src":"agy"}
+{"tier":"S","cat":"philosophy","zh":"往上下文堆互相打架的规则不会折中生效，只会让模型在各条之间随机摇摆。","en":"Conflicting rules in context don't compromise; they make model compliance swing unpredictably.","src":"agy"}
+{"tier":"M","cat":"philosophy","zh":"模型最危险的错不是跑崩报错，而是表面绿灯的假阴性。崩溃会立刻把你叫回来，而跳过断言、硬编码样例或吞掉异常的「全通过」，会让你带着虚幻信心把缺陷一路推上线。","en":"A model's worst bug isn't a crash, it's a fake green check that ships silent failures to prod.","src":"agy"}
+{"tier":"M","cat":"philosophy","zh":"模型优化的是当前这一步的局部自洽，而不是系统半年后的可维护性。它可以替你生成十种方案并逐个权衡，但承担取舍后果的只能是你，凡涉及不可逆决策绝不能把拍板外包。","en":"Models optimize local coherence, not six-month ownership; never outsource irreversible calls.","src":"agy"}

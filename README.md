@@ -56,7 +56,7 @@ node adapters/cli/waitread.mjs progress
 
 ```
 core/                 纯逻辑：分档、选条、冷却（零依赖、可单测）
-content/tips.jsonl    553 条（S 470 / M 72 / L 11），中英双语
+content/tips.jsonl    624 条（S 529 / M 84 / L 11），中英双语，含 39 条 DSH 专属
 content/booklets/     两本小册子：vibe coding 六条规矩 / AI 协作五种失败
 legacy/               2026 之前在 Windows 做的四套旧版（归档，只读），见 legacy/README.md
 adapters/dsh-wait-tips/   DSH 插件（Host RPC + Client 渲染）

@@ -3,6 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
+import crypto from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { parseTips, TIER_RANK } from '../core/engine.mjs'
 
@@ -40,6 +41,21 @@ for (const tier of Object.keys(counts)) TIER_RANK[tier] === undefined ? bad(`unk
 counts.S > 0 && counts.M > 0 ? ok(`corpus ${tips.length} (S ${counts.S} / M ${counts.M} / L ${counts.L || 0})`) : bad('corpus lacks S or M')
 const ids = new Set(tips.map((t) => t.id))
 ids.size === tips.length ? ok('corpus ids unique') : bad('duplicate tip ids')
+
+// 内容侧硬规则：分类白名单、字数上限、id 规则、英文干净。违反就红，防止语料漂回拼盘。
+const CAT_WHITELIST = new Set(['dsh', 'craft', 'vibe', 'ai', 'philosophy', 'booklet', 'legacy'])
+const TIER_LIMIT = { S: 40, M: 140, L: 300 }
+const CJK = /[\u4e00-\u9fff]/
+const badCat = tips.filter((t) => !CAT_WHITELIST.has(t.cat))
+badCat.length ? bad(`unknown cat: ${[...new Set(badCat.map((t) => t.cat))].join(',')}`) : ok('corpus cats in whitelist')
+const overLen = tips.filter((t) => TIER_LIMIT[t.tier] && [...t.zh].length > TIER_LIMIT[t.tier])
+overLen.length ? bad(`${overLen.length} tips over tier length`) : ok('corpus lengths within tier limits')
+const idDrift = tips.filter((t) => crypto.createHash('sha1').update(t.zh).digest('hex').slice(0, 12) !== t.id)
+idDrift.length ? bad(`${idDrift.length} tip ids != sha1(zh)[:12]`) : ok('corpus ids follow sha1(zh)')
+const dirtyEn = tips.filter((t) => t.en && (CJK.test(t.en) || [...t.en].length > 95))
+dirtyEn.length ? bad(`${dirtyEn.length} tips have chinese/overlong en`) : ok('corpus english clean')
+const noEn = tips.filter((t) => !t.en && t.cat !== 'booklet')
+noEn.length ? bad(`${noEn.length} non-booklet tips missing en`) : ok('every non-booklet tip has en')
 
 if (failures.length) { console.error(`\n${failures.length} check(s) failed`); process.exit(1) }
 console.log('\nall checks passed')

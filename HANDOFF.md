@@ -13,7 +13,7 @@
 |---|---|
 | 仓库（唯一真身） | `~/code/族-plugins/waitread` |
 | DSH 插件包 | `adapters/dsh-wait-tips`（已 `link:` 装进 desktop profile） |
-| 内容库 | `content/tips.jsonl`（553 条）+ `content/booklets/`（2 本） |
+| 内容库 | `content/tips.jsonl`（624 条，含 39 条 DSH 专属）+ `content/booklets/`（2 本） |
 | 旧版四套归档 | `legacy/`（含各自 `.git`，只读），索引 `legacy/README.md` |
 | 设计裁决 | `docs/DESIGN.md`（agy 的 8 条） |
 | 宿主矩阵 | `docs/HOSTS.md` |
@@ -27,7 +27,7 @@
 ```bash
 cd ~/code/族-plugins/waitread
 npm test          # 9/9：core 6 条 + client 3 条（VM 里跑真 client.js）
-node scripts/check.mjs   # 包名=load id、语法、553 条 id 唯一
+node scripts/check.mjs   # 包名=load id、语法、624 条 id/分类/字数/英文闸门
 ```
 
 Host 逻辑用假 ctx 端到端打过 RPC（`/tmp/waitharness.mjs`，可重写）：
@@ -79,7 +79,7 @@ node adapters/dsh-wait-tips/scripts/build.mjs
   不是错、能跑，但**理由是错的**；下一步可以改成直接读 `useSession`，把 2s 轮询整条删掉。
   保留现状时仍按 fail-closed：RPC 失败就静默，绝不留幽灵字。
 - **`client.js` 的 `__ModuleLoader__.load({id})` 必须等于 npm 包名**（`dsh-wait-tips`），cordis 行 id 也是它。三个名字同源，防 duplicate factory。
-- **一轮一个 episode**：Host 按 `since` 缓存当前条，不然 2 秒一次的轮询会在几分钟内把 553 条刷完。
+- **一轮一个 episode**：Host 按 `since` 缓存当前条，不然 2 秒一次的轮询会在几分钟内把整库刷完。
 - **静默超时 120s**：长工具调用期间没有事件就当作结束。想放宽改 `index.js` 的 `DEFAULT_CONFIG.idleMs`（patch 里也能传 `idleMs`）。
 
 ## 6. 调试工具箱
@@ -138,7 +138,7 @@ cat ~/.config/waitread/state.json
 
 | 层 | 结论 | 证据 |
 |---|---|---|
-| 包结构合法 | ✅ | `npm test` 15/15、`node scripts/check.mjs` 全过、553 条 id 唯一 |
+| 包结构合法 | ✅ | `npm test` 15/15、`node scripts/check.mjs` 全过、语料闸门全绿 |
 | 已进 profile 挂载图 | ✅ | desktop `package.json` deps=`link:`、bundles 含 `dsh-wait-tips`、`pnpm-lock` 有 link、`node_modules` 软链；管理器 `operations.jsonl` `2026-12-11T02:46:06Z application:"applied"` |
 | 运行中已生效（宿主侧） | ✅（HMR 热挂载） | 官方 `plugin-manager` 文档原文：*Installing a new bundle can activate through HMR*；`application:"applied"` 即非 restart-required。desktop 宿主进程 pid 18224 启动于 2026-12-10 14:27，早于 12-11 10:46 安装，所以**生效不等于渲染** |
 | 浏览器可见 | ❌ 到复核时为止 | 截图（会话运行中，输入框下方无灰字）；`~/.config/waitread/state.json` 从未被创建 = 客户端一次都没成功取到过条 |
@@ -166,3 +166,18 @@ index render, so a reload always boots against the live composition"* —— 图
 - “Client 看不到 running” —— 见上，`InputBar.tsx:72` 直接 `useSession(s => s.running)`。
 
 **未做（等你点头）**：改成客户端直读 `running`（删掉 RPC 轮询）、多会话 episode 隔离、`state.json` 写锁、locale。
+
+
+## 11. 语料扩写（2026-12-11 11:5x，codex + agy 双写，lead 收稿）
+
+- 任务书 `content/_inbox/BRIEF.md`（字段、六条硬规矩、自检命令），原稿留档 `content/_inbox/{codex,agy}.jsonl`。
+- **新入 71 条**：`dsh` 39（codex 16 + agy 23）、`craft` 16（codex）、`vibe` 8 + `philosophy` 8（agy）；
+  tier 分布 S 59 / **M 12**（补上了原来 72 条 M 全是单句的窟窿）。语料 553 → **624**。
+- **砍掉 9 条**：codex 的 8 条（界面 bug 观察、无法证实的细节、与 agy 重复）与 agy 1 条重复项。
+- **事实核验**：agy 的 DSH 机制条目逐条对 `dsh/docs/subsystems/*.zh.md` 核过——压缩前先剪枝工具输出、
+  `/plan` 走 `agent.steer()`、计划模式是软指引、子代理 `outputSchema`、网关拒 `developer` 角色与
+  `max_completion_tokens` 都属实；codex 的 UI 条目用 asar 里真实文案验证（「恢复工作树」「获取可用模型」
+  「自定义插件索引」等字符串确实存在），无法证实的一律删。
+- **闸门加硬**（`scripts/check.mjs`）：`cat` 白名单、S≤40/M≤140/L≤300、`id === sha1(zh)[:12]`、
+  `en` 无中文且 ≤95 字符、非 booklet 必须有 `en`。14 条 booklet 的历史 id 已按新规重算。
+- 生效方式：插件把语料烤进 `adapters/dsh-wait-tips/data/tips.jsonl`（build 已跑），**宿主需重启一次**才会读到新库。
